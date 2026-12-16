@@ -3,87 +3,272 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>NightUp</title>
+  <title>NightUp — Апгрейдер</title>
   <script src="https://telegram.org"></script>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
-    body { background: #0f111a; color: #fff; display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding: 20px; }
-    .header { width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
-    .logo { font-size: 22px; font-weight: 800; background: linear-gradient(90deg, #8a2be2, #00d2ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .balance { background: #1c1f2e; padding: 8px 14px; border-radius: 12px; font-weight: 700; font-size: 14px; border: 1px solid #2d324a; }
-    .roulette-box { width: 100%; max-width: 340px; height: 110px; background: #181b28; border-radius: 16px; border: 2px solid #8a2be2; position: relative; overflow: hidden; display: flex; align-items: center; margin-bottom: 25px; box-shadow: 0 0 25px rgba(138, 43, 226, 0.25); }
-    .pointer { position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; background: #00d2ff; z-index: 10; transform: translateX(-50%); box-shadow: 0 0 10px #00d2ff; }
-    .track { display: flex; gap: 10px; padding-left: 130px; transition: transform 3.5s cubic-bezier(0.15, 0.85, 0.25, 1); }
-    .item { min-width: 80px; height: 80px; background: #23273a; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; border: 1px solid #353b54; }
-    .item.gold { border-color: #ffd700; background: rgba(255, 215, 0, 0.12); color: #ffd700; }
-    .btn { width: 100%; max-width: 340px; padding: 16px; border: none; border-radius: 14px; background: linear-gradient(90deg, #8a2be2, #5b21b6); color: #fff; font-size: 17px; font-weight: 700; cursor: pointer; transition: 0.2s; }
-    .btn:disabled { opacity: 0.5; }
-    .result { margin-top: 20px; font-size: 16px; font-weight: 600; color: #00d2ff; min-height: 24px; text-align: center; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; user-select: none; }
+    body { background: #0d0f17; color: #fff; display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding: 16px; }
+    .header { width: 100%; max-width: 380px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .logo { font-size: 22px; font-weight: 900; background: linear-gradient(90deg, #9d4edd, #00d2ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .wallet { display: flex; align-items: center; gap: 8px; }
+    .balance { background: #181b28; padding: 8px 12px; border-radius: 12px; font-weight: 800; font-size: 14px; border: 1px solid #2b3047; }
+    .btn-small { padding: 8px 12px; border-radius: 12px; border: none; font-weight: 700; font-size: 13px; cursor: pointer; }
+    .btn-dep { background: #00d2ff; color: #090b10; }
+    .btn-with { background: #23273a; color: #8b92b2; border: 1px solid #323852; }
+    .btn-with.active { background: #10b981; color: #fff; border-color: #10b981; }
+
+    .wheel-wrap { position: relative; width: 230px; height: 230px; margin: 10px 0 22px; display: flex; align-items: center; justify-content: center; }
+    .wheel { width: 100%; height: 100%; border-radius: 50%; background: conic-gradient(#10b981 0% 47.5%, #1e2235 47.5% 100%); box-shadow: 0 0 30px rgba(16, 185, 129, 0.2); transition: background 0.3s; }
+    .wheel-inner { position: absolute; width: 174px; height: 174px; border-radius: 50%; background: #0d0f17; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 2px solid #252a40; }
+    .chance-val { font-size: 28px; font-weight: 900; color: #fff; }
+    .chance-lbl { font-size: 12px; color: #8b92b2; margin-top: 2px; }
+    .needle-box { position: absolute; inset: -8px; pointer-events: none; transition: transform 3.2s cubic-bezier(0.12, 0.85, 0.22, 1); }
+    .needle { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 9px solid transparent; border-right: 9px solid transparent; border-top: 16px solid #fff; filter: drop-shadow(0 0 6px #fff); }
+
+    .card { width: 100%; max-width: 380px; background: #161926; border-radius: 16px; padding: 14px; border: 1px solid #262b40; margin-bottom: 14px; }
+    .row-title { display: flex; justify-content: space-between; font-size: 13px; color: #8b92b2; margin-bottom: 10px; }
+    .bet-controls { display: flex; gap: 8px; }
+    .bet-input { flex: 1; background: #0d0f17; border: 1px solid #2e344e; border-radius: 10px; color: #fff; font-size: 16px; font-weight: 700; padding: 10px; text-align: center; }
+    .quick-btn { background: #23283d; border: none; border-radius: 10px; color: #fff; font-weight: 700; padding: 0 12px; cursor: pointer; font-size: 13px; }
+    .mults { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .m-btn { background: #212538; border: 1px solid #2e344e; color: #cbd5e1; padding: 10px 0; border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer; }
+    .m-btn.active { background: #8a2be2; border-color: #a855f7; color: #fff; }
+
+    .btn-play { width: 100%; max-width: 380px; padding: 16px; border: none; border-radius: 14px; background: linear-gradient(90deg, #8a2be2, #5b21b6); color: #fff; font-size: 16px; font-weight: 800; cursor: pointer; }
+    .btn-play:disabled { opacity: 0.5; }
+    .msg { margin-top: 14px; font-size: 15px; font-weight: 700; min-height: 22px; text-align: center; }
+
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); align-items: center; justify-content: center; padding: 20px; z-index: 50; }
+    .modal-box { background: #181b28; border: 1px solid #2e344e; border-radius: 18px; padding: 20px; width: 100%; max-width: 340px; text-align: center; }
+    .modal-title { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+    .modal-sub { font-size: 13px; color: #94a3b8; margin-bottom: 16px; }
+    .dep-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
+    .dep-opt { background: #23283d; border: 1px solid #363d5c; color: #fff; padding: 12px; border-radius: 12px; font-weight: 700; cursor: pointer; }
+    .close-btn { background: transparent; border: none; color: #94a3b8; font-size: 14px; margin-top: 6px; cursor: pointer; }
   </style>
 </head>
 <body>
   <div class="header">
     <div class="logo">NightUp</div>
-    <div class="balance">⭐ <span id="bal">100</span></div>
+    <div class="wallet">
+      <div class="balance">⭐ <span id="bal">5</span></div>
+      <button class="btn-small btn-dep" onclick="openModal('depModal')">+ Донат</button>
+      <button class="btn-small btn-with" id="withBtn" onclick="tryWithdraw()">Вывод</button>
+    </div>
   </div>
 
-  <div class="roulette-box">
-    <div class="pointer"></div>
-    <div class="track" id="track"></div>
+  <div class="wheel-wrap">
+    <div class="wheel" id="wheel"></div>
+    <div class="wheel-inner">
+      <div class="chance-val" id="chanceTxt">47.5%</div>
+      <div class="chance-lbl">ШАНС АПГРЕЙДА</div>
+    </div>
+    <div class="needle-box" id="needleBox">
+      <div class="needle"></div>
+    </div>
   </div>
 
-  <button class="btn" id="spinBtn" onclick="spin()">Крутить за 25 ⭐</button>
-  <div class="result" id="res"></div>
+  <div class="card">
+    <div class="row-title">
+      <span>Ставка (звёзды)</span>
+      <span>Выигрыш: <b id="winPreview" style="color:#10b981;">10 ⭐</b></span>
+    </div>
+    <div class="bet-controls">
+      <button class="quick-btn" onclick="setBet(1)">Мин</button>
+      <input type="number" id="betInput" class="bet-input" value="5" min="1" oninput="updateUI()">
+      <button class="quick-btn" onclick="setMaxBet()">Макс</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row-title"><span>Множитель апгрейда</span></div>
+    <div class="mults">
+      <button class="m-btn" onclick="setMult(1.5, this)">x1.5</button>
+      <button class="m-btn active" onclick="setMult(2, this)">x2</button>
+      <button class="m-btn" onclick="setMult(3, this)">x3</button>
+      <button class="m-btn" onclick="setMult(5, this)">x5</button>
+      <button class="m-btn" onclick="setMult(10, this)">x10</button>
+    </div>
+  </div>
+
+  <button class="btn-play" id="playBtn" onclick="startUpgrade()">Апгрейднуть</button>
+  <div class="msg" id="msg"></div>
+
+  <div class="modal" id="depModal">
+    <div class="modal-box">
+      <div class="modal-title">Пополнение NightUp</div>
+      <div class="modal-sub">Выберите сумму в звёздах (тестовый режим до подключения оплаты бота):</div>
+      <div class="dep-grid">
+        <button class="dep-opt" onclick="addStars(25)">+25 ⭐</button>
+        <button class="dep-opt" onclick="addStars(50)">+50 ⭐</button>
+        <button class="dep-opt" onclick="addStars(100)">+100 ⭐</button>
+        <button class="dep-opt" onclick="addStars(250)">+250 ⭐</button>
+      </div>
+      <button class="close-btn" onclick="closeModals()">Закрыть</button>
+    </div>
+  </div>
+
+  <div class="modal" id="withModal">
+    <div class="modal-box">
+      <div class="modal-title">Вывод звёзд</div>
+      <div class="modal-sub" id="withText"></div>
+      <button class="btn-play" style="padding:12px;" onclick="confirmWithdraw()">Заказать вывод</button>
+      <button class="close-btn" onclick="closeModals()">Отмена</button>
+    </div>
+  </div>
 
   <script>
-    const tg = window.Telegram.WebApp;
-    tg.expand();
+    const tg = window.Telegram && window.Telegram.WebApp;
+    if (tg) tg.expand();
 
-    let balance = 100;
-    const prizes = [
-      { label: '10 ⭐', val: 10, gold: false },
-      { label: '25 ⭐', val: 25, gold: false },
-      { label: '5 ⭐', val: 5, gold: false },
-      { label: '100 ⭐', val: 100, gold: true },
-      { label: '15 ⭐', val: 15, gold: false },
-      { label: '50 ⭐', val: 50, gold: false }
-    ];
-
-    const track = document.getElementById('track');
-    let itemsList = [];
-    for (let i = 0; i < 40; i++) {
-      const p = prizes[Math.floor(Math.random() * prizes.length)];
-      itemsList.push(p);
-      const div = document.createElement('div');
-      div.className = 'item' + (p.gold ? ' gold' : '');
-      div.textContent = p.label;
-      track.appendChild(div);
+    let balance = localStorage.getItem('nightup_bal');
+    if (balance === null) {
+      balance = 5;
+      localStorage.setItem('nightup_bal', balance);
+    } else {
+      balance = Number(balance);
     }
 
-    function spin() {
-      if (balance < 25) {
-        document.getElementById('res').textContent = 'Недостаточно звёзд!';
+    let mult = 2;
+    let currentAngle = 0;
+    let spinning = false;
+
+    function saveBalance() {
+      localStorage.setItem('nightup_bal', balance);
+      document.getElementById('bal').textContent = balance;
+      const wBtn = document.getElementById('withBtn');
+      if (balance >= 50) {
+        wBtn.classList.add('active');
+      } else {
+        wBtn.classList.remove('active');
+      }
+    }
+
+    function updateUI() {
+      const bet = Math.max(1, Math.floor(Number(document.getElementById('betInput').value) || 1));
+      const win = Math.floor(bet * mult);
+      const chance = Number((95 / mult).toFixed(1));
+      document.getElementById('winPreview').textContent = win + ' ⭐';
+      document.getElementById('chanceTxt').textContent = chance + '%';
+      document.getElementById('wheel').style.background = `conic-gradient(#10b981 0% ${chance}%, #1e2235 ${chance}% 100%)`;
+    }
+
+    function setBet(val) {
+      document.getElementById('betInput').value = val;
+      updateUI();
+    }
+
+    function setMaxBet() {
+      document.getElementById('betInput').value = Math.max(1, balance);
+      updateUI();
+    }
+
+    function setMult(m, el) {
+      if (spinning) return;
+      mult = m;
+      document.querySelectorAll('.m-btn').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+      updateUI();
+    }
+
+    function startUpgrade() {
+      if (spinning) return;
+      const bet = Math.floor(Number(document.getElementById('betInput').value));
+      const msg = document.getElementById('msg');
+
+      if (!bet || bet < 1) {
+        msg.style.color = '#ef4444';
+        msg.textContent = 'Введите ставку от 1 ⭐';
         return;
       }
-      balance -= 25;
-      document.getElementById('bal').textContent = balance;
-      document.getElementById('spinBtn').disabled = true;
-      document.getElementById('res').textContent = '';
+      if (bet > balance) {
+        msg.style.color = '#ef4444';
+        msg.textContent = 'Недостаточно звёзд! Пополните баланс.';
+        return;
+      }
 
-      const winIndex = 28 + Math.floor(Math.random() * 6);
-      const offset = winIndex * 90;
-      track.style.transition = 'transform 3.5s cubic-bezier(0.15, 0.85, 0.25, 1)';
-      track.style.transform = `translateX(-${offset}px)`;
+      spinning = true;
+      document.getElementById('playBtn').disabled = true;
+      msg.textContent = '';
+
+      balance -= bet;
+      saveBalance();
+
+      const chance = 95 / mult;
+      const win = Math.floor(bet * mult);
+      const isWin = (Math.random() * 100) < chance;
+
+      const winSectorDeg = (chance / 100) * 360;
+      let targetDeg;
+      if (isWin) {
+        targetDeg = 4 + Math.random() * Math.max(1, winSectorDeg - 8);
+      } else {
+        targetDeg = winSectorDeg + 4 + Math.random() * Math.max(1, 360 - winSectorDeg - 8);
+      }
+
+      const extraSpins = 360 * 5;
+      const remainder = currentAngle % 360;
+      currentAngle = currentAngle - remainder + extraSpins + targetDeg;
+
+      document.getElementById('needleBox').style.transform = `rotate(${currentAngle}deg)`;
 
       setTimeout(() => {
-        const won = itemsList[winIndex];
-        balance += won.val;
-        document.getElementById('bal').textContent = balance;
-        document.getElementById('res').textContent = `Выпало: ${won.label}!`;
-        document.getElementById('spinBtn').disabled = false;
-        if (tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
-      }, 3600);
+        spinning = false;
+        document.getElementById('playBtn').disabled = false;
+        if (isWin) {
+          balance += win;
+          saveBalance();
+          msg.style.color = '#10b981';
+          msg.textContent = `Успех! Вы выиграли ${win} ⭐`;
+          if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+        } else {
+          msg.style.color = '#ef4444';
+          msg.textContent = 'Не повезло! Попробуйте ещё раз.';
+          if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('error');
+        }
+      }, 3300);
     }
+
+    function openModal(id) {
+      document.getElementById(id).style.display = 'flex';
+    }
+
+    function closeModals() {
+      document.querySelectorAll('.modal').forEach(m => m.style.display = 'none');
+    }
+
+    function addStars(amount) {
+      balance += amount;
+      saveBalance();
+      closeModals();
+      const msg = document.getElementById('msg');
+      msg.style.color = '#00d2ff';
+      msg.textContent = `Баланс пополнен на ${amount} ⭐`;
+    }
+
+    function tryWithdraw() {
+      const msg = document.getElementById('msg');
+      if (balance < 50) {
+        msg.style.color = '#f59e0b';
+        msg.textContent = `Вывод доступен от 50 ⭐ (у вас ${balance} ⭐)`;
+        return;
+      }
+      document.getElementById('withText').textContent = `Доступно к выводу: ${balance} ⭐. Заявка отправится администратору.`;
+      openModal('withModal');
+    }
+
+    function confirmWithdraw() {
+      const amount = balance;
+      balance = 0;
+      saveBalance();
+      closeModals();
+      const msg = document.getElementById('msg');
+      msg.style.color = '#10b981';
+      msg.textContent = `Заявка на вывод ${amount} ⭐ создана!`;
+    }
+
+    saveBalance();
+    updateUI();
   </script>
 </body>
 </html>
