@@ -6,8 +6,8 @@
   <title>NightUp</title>
   <script src="https://telegram.org"></script>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; user-select: none; }
-    body { background: radial-gradient(circle at top, #141933 0%, #090b12 75%); color: #fff; display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding: 14px 14px 86px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; user-select: none; -webkit-tap-highlight-color: transparent; }
+    body { background: radial-gradient(circle at top, #141933 0%, #090b12 75%); color: #fff; display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding: 14px 14px 86px; overflow-x: hidden; }
     
     .header { width: 100%; max-width: 390px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; gap: 6px; flex-wrap: nowrap; }
     .logo { font-size: 21px; font-weight: 900; letter-spacing: -0.5px; background: linear-gradient(90deg, #60a5fa, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; flex-shrink: 0; }
@@ -23,13 +23,14 @@
 
     /* Арена с карточками по бокам и космическим колесом */
     .arena { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 4px 0 20px; }
-    .side-card { width: 74px; height: 126px; background: linear-gradient(180deg, #161b30 0%, #0f1324 100%); border: 1.5px solid #2a3459; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 6px; flex-shrink: 0; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45); }
-    .side-card.win-side { border-color: #3b82f6; box-shadow: 0 0 18px rgba(59, 130, 246, 0.22); }
-    .side-lbl { font-size: 10px; font-weight: 700; color: #7c89b8; text-transform: uppercase; }
-    .side-num { font-size: 20px; font-weight: 900; color: #fff; text-align: center; word-break: break-all; line-height: 1.1; }
-    .side-star { font-size: 22px; filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.6)); }
+    .side-card { width: 78px; height: 134px; background: linear-gradient(180deg, #161b30 0%, #0f1324 100%); border: 1.5px solid #2a3459; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 6px 4px; flex-shrink: 0; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45); }
+    .side-card.win-side { border-color: #3b82f6; box-shadow: 0 0 18px rgba(59, 130, 246, 0.25); }
+    .side-lbl { font-size: 9px; font-weight: 800; color: #7c89b8; text-transform: uppercase; letter-spacing: 0.4px; }
+    .side-gift-icon { font-size: 32px; line-height: 1.1; filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.25)); }
+    .side-gift-name { font-size: 10px; font-weight: 700; color: #cbd5e1; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 68px; }
+    .side-num { font-size: 14px; font-weight: 900; color: #facc15; text-align: center; line-height: 1.1; }
 
-    .wheel-wrap { position: relative; width: 196px; height: 196px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .wheel-wrap { position: relative; width: 192px; height: 192px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
     .wheel { width: 100%; height: 100%; border-radius: 50%; position: relative; overflow: hidden; background: #161b2e; border: 2px solid #2b355c; box-shadow: 0 0 30px rgba(29, 78, 216, 0.25); transition: box-shadow 0.3s; }
     .wheel.win-glow { box-shadow: 0 0 40px rgba(59, 130, 246, 0.75); border-color: #60a5fa; }
     .wheel.lose-glow { box-shadow: 0 0 40px rgba(239, 68, 68, 0.6); border-color: #ef4444; }
@@ -46,8 +47,8 @@
       radial-gradient(1.5px 1.5px at 16% 62%, #bfdbfe 90%, transparent),
       radial-gradient(1.5px 1.5px at 82% 62%, #fff 90%, transparent);
     }
-    .wheel-inner { position: absolute; width: 142px; height: 142px; border-radius: 50%; background: #0c0f1c; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 2px solid #283256; box-shadow: inset 0 0 18px rgba(0,0,0,0.75); z-index: 2; }
-    .chance-val { font-size: 26px; font-weight: 900; color: #fff; }
+    .wheel-inner { position: absolute; width: 138px; height: 138px; border-radius: 50%; background: #0c0f1c; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 2px solid #283256; box-shadow: inset 0 0 18px rgba(0,0,0,0.75); z-index: 2; }
+    .chance-val { font-size: 25px; font-weight: 900; color: #fff; }
     .chance-lbl { font-size: 10px; font-weight: 700; letter-spacing: 0.5px; color: #7c89b8; margin-top: 2px; }
     .needle-box { position: absolute; inset: -9px; pointer-events: none; transition: transform 3.2s cubic-bezier(0.12, 0.85, 0.22, 1); z-index: 5; }
     .needle { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 8px solid transparent; border-right: 8px solid transparent; border-top: 16px solid #facc15; filter: drop-shadow(0 0 6px #facc15); }
@@ -68,6 +69,22 @@
     .btn-play:disabled { opacity: 0.5; box-shadow: none; }
     .msg { margin-top: 11px; font-size: 14px; font-weight: 700; min-height: 20px; text-align: center; }
 
+    /* Кликер */
+    .clicker-area { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; padding: 10px 0; }
+    .tap-progress-box { width: 100%; background: rgba(20, 24, 41, 0.92); border: 1px solid #262e4d; border-radius: 16px; padding: 12px 14px; margin-bottom: 24px; }
+    .tap-bar-bg { width: 100%; height: 10px; background: #090b12; border-radius: 99px; overflow: hidden; margin-top: 8px; border: 1px solid #1e2540; }
+    .tap-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #2563eb, #00d2ff); border-radius: 99px; transition: width 0.15s; }
+    .tap-btn { position: relative; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #2563eb, #0d1438 75%); border: 4px solid #3b82f6; box-shadow: 0 0 45px rgba(37, 99, 235, 0.45), inset 0 0 25px rgba(96, 165, 250, 0.4); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.07s ease; }
+    .tap-btn:active { transform: scale(0.93); }
+    .tap-btn.maxed { opacity: 0.5; filter: grayscale(0.7); cursor: not-allowed; }
+    .tap-star { font-size: 76px; filter: drop-shadow(0 0 16px rgba(250, 204, 21, 0.8)); pointer-events: none; }
+    .tap-hint { font-size: 12px; font-weight: 800; color: #93c5fd; margin-top: 6px; letter-spacing: 0.5px; pointer-events: none; }
+    .float-plus { position: fixed; font-size: 22px; font-weight: 900; color: #facc15; text-shadow: 0 2px 10px rgba(0,0,0,0.8); pointer-events: none; animation: floatUp 0.75s ease-out forwards; z-index: 100; }
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-65px) scale(1.25); }
+    }
+
     /* Профиль */
     .profile-head { display: flex; align-items: center; gap: 13px; }
     .avatar { width: 54px; height: 54px; border-radius: 50%; background: linear-gradient(135deg, #2563eb, #7c3aed); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 900; overflow: hidden; flex-shrink: 0; border: 2px solid #2d375c; }
@@ -85,10 +102,11 @@
     .promo-btn { flex-shrink: 0; background: linear-gradient(135deg, #2563eb, #7c3aed); border: none; border-radius: 11px; color: #fff; font-weight: 800; padding: 0 15px; font-size: 13px; cursor: pointer; }
     .promo-msg { margin-top: 9px; font-size: 13px; font-weight: 700; min-height: 18px; }
 
-    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(13, 16, 28, 0.96); backdrop-filter: blur(10px); border-top: 1px solid #222945; display: flex; justify-content: center; padding: 8px 14px 13px; z-index: 40; }
-    .nav-inner { width: 100%; max-width: 390px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .nav-btn { background: transparent; border: none; color: #64748b; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px; border-radius: 11px; font-size: 12px; font-weight: 700; cursor: pointer; transition: 0.2s; }
-    .nav-btn.active { color: #fff; background: rgba(37, 99, 235, 0.2); }
+    /* Нижнее меню на 3 вкладки */
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(13, 16, 28, 0.96); backdrop-filter: blur(10px); border-top: 1px solid #222945; display: flex; justify-content: center; padding: 8px 12px 13px; z-index: 40; }
+    .nav-inner { width: 100%; max-width: 390px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .nav-btn { background: transparent; border: none; color: #64748b; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 4px; border-radius: 11px; font-size: 11px; font-weight: 700; cursor: pointer; transition: 0.2s; }
+    .nav-btn.active { color: #fff; background: rgba(37, 99, 235, 0.22); }
     .nav-icon { font-size: 18px; }
 
     .modal { display: none; position: fixed; inset: 0; background: rgba(5, 7, 12, 0.84); backdrop-filter: blur(4px); align-items: center; justify-content: center; padding: 20px; z-index: 50; }
@@ -113,12 +131,14 @@
     </div>
   </div>
 
+  <!-- РАЗДЕЛ 1: АПГРЕЙДЕР -->
   <div class="tab-content active" id="tab-game">
     <div class="arena">
       <div class="side-card">
         <div class="side-lbl">Ставка</div>
-        <div class="side-num" id="leftCardVal">1</div>
-        <div class="side-star">⭐</div>
+        <div class="side-gift-icon">⭐</div>
+        <div class="side-gift-name">Звёзды</div>
+        <div class="side-num" id="leftCardVal">5 ⭐</div>
       </div>
 
       <div class="wheel-wrap">
@@ -136,20 +156,21 @@
       </div>
 
       <div class="side-card win-side">
-        <div class="side-lbl">Цель</div>
-        <div class="side-num" id="rightCardVal">2</div>
-        <div class="side-star">⭐</div>
+        <div class="side-lbl">Приз</div>
+        <div class="side-gift-icon" id="giftIcon">⭐</div>
+        <div class="side-gift-name" id="giftName">Звёзды</div>
+        <div class="side-num" id="rightCardVal">10 ⭐</div>
       </div>
     </div>
 
     <div class="card">
       <div class="row-title">
         <span>Ставка (звёзды)</span>
-        <span>Выигрыш: <b id="winPreview" style="color:#60a5fa;">2 ⭐</b></span>
+        <span>Цель: <b id="winPreview" style="color:#60a5fa;">10 ⭐</b></span>
       </div>
       <div class="bet-controls">
         <button class="quick-btn" onclick="setBet(1)">Мин</button>
-        <input type="number" id="betInput" class="bet-input" value="1" min="1" oninput="updateUI()">
+        <input type="number" id="betInput" class="bet-input" value="5" min="1" oninput="updateUI()">
         <button class="quick-btn" onclick="setMaxBet()">Макс</button>
       </div>
     </div>
@@ -169,6 +190,29 @@
     <div class="msg" id="msg"></div>
   </div>
 
+  <!-- РАЗДЕЛ 2: КЛИКЕР -->
+  <div class="tab-content" id="tab-clicker">
+    <div class="clicker-area">
+      <div class="tap-progress-box">
+        <div class="row-title" style="margin-bottom:0;">
+          <span>Временный фарм звёзд</span>
+          <span><b id="tapCountTxt" style="color:#60a5fa;">0</b> / 10 000 ⭐</span>
+        </div>
+        <div class="tap-bar-bg">
+          <div class="tap-bar-fill" id="tapBarFill"></div>
+        </div>
+      </div>
+
+      <button class="tap-btn" id="tapBtn" onclick="tapStar(event)">
+        <div class="tap-star">⭐</div>
+        <div class="tap-hint">+1 ⭐ ЗА ТАП</div>
+      </button>
+
+      <div class="msg" id="tapMsg" style="margin-top:20px; color:#94a3b8;">Тапай по звезде, чтобы нафармить на апгрейды!</div>
+    </div>
+  </div>
+
+  <!-- РАЗДЕЛ 3: ПРОФИЛЬ -->
   <div class="tab-content" id="tab-profile">
     <div class="card">
       <div class="profile-head">
@@ -204,11 +248,16 @@
     </div>
   </div>
 
+  <!-- НИЖНЕЕ МЕНЮ -->
   <div class="bottom-nav">
     <div class="nav-inner">
       <button class="nav-btn active" id="nav-game" onclick="switchTab('game')">
         <span class="nav-icon">⚡</span>
         <span>Апгрейдер</span>
+      </button>
+      <button class="nav-btn" id="nav-clicker" onclick="switchTab('clicker')">
+        <span class="nav-icon">👆</span>
+        <span>Кликер</span>
       </button>
       <button class="nav-btn" id="nav-profile" onclick="switchTab('profile')">
         <span class="nav-icon">👤</span>
@@ -217,6 +266,7 @@
     </div>
   </div>
 
+  <!-- МОДАЛКИ -->
   <div class="modal" id="depModal">
     <div class="modal-box">
       <div class="modal-title">Пополнение баланса</div>
@@ -259,20 +309,49 @@
       }
     }
 
-    let balance = localStorage.getItem('nightup_bal_v4');
+    let balance = localStorage.getItem('nightup_bal_v5');
     if (balance === null) {
       balance = 5;
-      localStorage.setItem('nightup_bal_v4', balance);
+      localStorage.setItem('nightup_bal_v5', balance);
     } else {
       balance = Number(balance);
     }
+
+    let tappedTotal = Number(localStorage.getItem('nightup_tapped_v1') || 0);
+    const MAX_TAP = 10000;
 
     const promoCodes = {
       'SWAG': 5,
       '4949': 5,
       '8888': 5
     };
-    let usedPromos = JSON.parse(localStorage.getItem('nightup_promos_v2') || '[]');
+    let usedPromos = JSON.parse(localStorage.getItem('nightup_promos_v3') || '[]');
+
+    const giftsCatalog = [
+      { min: 500, icon: '👑', name: 'Корона' },
+      { min: 250, icon: '🐱', name: 'Котик' },
+      { min: 150, icon: '💎', name: 'Алмаз' },
+      { min: 100, icon: '💍', name: 'Кольцо' },
+      { min: 75,  icon: '🏆', name: 'Кубок' },
+      { min: 50,  icon: '🚀', name: 'Ракета' },
+      { min: 35,  icon: '🎂', name: 'Тортик' },
+      { min: 25,  icon: '🌹', name: 'Роза' },
+      { min: 15,  icon: '🧸', name: 'Мишка' },
+      { min: 1,   icon: '💝', name: 'Сердечко' }
+    ];
+
+    function getGiftForAmount(amount) {
+      if (amount < 15) return { icon: '⭐', name: 'Звёзды' };
+      if (amount >= 15 && amount < 25) {
+        return amount % 2 === 0 ? { icon: '💝', name: 'Сердечко' } : { icon: '🧸', name: 'Мишка' };
+      }
+      for (let i = 0; i < giftsCatalog.length; i++) {
+        if (amount >= giftsCatalog[i].min) {
+          return giftsCatalog[i];
+        }
+      }
+      return { icon: '⭐', name: 'Звёзды' };
+    }
 
     let mult = 2;
     let currentAngle = 0;
@@ -286,7 +365,7 @@
     }
 
     function saveBalance() {
-      localStorage.setItem('nightup_bal_v4', balance);
+      localStorage.setItem('nightup_bal_v5', balance);
       document.getElementById('balTop').textContent = balance;
       document.getElementById('balProf').textContent = balance;
       const wBtn = document.getElementById('withBtn');
@@ -298,6 +377,40 @@
         wBtn.classList.remove('active');
         wBtnProf.classList.remove('active');
       }
+    }
+
+    function updateClickerUI() {
+      document.getElementById('tapCountTxt').textContent = tappedTotal;
+      const pct = Math.min(100, (tappedTotal / MAX_TAP) * 100);
+      document.getElementById('tapBarFill').style.width = pct + '%';
+      if (tappedTotal >= MAX_TAP) {
+        document.getElementById('tapBtn').classList.add('maxed');
+        document.getElementById('tapMsg').style.color = '#f59e0b';
+        document.getElementById('tapMsg').textContent = 'Лимит кликера (10 000 ⭐) достигнут!';
+      }
+    }
+
+    function tapStar(e) {
+      if (tappedTotal >= MAX_TAP) return;
+      tappedTotal += 1;
+      balance += 1;
+      localStorage.setItem('nightup_tapped_v1', tappedTotal);
+      saveBalance();
+      updateClickerUI();
+
+      if (tg && tg.HapticFeedback) {
+        tg.HapticFeedback.impactOccurred('light');
+      }
+
+      const plus = document.createElement('div');
+      plus.className = 'float-plus';
+      plus.textContent = '+1 ⭐';
+      const x = (e && e.clientX) ? e.clientX : window.innerWidth / 2;
+      const y = (e && e.clientY) ? e.clientY : window.innerHeight / 2;
+      plus.style.left = (x - 20 + (Math.random() * 24 - 12)) + 'px';
+      plus.style.top = (y - 30) + 'px';
+      document.body.appendChild(plus);
+      setTimeout(() => plus.remove(), 750);
     }
 
     function activatePromo() {
@@ -324,7 +437,7 @@
       const bonus = promoCodes[code];
       balance += bonus;
       usedPromos.push(code);
-      localStorage.setItem('nightup_promos_v2', JSON.stringify(usedPromos));
+      localStorage.setItem('nightup_promos_v3', JSON.stringify(usedPromos));
       saveBalance();
       inp.value = '';
 
@@ -340,9 +453,13 @@
       const sweepDeg = (chance / 100) * 360;
       const startDeg = (180 - sweepDeg / 2 + 360) % 360;
 
-      document.getElementById('winPreview').textContent = win + ' ⭐';
-      document.getElementById('leftCardVal').textContent = bet;
-      document.getElementById('rightCardVal').textContent = win;
+      const gift = getGiftForAmount(win);
+      document.getElementById('giftIcon').textContent = gift.icon;
+      document.getElementById('giftName').textContent = gift.name;
+      document.getElementById('winPreview').textContent = `${gift.name} (${win} ⭐)`;
+
+      document.getElementById('leftCardVal').textContent = bet + ' ⭐';
+      document.getElementById('rightCardVal').textContent = win + ' ⭐';
       document.getElementById('chanceTxt').textContent = chance + '%';
       document.getElementById('wheelSector').style.background = `conic-gradient(from ${startDeg}deg, #091342 0deg ${sweepDeg}deg, transparent ${sweepDeg}deg 360deg)`;
     }
@@ -378,7 +495,7 @@
       }
       if (bet > balance) {
         msg.style.color = '#ef4444';
-        msg.textContent = 'Недостаточно звёзд! Пополните баланс.';
+        msg.textContent = 'Недостаточно звёзд! Натапайте в Клике.';
         return;
       }
 
@@ -392,6 +509,7 @@
 
       const chance = 100 / mult;
       const win = Math.floor(bet * mult);
+      const gift = getGiftForAmount(win);
       const isWin = (Math.random() * 100) < chance;
 
       const sweepDeg = (chance / 100) * 360;
@@ -421,7 +539,7 @@
           saveBalance();
           wheel.classList.add('win-glow');
           msg.style.color = '#60a5fa';
-          msg.textContent = `Успех! Вы выиграли ${win} ⭐`;
+          msg.textContent = `Успех! Вы выиграли ${gift.icon} ${gift.name} (${win} ⭐)`;
           if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
         } else {
           wheel.classList.add('lose-glow');
@@ -487,6 +605,7 @@
     }
 
     saveBalance();
+    updateClickerUI();
     updateUI();
   </script>
 </body>
