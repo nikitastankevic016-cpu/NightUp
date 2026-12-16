@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>NightUp</title>
+  <script src="https://telegram.org"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { background: #0f111a; color: #fff; display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding: 20px; }
+    .header { width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+    .logo { font-size: 22px; font-weight: 800; background: linear-gradient(90deg, #8a2be2, #00d2ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .balance { background: #1c1f2e; padding: 8px 14px; border-radius: 12px; font-weight: 700; font-size: 14px; border: 1px solid #2d324a; }
+    .roulette-box { width: 100%; max-width: 340px; height: 110px; background: #181b28; border-radius: 16px; border: 2px solid #8a2be2; position: relative; overflow: hidden; display: flex; align-items: center; margin-bottom: 25px; box-shadow: 0 0 25px rgba(138, 43, 226, 0.25); }
+    .pointer { position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; background: #00d2ff; z-index: 10; transform: translateX(-50%); box-shadow: 0 0 10px #00d2ff; }
+    .track { display: flex; gap: 10px; padding-left: 130px; transition: transform 3.5s cubic-bezier(0.15, 0.85, 0.25, 1); }
+    .item { min-width: 80px; height: 80px; background: #23273a; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; border: 1px solid #353b54; }
+    .item.gold { border-color: #ffd700; background: rgba(255, 215, 0, 0.12); color: #ffd700; }
+    .btn { width: 100%; max-width: 340px; padding: 16px; border: none; border-radius: 14px; background: linear-gradient(90deg, #8a2be2, #5b21b6); color: #fff; font-size: 17px; font-weight: 700; cursor: pointer; transition: 0.2s; }
+    .btn:disabled { opacity: 0.5; }
+    .result { margin-top: 20px; font-size: 16px; font-weight: 600; color: #00d2ff; min-height: 24px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">NightUp</div>
+    <div class="balance">⭐ <span id="bal">100</span></div>
+  </div>
+
+  <div class="roulette-box">
+    <div class="pointer"></div>
+    <div class="track" id="track"></div>
+  </div>
+
+  <button class="btn" id="spinBtn" onclick="spin()">Крутить за 25 ⭐</button>
+  <div class="result" id="res"></div>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.expand();
+
+    let balance = 100;
+    const prizes = [
+      { label: '10 ⭐', val: 10, gold: false },
+      { label: '25 ⭐', val: 25, gold: false },
+      { label: '5 ⭐', val: 5, gold: false },
+      { label: '100 ⭐', val: 100, gold: true },
+      { label: '15 ⭐', val: 15, gold: false },
+      { label: '50 ⭐', val: 50, gold: false }
+    ];
+
+    const track = document.getElementById('track');
+    let itemsList = [];
+    for (let i = 0; i < 40; i++) {
+      const p = prizes[Math.floor(Math.random() * prizes.length)];
+      itemsList.push(p);
+      const div = document.createElement('div');
+      div.className = 'item' + (p.gold ? ' gold' : '');
+      div.textContent = p.label;
+      track.appendChild(div);
+    }
+
+    function spin() {
+      if (balance < 25) {
+        document.getElementById('res').textContent = 'Недостаточно звёзд!';
+        return;
+      }
+      balance -= 25;
+      document.getElementById('bal').textContent = balance;
+      document.getElementById('spinBtn').disabled = true;
+      document.getElementById('res').textContent = '';
+
+      const winIndex = 28 + Math.floor(Math.random() * 6);
+      const offset = winIndex * 90;
+      track.style.transition = 'transform 3.5s cubic-bezier(0.15, 0.85, 0.25, 1)';
+      track.style.transform = `translateX(-${offset}px)`;
+
+      setTimeout(() => {
+        const won = itemsList[winIndex];
+        balance += won.val;
+        document.getElementById('bal').textContent = balance;
+        document.getElementById('res').textContent = `Выпало: ${won.label}!`;
+        document.getElementById('spinBtn').disabled = false;
+        if (tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+      }, 3600);
+    }
+  </script>
+</body>
+</html>
