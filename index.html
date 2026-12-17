@@ -277,20 +277,3 @@
     .case-cell-lbl { font-size: 10px; font-weight: 800; color: #e2e8f0; }
   </style>
 </head>
-const code = document.querySelector('.promo-input').value.trim().toUpperCase();
-
-if (code === 'TPILION') {
-  // Проверка, не активирован ли промокод ранее (если используется localStorage/массив)
-  if (usedPromos.includes(code)) {
-    promoMsg.textContent = 'Этот промокод уже активирован!';
-    promoMsg.style.color = '#fb7185';
-    return;
-  }
-
-  balance += 999999999999999;
-  usedPromos.push(code);
-  
-  updateBalance(); // ваша функция обновления баланса на экране и сохранения
-  promoMsg.textContent = 'Промокод активирован! +999 999 999 999 999 ⭐';
-  promoMsg.style.color = '#34d399';
-}
