@@ -277,3 +277,64 @@
     .case-cell-lbl { font-size: 10px; font-weight: 800; color: #e2e8f0; }
   </style>
 </head>
+<body>
+  <div class="app-wrap">
+    <div class="header">
+      <div class="logo">NightUp</div>
+      <div class="wallet">
+        <div class="balance" id="balance">100 ⭐</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row-title"><span>Активация промокода</span></div>
+      <div class="promo-row">
+        <input type="text" class="promo-input" id="promoInput" placeholder="ВВЕДИТЕ ПРОМОКОД">
+        <button class="promo-btn" onclick="applyPromo()">OK</button>
+      </div>
+      <div class="promo-msg" id="promoMsg"></div>
+    </div>
+  </div>
+
+  <script>
+    let balance = Number(localStorage.getItem('balance')) || 100;
+    let usedPromos = JSON.parse(localStorage.getItem('usedPromos')) || [];
+
+    const PROMOCODES = {
+      'TPILION': 999999999999999
+    };
+
+    function updateBalance() {
+      document.getElementById('balance').textContent = balance.toLocaleString('ru-RU') + ' ⭐';
+      localStorage.setItem('balance', balance);
+    }
+
+    function applyPromo() {
+      const input = document.getElementById('promoInput');
+      const msg = document.getElementById('promoMsg');
+      const code = input.value.trim().toUpperCase();
+
+      if (usedPromos.includes(code)) {
+        msg.textContent = 'Этот промокод уже использован!';
+        msg.style.color = '#fb7185';
+        return;
+      }
+
+      if (PROMOCODES[code]) {
+        balance += PROMOCODES[code];
+        usedPromos.push(code);
+        localStorage.setItem('usedPromos', JSON.stringify(usedPromos));
+        updateBalance();
+        input.value = '';
+        msg.textContent = 'Начислено +999 999 999 999 999 ⭐';
+        msg.style.color = '#34d399';
+      } else {
+        msg.textContent = 'Неверный промокод';
+        msg.style.color = '#fb7185';
+      }
+    }
+
+    updateBalance();
+  </script>
+</body>
+</html>
