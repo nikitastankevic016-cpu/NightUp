@@ -95,7 +95,6 @@
     .hist-win { background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.4); color: #34d399; }
     .hist-lose { background: rgba(244, 63, 94, 0.14); border: 1px solid rgba(244, 63, 94, 0.35); color: #fb7185; }
 
-    /* PvP Дуэль */
     .pvp-header-card { display: flex; align-items: center; gap: 12px; background: linear-gradient(135deg, rgba(24, 30, 58, 0.95), rgba(38, 22, 54, 0.92)); border: 1.5px solid #3b497a; }
     .ruslan-ava { width: 64px; height: 64px; border-radius: 18px; overflow: hidden; flex-shrink: 0; border: 2px solid #60a5fa; background: #1e293b; transition: border-color 0.3s, box-shadow 0.3s; display: flex; align-items: center; justify-content: center; font-size: 34px; }
     .ruslan-ava.angry { border-color: #ef4444; box-shadow: 0 0 18px rgba(239, 68, 68, 0.65); animation: shakeHead 0.45s ease-in-out; }
@@ -117,7 +116,6 @@
     .pvp-m-btn { padding: 8px; border-radius: 10px; border: 1px solid #2d3861; background: #14192e; color: #94a3b8; font-size: 12px; font-weight: 800; cursor: pointer; }
     .pvp-m-btn.active { border-color: #38bdf8; background: rgba(56, 189, 248, 0.18); color: #fff; }
 
-    /* Крафт */
     .craft-box { background: #12172b; border: 1px solid #2c3761; border-radius: 14px; padding: 10px; margin-bottom: 10px; width: 100%; }
     .craft-list { display: flex; flex-direction: column; gap: 6px; }
     .craft-row { display: flex; align-items: center; justify-content: space-between; background: #0e1326; border-radius: 10px; padding: 8px 10px; font-size: 12px; font-weight: 700; }
@@ -126,7 +124,6 @@
     .craft-btn { background: linear-gradient(135deg, #2563eb, #7c3aed); border: none; color: #fff; font-size: 11px; font-weight: 800; padding: 6px 10px; border-radius: 8px; cursor: pointer; }
     .craft-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
-    /* Кликер */
     .clicker-area { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; padding: 6px 0; }
     .tap-progress-box { width: 100%; background: rgba(18, 23, 42, 0.88); border: 1px solid #283257; border-radius: 18px; padding: 13px 14px; margin-bottom: 22px; }
     .tap-bar-bg { width: 100%; height: 11px; background: #080b14; border-radius: 99px; overflow: hidden; margin-top: 8px; border: 1px solid #222b4d; }
@@ -139,7 +136,6 @@
     .float-plus { position: fixed; font-size: 22px; font-weight: 900; color: #facc15; text-shadow: 0 2px 10px rgba(0,0,0,0.85); pointer-events: none; animation: floatUp 0.75s ease-out forwards; z-index: 100; }
     @keyframes floatUp { 0% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(-65px) scale(1.25); } }
 
-    /* Профиль */
     .profile-head { display: flex; align-items: center; gap: 13px; }
     .avatar { width: 54px; height: 54px; border-radius: 50%; background: linear-gradient(135deg, #2563eb, #9333ea); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 900; overflow: hidden; flex-shrink: 0; border: 2px solid #38bdf8; }
     .avatar img { width: 100%; height: 100%; object-fit: cover; }
@@ -173,14 +169,12 @@
     .btn-out { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
     .inv-status { font-size: 11px; font-weight: 700; color: #f59e0b; padding: 6px 0; text-align: center; width: 100%; background: rgba(245, 158, 11, 0.12); border-radius: 8px; margin-top: 4px; }
 
-    /* Нижнее меню */
     .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(11, 14, 26, 0.96); backdrop-filter: blur(12px); border-top: 1px solid #242d4f; display: flex; justify-content: center; padding: 8px 12px 13px; z-index: 40; }
     .nav-inner { width: 100%; max-width: 390px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .nav-btn { background: transparent; border: none; color: #64748b; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 4px; border-radius: 12px; font-size: 11px; font-weight: 700; cursor: pointer; transition: 0.2s; }
     .nav-btn.active { color: #fff; background: linear-gradient(180deg, rgba(37, 99, 235, 0.28), rgba(124, 58, 237, 0.2)); }
     .nav-icon { font-size: 18px; }
 
-    /* Модалки */
     .modal { display: none; position: fixed; inset: 0; background: rgba(4, 6, 12, 0.86); backdrop-filter: blur(5px); align-items: center; justify-content: center; padding: 20px; z-index: 50; }
     .modal-box { background: #14192e; border: 1.5px solid #313e6e; border-radius: 20px; padding: 20px; width: 100%; max-width: 340px; text-align: center; box-shadow: 0 12px 35px rgba(0,0,0,0.6); }
     .modal-title { font-size: 18px; font-weight: 900; margin-bottom: 6px; }
@@ -216,14 +210,12 @@
       </div>
     </div>
 
-    <!-- РАЗДЕЛ: ИГРЫ -->
     <div class="tab-content active" id="tab-games">
       <div class="game-switcher">
         <button class="sw-btn active" id="sw-up" onclick="switchGame('up')">⚡ Апгрейдер</button>
         <button class="sw-btn" id="sw-duel" onclick="switchGame('duel')">⚔️ Дуэль с Русланом</button>
       </div>
 
-      <!-- АПГРЕЙДЕР -->
       <div class="sub-game active" id="game-up">
         <div class="arena">
           <div class="side-card">
@@ -252,13 +244,13 @@
         </div>
 
         <div class="card">
-          <div class="row-title"><span>1. Выберите цель</span></div>
+          <div class="row-title"><span>1. Выберите цель (звёзды или подарок)</span></div>
           <div class="target-strip" id="targetStrip"></div>
         </div>
 
         <div class="card">
           <div class="row-title">
-            <span>2. Ваша ставка (меньше цели)</span>
+            <span>2. Ваша ставка (меньше цены цели)</span>
             <span>Макс: <b id="maxBetHint" style="color:#38bdf8;">14 ⭐</b></span>
           </div>
           <div class="bet-controls">
@@ -277,7 +269,6 @@
         </div>
       </div>
 
-      <!-- ДУЭЛЬ -->
       <div class="sub-game" id="game-duel">
         <div class="card pvp-header-card">
           <div class="ruslan-ava" id="ruslanAva"><span class="bot-face" id="botFace">🧔</span></div>
@@ -335,7 +326,6 @@
       </div>
     </div>
 
-    <!-- РАЗДЕЛ: ЗАРАБОТОК -->
     <div class="tab-content" id="tab-earn">
       <div class="clicker-area">
         <div class="tap-progress-box">
@@ -353,7 +343,6 @@
       </div>
     </div>
 
-    <!-- РАЗДЕЛ: ПРОФИЛЬ -->
     <div class="tab-content" id="tab-profile">
       <div class="card">
         <div class="profile-head">
@@ -726,11 +715,9 @@
       strip.innerHTML = historyList.map(h => `<div class="hist-pill ${h.win ? 'hist-win' : 'hist-lose'}"><span>${h.icon}</span><span>${h.win ? '+' : '-'}${h.val}⭐</span></div>`).join('');
     }
 
-    /* ДУЭЛЬ */
     let duelMode = 'stars';
     let duelTargetId = 's10';
     let duelAngle = 0, duelSpinning = false;
-
     const ruslanAngryPhrases = ["Ишь ты везунчик!", "Ах ты!!!", "Читер!", "#*%+!"];
     const ruslanHappyPhrases = ["Ха-Ха! Сегодня не твой день", "Лучше иди Апгрейд покрути!", "Ну, бывают в жизни неудачи", "В следующий раз повезёт, наверное - Ха!"];
 
@@ -951,4 +938,4 @@
     updateUI();
   </script>
 </body>
-                                                                                                             </html>
+</html>
