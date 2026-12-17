@@ -758,4 +758,197 @@
     }
     function selectDuelTarget(item) {
       duelTargetId = item.id;
-      document.getElementById('duelMyIcon
+      document.getElementById('duelMyIcon').textContent = item.icon;
+      document.getElementById('duelBotIcon').textContent = item.icon;
+      document.getElementById('duelMyName').textContent = item.name;
+      document.getElementById('duelBotName').textContent = item.name;
+      document.getElementById('duelMyVal').textContent = item.price + ' ⭐';
+      document.getElementById('duelBotVal').textContent = item.price + ' ⭐';
+      buildDuelStrip();
+    }
+    function resetRuslanMood() {
+      document.getElementById('ruslanAva').classList.remove('angry', 'happy');
+      document.getElementById('botSpeech').className = 'speech-bubble';
+    }
+    function startDuel() {
+      if (duelSpinning) return;
+      const chosen = targetsList.find(t => t.id === duelTargetId); if (!chosen) return;
+      const msg = document.getElementById('duelMsg');
+      let invIdx = -1;
+      if (chosen.type === 'gift') {
+        invIdx = inventory.findIndex(i => i.name === chosen.name && i.status !== 'pending');
+        if (invIdx === -1) { msg.style.color = '#f59e0b'; msg.textContent = `Нет ${chosen.icon} ${chosen.name} в инвентаре!`; return; }
+      } else if (balance < chosen.price) {
+        msg.style.color = '#ef4444'; msg.textContent = 'Недостаточно звёзд для дуэли!'; return;
+      }
+      duelSpinning = true; document.getElementById('duelBtn').disabled = true;
+      msg.textContent = ''; resetRuslanMood();
+      document.getElementById('botSpeech').textContent = 'Ставка принята! Крутим...';
+      if (chosen.type === 'gift') { inventory.splice(invIdx, 1); saveInventory(); }
+      else { balance -= chosen.price; saveBalance(); }
+
+      const playerWins = Math.random() < 0.5;
+      const targetDeg = playerWins ? (90 + Math.random() * 160) : (270 + Math.random() * 160);
+      const extraSpins = 360 * 5;
+      const remainder = duelAngle % 360;
+      duelAngle = duelAngle - remainder + extraSpins + targetDeg;
+      document.getElementById('duelNeedleBox').style.transform = `rotate(${duelAngle}deg)`;
+
+      setTimeout(() => {
+        duelSpinning = false; document.getElementById('duelBtn').disabled = false;
+        const ava = document.getElementById('ruslanAva');
+        const speech = document.getElementById('botSpeech');
+        document.getElementById('duelWheel').classList.remove('win-glow', 'lose-glow');
+        if (playerWins) {
+          msg.style.color = '#34d399';
+          if (chosen.type === 'gift') {
+            inventory.unshift({ icon: chosen.icon, name: chosen.name, price: chosen.price, status: 'owned' });
+            inventory.unshift({ icon: chosen.icon, name: chosen.name, price: chosen.price, status: 'owned' });
+            saveInventory(); msg.textContent = `Победа! Две ${chosen.name} в инвентарь!`;
+          } else {
+            balance += chosen.price * 2; saveBalance(); msg.textContent = `Победа! +${chosen.price * 2} ⭐ (банк)`;
+          }
+          ava.classList.add('angry');
+          speech.className = 'speech-bubble angry-text';
+          speech.textContent = `"${ruslanAngryPhrases[Math.floor(Math.random() * ruslanAngryPhrases.length)]}"`;
+          document.getElementById('duelWheel').classList.add('win-glow');
+        } else {
+          msg.style.color = '#f43f5e'; msg.textContent = `Руслан забрал банк (${chosen.price * 2} ⭐)!`;
+          ava.classList.add('happy');
+          speech.className = 'speech-bubble happy-text';
+          speech.textContent = `"${ruslanHappyPhrases[Math.floor(Math.random() * ruslanHappyPhrases.length)]}"`;
+          document.getElementById('duelWheel').classList.add('lose-glow');
+        }
+        if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred(playerWins ? 'success' : 'error');
+      }, 3300);
+    }
+
+    function updateClickerUI() {
+      document.getElementById('tapCountTxt').textContent = tappedTotal;
+      document.getElementById('tapBarFill').style.width = Math.min(100, (tappedTotal / MAX_TAP) * 100) + '%';
+      if (tappedTotal >= MAX_TAP) {
+        document.getElementById('tapBtn').classList.add('maxed');
+        document.getElementById('tapMsg').style.color = '#f59e0b';
+        document.getElementById('tapMsg').textContent = 'Лимит кликера (10 000 ⭐) достигнут!';
+      }
+    }
+    function tapStar(e) {
+      if (tappedTotal >= MAX_TAP) return;
+      tappedTotal++; balance++;
+      localStorage.setItem('nightup_tapped_v4', tappedTotal);
+      saveBalance(); updateClickerUI();
+      if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
+      const plus = document.createElement('div'); plus.className = 'float-plus'; plus.textContent = '+1 ⭐';
+      const x = (e && e.clientX) ? e.clientX : window.innerWidth / 2;
+      const y = (e && e.clientY) ? e.clientY : window.innerHeight / 2;
+      plus.style.left = (x - 20 + (Math.random() * 24 - 12)) + 'px';
+      plus.style.top = (y - 30) + 'px';
+      document.body.appendChild(plus); setTimeout(() => plus.remove(), 750);
+    }
+
+    function activatePromo() {
+      const inp = document.getElementById('promoInput'); const pMsg = document.getElementById('promoMsg');
+      const code = inp.value.trim().toUpperCase();
+      if (!code) { pMsg.style.color = '#ef4444'; pMsg.textContent = 'Введите промокод'; return; }
+      if (!promoCodes[code]) { pMsg.style.color = '#ef4444'; pMsg.textContent = 'Промокод не найден'; return; }
+      if (usedPromos.includes(code)) { pMsg.style.color = '#f59e0b'; pMsg.textContent = 'Вы уже активировали этот промокод'; return; }
+      const bonus = promoCodes[code]; balance += bonus; usedPromos.push(code);
+      localStorage.setItem('nightup_promos_v6', JSON.stringify(usedPromos));
+      saveBalance(); inp.value = '';
+      pMsg.style.color = '#10b981'; pMsg.textContent = `Промокод ${code} активирован! +${bonus} ⭐`;
+      if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+    }
+
+    function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+    function closeModals() { document.querySelectorAll('.modal').forEach(m => m.style.display = 'none'); }
+    function setDep(v) { document.getElementById('depInput').value = v; }
+    function validateDep() { const inp = document.getElementById('depInput'); let v = Math.floor(Number(inp.value)); if (v > 10000) inp.value = 10000; if (v < 0) inp.value = 1; }
+    function payStars() {
+      const amount = Math.floor(Number(document.getElementById('depInput').value));
+      if (!amount || amount < 1 || amount > 10000) { alert('Укажите сумму от 1 до 10 000 звёзд'); return; }
+      closeModals(); const msg = document.getElementById('msg');
+      msg.style.color = '#38bdf8'; msg.textContent = `Счёт на ${amount} ⭐ готов к подключению сервера!`;
+    }
+    function tryWithdraw() {
+      const msg = document.getElementById('msg');
+      if (balance < 50) { switchTab('games'); msg.style.color = '#f59e0b'; msg.textContent = `Вывод доступен от 50 ⭐ (у вас ${balance} ⭐)`; return; }
+      document.getElementById('withText').textContent = `Доступно к выводу: ${balance} ⭐. Заявка отправится администратору.`;
+      openModal('withModal');
+    }
+    function confirmWithdraw() {
+      const amount = balance; balance = 0; saveBalance(); closeModals(); switchTab('games');
+      const msg = document.getElementById('msg'); msg.style.color = '#10b981'; msg.textContent = `Заявка на вывод ${amount} ⭐ создана!`;
+    }
+
+    const dailyPrizes = [
+      { type: 'stars', icon: '⭐', name: '1 Звезда', price: 1, weight: 45 },
+      { type: 'stars', icon: '🌟', name: '5 Звёзд', price: 5, weight: 30 },
+      { type: 'gift', icon: '🧸', name: 'Мишка', price: 15, weight: 14 },
+      { type: 'gift', icon: '🌹', name: 'Роза', price: 25, weight: 8 },
+      { type: 'gift', icon: '🚀', name: 'Ракета', price: 50, weight: 3 }
+    ];
+    let caseSpinning = false, caseTrackItems = [];
+    function updateDailyTimer() {
+      const lastOpen = Number(localStorage.getItem('nightup_daily_ts') || 0);
+      const diff = 24 * 60 * 60 * 1000 - (Date.now() - lastOpen);
+      const btn = document.getElementById('dailyBtn'); const sub = document.getElementById('dailySub');
+      if (diff <= 0) { btn.disabled = false; btn.textContent = 'Открыть'; sub.textContent = 'Бесплатный кейс готов!'; }
+      else {
+        btn.disabled = true;
+        const hrs = Math.floor(diff / 3600000); const mins = Math.floor((diff % 3600000) / 60000);
+        btn.textContent = `${hrs}ч ${mins}м`; sub.textContent = `Следующий через ${hrs} ч. ${mins} мин.`;
+      }
+    }
+    function buildCaseTrack() {
+      const track = document.getElementById('caseTrack'); track.innerHTML = ''; caseTrackItems = [];
+      for (let i = 0; i < 38; i++) {
+        const p = dailyPrizes[Math.floor(Math.random() * dailyPrizes.length)]; caseTrackItems.push(p);
+        const cell = document.createElement('div'); cell.className = 'case-cell';
+        cell.innerHTML = `<div class="case-cell-icon">${p.icon}</div><div class="case-cell-lbl">${p.name}</div>`;
+        track.appendChild(cell);
+      }
+    }
+    function openDailyModal() {
+      const lastOpen = Number(localStorage.getItem('nightup_daily_ts') || 0);
+      if (Date.now() - lastOpen < 24 * 60 * 60 * 1000) return;
+      document.getElementById('caseResultMsg').textContent = '';
+      document.getElementById('spinCaseBtn').disabled = false;
+      const track = document.getElementById('caseTrack'); track.style.transition = 'none'; track.style.transform = 'translateX(0px)';
+      buildCaseTrack(); openModal('dailyModal');
+    }
+    function pickWeightedDaily() {
+      const total = dailyPrizes.reduce((s, p) => s + p.weight, 0); let r = Math.random() * total;
+      for (const p of dailyPrizes) { if (r < p.weight) return p; r -= p.weight; }
+      return dailyPrizes[0];
+    }
+    function spinDailyCase() {
+      if (caseSpinning) return; caseSpinning = true;
+      document.getElementById('spinCaseBtn').disabled = true;
+      const won = pickWeightedDaily(); const winIndex = 26; caseTrackItems[winIndex] = won;
+      const track = document.getElementById('caseTrack'); const cells = track.querySelectorAll('.case-cell');
+      if (cells[winIndex]) cells[winIndex].innerHTML = `<div class="case-cell-icon">${won.icon}</div><div class="case-cell-lbl">${won.name}</div>`;
+      const offset = winIndex * 80;
+      track.style.transition = 'transform 3.2s cubic-bezier(0.12, 0.85, 0.22, 1)';
+      track.style.transform = `translateX(-${offset}px)`;
+      setTimeout(() => {
+        caseSpinning = false; localStorage.setItem('nightup_daily_ts', Date.now()); updateDailyTimer();
+        const resMsg = document.getElementById('caseResultMsg'); resMsg.style.color = '#38bdf8';
+        if (won.type === 'stars') { balance += won.price; saveBalance(); resMsg.textContent = `Выпало: ${won.icon} ${won.name}!`; }
+        else { inventory.unshift({ icon: won.icon, name: won.name, price: won.price, status: 'owned' }); saveInventory(); resMsg.textContent = `Подарок: ${won.icon} ${won.name} (${won.price} ⭐)!`; }
+        if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+      }, 3300);
+    }
+
+    initSpaceStars();
+    buildTargetStrip();
+    buildDuelStrip();
+    saveBalance();
+    renderInventory();
+    renderCraft();
+    renderHistory();
+    updateClickerUI();
+    updateDailyTimer();
+    updateUI();
+  </script>
+</body>
+                                                                                                             </html>
