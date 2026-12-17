@@ -100,6 +100,7 @@
     .ruslan-ava.angry { border-color: #ef4444; box-shadow: 0 0 18px rgba(239, 68, 68, 0.65); animation: shakeHead 0.45s ease-in-out; }
     .ruslan-ava.angry .bot-face { filter: sepia(1) saturate(6) hue-rotate(-50deg) brightness(0.85); }
     .ruslan-ava.happy { border-color: #10b981; box-shadow: 0 0 18px rgba(16, 185, 129, 0.65); animation: bounceLaugh 0.5s ease-in-out 2; }
+    .ruslan-ava.happy .bot-face { filter: brightness(1.15) saturate(1.4); }
     @keyframes shakeHead { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px) rotate(-4deg); } 75% { transform: translateX(5px) rotate(4deg); } }
     @keyframes bounceLaugh { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px) rotate(3deg); } }
     .bot-face { transition: filter 0.3s; }
@@ -775,7 +776,7 @@
       else { balance -= chosen.price; saveBalance(); }
 
       const playerWins = Math.random() < 0.5;
-      const targetDeg = playerWins ? (90 + Math.random() * 160) : (270 + Math.random() * 160);
+      const targetDeg = playerWins ? (10 + Math.random() * 160) : (190 + Math.random() * 160);
       const extraSpins = 360 * 5;
       const remainder = duelAngle % 360;
       duelAngle = duelAngle - remainder + extraSpins + targetDeg;
@@ -786,6 +787,7 @@
         const ava = document.getElementById('ruslanAva');
         const speech = document.getElementById('botSpeech');
         document.getElementById('duelWheel').classList.remove('win-glow', 'lose-glow');
+
         if (playerWins) {
           msg.style.color = '#34d399';
           if (chosen.type === 'gift') {
@@ -938,4 +940,4 @@
     updateUI();
   </script>
 </body>
-</html>
+              </html>
