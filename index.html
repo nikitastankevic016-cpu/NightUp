@@ -9,12 +9,22 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; user-select: none; -webkit-tap-highlight-color: transparent; }
     body { background: #05070f; color: #fff; display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding: 14px 14px 92px; overflow-x: hidden; position: relative; perspective: 1000px; }
 
+    /* ЭКРАН ЗАГРУЗКИ */
+    .loading-screen { position: fixed; inset: 0; z-index: 999; background: radial-gradient(ellipse at top, #161b3d 0%, #090c18 55%, #04050a 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; transition: opacity 0.6s ease, visibility 0.6s ease; }
+    .loading-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .loading-logo { font-size: 42px; font-weight: 900; letter-spacing: -1px; background: linear-gradient(90deg, #38bdf8, #a855f7, #f472b6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 24px rgba(168, 85, 247, 0.6)); animation: logoPulse 1.6s ease-in-out infinite alternate; }
+    @keyframes logoPulse { 0% { transform: scale(1); } 100% { transform: scale(1.05); } }
+    .loading-spinner { width: 42px; height: 42px; border-radius: 50%; border: 4px solid rgba(96, 165, 250, 0.25); border-top-color: #38bdf8; animation: spin 0.9s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-text { font-size: 15px; font-weight: 900; color: #fff; text-align: center; }
+    .loading-sub { font-size: 12px; font-weight: 700; color: #94a3b8; text-align: center; margin-top: -6px; }
+
+    /* ЖИВОЙ КОСМОС */
     .space-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; background: radial-gradient(ellipse at top, #161b3d 0%, #090c18 55%, #04050a 100%); }
-    .nebula { position: absolute; width: 360px; height: 360px; border-radius: 50%; filter: blur(75px); opacity: 0.45; animation: nebulaFloat 12s ease-in-out infinite alternate; }
+    .nebula { position: absolute; width: 320px; height: 320px; border-radius: 50%; filter: blur(75px); opacity: 0.42; animation: nebulaFloat 14s ease-in-out infinite alternate; }
     .nebula-1 { top: -100px; left: -70px; background: #4f46e5; }
-    .nebula-2 { bottom: 5%; right: -90px; background: #9333ea; animation-delay: -4s; }
-    .nebula-3 { top: 35%; left: 40%; width: 240px; height: 240px; background: #0ea5e9; opacity: 0.22; animation-delay: -8s; }
-    @keyframes nebulaFloat { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(18px, -14px) scale(1.08); } }
+    .nebula-2 { bottom: 5%; right: -90px; background: #9333ea; animation-delay: -5s; }
+    @keyframes nebulaFloat { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(16px, -12px) scale(1.06); } }
     .bg-star { position: absolute; background: #fff; border-radius: 50%; opacity: 0.75; animation: starDrift linear infinite, starTwinkle ease-in-out infinite alternate; }
     .bg-star.cross { border-radius: 0; background: transparent; }
     .bg-star.cross::before, .bg-star.cross::after { content: ''; position: absolute; background: #fff; box-shadow: 0 0 6px #93c5fd; }
@@ -22,16 +32,15 @@
     .bg-star.cross::after { top: 50%; left: 0; height: 1px; width: 100%; transform: translateY(-50%); }
     @keyframes starDrift { 0% { transform: translateY(105vh); } 100% { transform: translateY(-10vh); } }
     @keyframes starTwinkle { 0% { opacity: 0.25; } 100% { opacity: 0.95; } }
-    .planet { position: absolute; border-radius: 50%; pointer-events: none; opacity: 0.55; animation: planetFloat 18s ease-in-out infinite alternate; }
-    .planet-1 { width: 70px; height: 70px; top: 14%; right: -18px; background: radial-gradient(circle at 35% 35%, #93c5fd, #1d4ed8 65%, #0f172a); box-shadow: 0 0 24px rgba(59,130,246,0.35); }
-    .planet-2 { width: 46px; height: 46px; bottom: 22%; left: -14px; background: radial-gradient(circle at 35% 35%, #fbcfe8, #a21caf 65%, #1e1b4b); box-shadow: 0 0 20px rgba(192,38,211,0.35); }
-    @keyframes planetFloat { 0% { transform: translateY(0); } 100% { transform: translateY(-14px); } }
-    .meteor { position: absolute; width: 90px; height: 2px; background: linear-gradient(90deg, transparent, #fff, #93c5fd); border-radius: 99px; opacity: 0; transform: rotate(-35deg); animation: meteorFall 7s linear infinite; }
-    .meteor-1 { top: -20px; left: 65%; animation-delay: 1s; }
-    .meteor-2 { top: 10%; left: 15%; animation-delay: 5s; }
-    @keyframes meteorFall { 0% { transform: translate(0, 0) rotate(-35deg); opacity: 0; } 8% { opacity: 1; } 22% { opacity: 0; } 100% { transform: translate(-260px, 220px) rotate(-35deg); opacity: 0; } }
-    .bg-fly-rocket { position: fixed; left: -70px; bottom: 12%; font-size: 26px; opacity: 0; pointer-events: none; z-index: 1; animation: flyAcross 16s linear infinite; filter: drop-shadow(0 0 8px rgba(250,204,21,0.6)); }
-    @keyframes flyAcross { 0% { transform: translate(0, 0) rotate(15deg); opacity: 0; } 5% { opacity: 0.8; } 20% { opacity: 0.8; } 30% { transform: translate(115vw, -18vh) rotate(15deg); opacity: 0; } 100% { opacity: 0; } }
+    .planet { position: absolute; border-radius: 50%; pointer-events: none; opacity: 0.5; animation: planetFloat 20s ease-in-out infinite alternate; }
+    .planet-1 { width: 64px; height: 64px; top: 14%; right: -18px; background: radial-gradient(circle at 35% 35%, #93c5fd, #1d4ed8 65%, #0f172a); box-shadow: 0 0 22px rgba(59,130,246,0.35); }
+    .planet-2 { width: 42px; height: 42px; bottom: 22%; left: -14px; background: radial-gradient(circle at 35% 35%, #fbcfe8, #a21caf 65%, #1e1b4b); box-shadow: 0 0 18px rgba(192,38,211,0.35); }
+    @keyframes planetFloat { 0% { transform: translateY(0); } 100% { transform: translateY(-12px); } }
+    .meteor { position: absolute; width: 80px; height: 2px; background: linear-gradient(90deg, transparent, #fff, #93c5fd); border-radius: 99px; opacity: 0; transform: rotate(-35deg); animation: meteorFall 9s linear infinite; }
+    .meteor-1 { top: -20px; left: 65%; animation-delay: 2s; }
+    @keyframes meteorFall { 0% { transform: translate(0, 0) rotate(-35deg); opacity: 0; } 8% { opacity: 1; } 20% { opacity: 0; } 100% { transform: translate(-240px, 200px) rotate(-35deg); opacity: 0; } }
+    .bg-fly-rocket { position: fixed; left: -70px; bottom: 12%; font-size: 24px; opacity: 0; pointer-events: none; z-index: 1; animation: flyAcross 22s linear infinite; filter: drop-shadow(0 0 8px rgba(250,204,21,0.6)); }
+    @keyframes flyAcross { 0% { transform: translate(0, 0) rotate(15deg); opacity: 0; } 5% { opacity: 0.7; } 18% { opacity: 0.7; } 28% { transform: translate(115vw, -18vh) rotate(15deg); opacity: 0; } 100% { opacity: 0; } }
 
     .app-wrap { position: relative; z-index: 2; width: 100%; max-width: 390px; display: flex; flex-direction: column; align-items: center; }
 
@@ -41,49 +50,46 @@
     .balance { background: linear-gradient(180deg, #1a2142, #0e1328); padding: 7px 10px; border-radius: 12px; font-weight: 800; font-size: 13px; border: 1px solid #34417a; white-space: nowrap; box-shadow: 0 3px 0 #070a16, 0 6px 14px rgba(0,0,0,0.5); }
     .btn-small { padding: 8px 11px; border-radius: 12px; border: none; font-weight: 800; font-size: 12px; cursor: pointer; white-space: nowrap; transition: 0.15s; }
     .btn-dep { background: linear-gradient(135deg, #2563eb, #06b6d4); color: #fff; box-shadow: 0 3px 0 #123c8a, 0 4px 14px rgba(6, 182, 212, 0.4); }
-    .btn-dep:active { transform: translateY(2px); box-shadow: 0 1px 0 #123c8a; }
     .btn-with { background: linear-gradient(180deg, #1f2747, #121730); color: #64748b; border: 1px solid #2a3356; box-shadow: 0 3px 0 #070a16; }
-    .btn-with.active { background: linear-gradient(135deg, #10b981, #059669); color: #fff; border-color: #10b981; box-shadow: 0 3px 0 #064e3b, 0 4px 14px rgba(16, 185, 129, 0.45); }
+    .btn-with.active { background: linear-gradient(135deg, #10b981, #059669); color: #fff; border-color: #10b981; }
 
     .tab-content { width: 100%; display: none; flex-direction: column; align-items: center; }
     .tab-content.active { display: flex; }
 
     /* МЕНЮ ИГР */
     .games-menu { width: 100%; display: flex; flex-direction: column; gap: 14px; perspective: 900px; }
-    .games-menu-title { font-size: 26px; font-weight: 900; text-align: left; width: 100%; margin-bottom: 2px; color: #fff; letter-spacing: -0.5px; text-shadow: 0 2px 12px rgba(56,189,248,0.35); }
-    .game-big-card { position: relative; width: 100%; height: 172px; border-radius: 22px; border: 2px solid #3b4a7a; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; padding: 16px; text-align: left; transition: transform 0.18s, box-shadow 0.25s; transform-style: preserve-3d; }
+    .games-menu-title { font-size: 26px; font-weight: 900; text-align: left; width: 100%; margin-bottom: 2px; color: #fff; text-shadow: 0 2px 12px rgba(56,189,248,0.35); }
+    .game-big-card { position: relative; width: 100%; height: 168px; border-radius: 22px; border: 2px solid #3b4a7a; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; padding: 16px; text-align: left; transition: transform 0.18s; }
+    .game-big-card:active { transform: scale(0.97); }
     .game-big-card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(125deg, rgba(255,255,255,0.16) 0%, transparent 38%, transparent 65%, rgba(255,255,255,0.06) 100%); pointer-events: none; }
-    .game-big-card::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(0,0,0,0.35); }
-    .game-big-card:active { transform: scale(0.97) rotateX(2deg); }
     .game-card-up { background: radial-gradient(circle at 80% 35%, #4c3599 0%, #1a1442 65%, #0b0a1f 100%); border-color: #8b7bf0; box-shadow: 0 8px 0 #0b0920, 0 16px 32px rgba(109,91,208,0.35); }
     .game-card-rocket { background: radial-gradient(circle at 70% 35%, #128271 0%, #0a3440 65%, #07131c 100%); border-color: #2dd4bf; box-shadow: 0 8px 0 #052228, 0 16px 32px rgba(45,212,191,0.3); }
     .game-card-duel { background: radial-gradient(circle at 75% 35%, #742455 0%, #2a1232 65%, #100816 100%); border-color: #e879f9; box-shadow: 0 8px 0 #170820, 0 16px 32px rgba(232,121,249,0.28); }
     .game-card-dice { background: radial-gradient(circle at 75% 35%, #8a3416 0%, #2e1328 65%, #120812 100%); border-color: #fb923c; box-shadow: 0 8px 0 #1a0a0a, 0 16px 32px rgba(251,146,60,0.28); }
     .game-card-name { font-size: 24px; font-weight: 900; color: #fff; margin-bottom: 4px; text-shadow: 0 2px 10px rgba(0,0,0,0.65); }
     .game-card-desc { font-size: 13px; font-weight: 700; color: #dbe4ff; max-width: 62%; line-height: 1.3; text-shadow: 0 1px 6px rgba(0,0,0,0.6); }
-    .game-card-art { position: absolute; right: 14px; top: 50%; transform: translateY(-50%) translateZ(30px); font-size: 86px; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.55)) drop-shadow(0 0 18px rgba(255,255,255,0.35)); pointer-events: none; }
+    .game-card-art { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 82px; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.55)) drop-shadow(0 0 18px rgba(255,255,255,0.35)); pointer-events: none; }
     .game-card-online { position: absolute; top: 12px; right: 12px; background: rgba(15,23,42,0.8); border: 1px solid rgba(56,189,248,0.55); color: #7dd3fc; font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 99px; display: flex; align-items: center; gap: 5px; }
     .game-card-online::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #22d3ee; box-shadow: 0 0 8px #22d3ee; animation: onlinePulse 1.4s infinite; }
     @keyframes onlinePulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
-    .game-card-live { position: absolute; top: 12px; left: 12px; background: rgba(16, 185, 129, 0.25); border: 1px solid #10b981; color: #6ee7b7; font-size: 10px; font-weight: 900; padding: 3px 8px; border-radius: 99px; display: flex; align-items: center; gap: 4px; box-shadow: 0 0 12px rgba(16,185,129,0.45); }
-    .game-card-live::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #10b981; box-shadow: 0 0 8px #10b981; animation: livePulse 1.2s infinite; }
-    @keyframes livePulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    .game-card-live { position: absolute; top: 12px; left: 12px; background: rgba(16, 185, 129, 0.25); border: 1px solid #10b981; color: #6ee7b7; font-size: 10px; font-weight: 900; padding: 3px 8px; border-radius: 99px; }
+    .game-card-live::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #10b981; box-shadow: 0 0 8px #10b981; margin-right: 4px; }
 
     .sub-game { width: 100%; display: none; flex-direction: column; align-items: center; }
     .sub-game.active { display: flex; }
     .back-bar { width: 100%; display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-    .back-btn { background: linear-gradient(180deg, #1f2747, #121730); border: 1px solid #34417a; color: #fff; font-size: 13px; font-weight: 800; padding: 8px 12px; border-radius: 12px; cursor: pointer; display: flex; align-items: center; gap: 6px; box-shadow: 0 3px 0 #070a16; }
-    .back-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #070a16; }
+    .back-btn { background: linear-gradient(180deg, #1f2747, #121730); border: 1px solid #34417a; color: #fff; font-size: 13px; font-weight: 800; padding: 8px 12px; border-radius: 12px; cursor: pointer; box-shadow: 0 3px 0 #070a16; }
     .back-title { font-size: 16px; font-weight: 900; color: #fff; }
-    .online-pill { background: rgba(8, 145, 178, 0.18); border: 1px solid rgba(34, 211, 238, 0.45); color: #67e8f9; font-size: 11px; font-weight: 800; padding: 5px 9px; border-radius: 99px; display: flex; align-items: center; gap: 5px; }
-    .online-pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #22d3ee; box-shadow: 0 0 8px #22d3ee; animation: onlinePulse 1.4s infinite; }
+    .online-pill { background: rgba(8, 145, 178, 0.18); border: 1px solid rgba(34, 211, 238, 0.45); color: #67e8f9; font-size: 10px; font-weight: 800; padding: 4px 8px; border-radius: 99px; display: flex; align-items: center; gap: 4px; }
+    .online-pill::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #22d3ee; box-shadow: 0 0 8px #22d3ee; }
 
-    .arena { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 2px 0 14px; }
-    .side-card { width: 82px; height: 140px; background: linear-gradient(180deg, rgba(28, 35, 66, 0.96) 0%, rgba(13, 17, 34, 0.98) 100%); border: 1.5px solid #35427a; border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 6px 4px; flex-shrink: 0; box-shadow: 0 6px 0 #080b1a, 0 12px 24px rgba(0, 0, 0, 0.55); }
+    .arena { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 4px; margin: 2px 0 14px; }
+    .side-card { width: 74px; height: 136px; background: linear-gradient(180deg, rgba(28, 35, 66, 0.96) 0%, rgba(13, 17, 34, 0.98) 100%); border: 1.5px solid #35427a; border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 6px 3px; flex-shrink: 0; box-shadow: 0 6px 0 #080b1a, 0 12px 24px rgba(0, 0, 0, 0.55); }
     .side-card.win-side { border-color: #60a5fa; background: linear-gradient(180deg, rgba(32, 46, 92, 0.96) 0%, rgba(15, 22, 46, 0.98) 100%); box-shadow: 0 6px 0 #0b1430, 0 0 26px rgba(59, 130, 246, 0.38); }
-    .side-lbl { font-size: 9px; font-weight: 800; color: #8b98c7; text-transform: uppercase; letter-spacing: 0.5px; }
-    .side-gift-icon { font-size: 34px; line-height: 1.1; filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.35)); }
-    .side-gift-name { font-size: 10px; font-weight: 700; color: #e2e8f0; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 72px; }
+    .side-lbl { font-size: 9px; font-weight: 800; color: #8b98c7; text-transform: uppercase; }
+    .side-gift-icon { font-size: 34px; line-height: 1.1; filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.35)); display: flex; align-items: center; justify-content: center; }
+    .side-gift-icon img { width: 46px; height: 46px; object-fit: cover; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.5); }
+    .side-gift-name { font-size: 9px; font-weight: 700; color: #e2e8f0; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 68px; }
     .side-num { font-size: 13px; font-weight: 900; color: #facc15; text-align: center; line-height: 1.1; }
 
     .wheel-wrap { position: relative; width: 186px; height: 186px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
@@ -115,18 +121,17 @@
     .target-strip::-webkit-scrollbar { display: none; }
     .t-chip { flex-shrink: 0; background: linear-gradient(180deg, #1c2344, #121734); border: 1px solid #33417a; border-radius: 13px; padding: 8px 10px; display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 68px; color: #e2e8f0; cursor: pointer; transition: 0.15s; box-shadow: 0 3px 0 #0a0e20; }
     .t-chip.selected { border-color: #38bdf8; background: linear-gradient(180deg, rgba(37, 99, 235, 0.45), rgba(124, 58, 237, 0.35)); color: #fff; box-shadow: 0 3px 0 #162a5e, 0 0 18px rgba(56, 189, 248, 0.35); }
-    .t-chip-icon { font-size: 21px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); }
+    .t-chip-icon { font-size: 21px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); display: flex; align-items: center; justify-content: center; }
+    .t-chip-icon img { width: 36px; height: 36px; object-fit: cover; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.5); }
     .t-chip-name { font-size: 10px; font-weight: 700; color: #cbd5e1; }
     .t-chip-price { font-size: 11px; font-weight: 800; color: #facc15; }
-    .t-chip img { width: 28px; height: 28px; object-fit: contain; border-radius: 6px; }
 
     .bet-controls { display: flex; align-items: center; gap: 6px; width: 100%; }
     .bet-input { flex: 1; min-width: 0; max-width: 100%; background: #070a16; border: 1px solid #33417a; border-radius: 12px; color: #fff; font-size: 16px; font-weight: 800; padding: 10px 6px; text-align: center; outline: none; box-shadow: inset 0 2px 6px rgba(0,0,0,0.6); }
-    .bet-input:focus { border-color: #38bdf8; }
     .quick-btn { flex-shrink: 0; background: linear-gradient(180deg, #232c54, #161d3b); border: 1px solid #36457a; border-radius: 12px; color: #e2e8f0; font-weight: 700; padding: 10px 10px; cursor: pointer; font-size: 12px; box-shadow: 0 3px 0 #090c1c; }
     .quick-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #090c1c; }
 
-    .btn-play { width: 100%; padding: 15px; border: none; border-radius: 16px; background: linear-gradient(90deg, #2563eb, #7c3aed, #db2777); background-size: 200% auto; color: #fff; font-size: 16px; font-weight: 900; letter-spacing: 0.3px; cursor: pointer; box-shadow: 0 5px 0 #1b1245, 0 8px 24px rgba(124, 58, 237, 0.5); transition: 0.2s; }
+    .btn-play { width: 100%; padding: 15px; border: none; border-radius: 16px; background: linear-gradient(90deg, #2563eb, #7c3aed, #db2777); color: #fff; font-size: 16px; font-weight: 900; letter-spacing: 0.3px; cursor: pointer; box-shadow: 0 5px 0 #1b1245, 0 8px 24px rgba(124, 58, 237, 0.5); transition: 0.2s; }
     .btn-play:active { transform: translateY(3px); box-shadow: 0 2px 0 #1b1245; }
     .btn-play:disabled { opacity: 0.5; box-shadow: none; transform: none; }
     .msg { margin-top: 10px; font-size: 13px; font-weight: 800; min-height: 20px; text-align: center; }
@@ -159,7 +164,6 @@
     .rocket-crash-flash { position: absolute; inset: 0; background: radial-gradient(circle, rgba(244,63,94,0.55), transparent 70%); opacity: 0; pointer-events: none; z-index: 6; }
     .rocket-crash-flash.show { animation: crashFlash 0.5s ease-out; }
     @keyframes crashFlash { 0% { opacity: 1; } 100% { opacity: 0; } }
-
     .rocket-action-box { width: 100%; background: linear-gradient(180deg, rgba(24, 30, 56, 0.96), rgba(14, 18, 36, 0.98)); border: 1.5px solid #3a4a85; border-radius: 18px; padding: 12px; margin-bottom: 10px; box-shadow: 0 5px 0 #080b1a, 0 10px 22px rgba(0,0,0,0.45); }
     .rocket-action-lbl { font-size: 11px; font-weight: 800; color: #8b98c7; text-align: center; margin-bottom: 8px; }
     .rocket-main-btn { width: 100%; padding: 14px; border: none; border-radius: 14px; background: linear-gradient(90deg, #2563eb, #7c3aed, #db2777); color: #fff; font-size: 16px; font-weight: 900; cursor: pointer; box-shadow: 0 4px 0 #1b1245, 0 6px 20px rgba(124,58,237,0.5); transition: 0.15s; }
@@ -167,11 +171,10 @@
     .rocket-main-btn:disabled { opacity: 0.45; box-shadow: none; transform: none; }
     .rocket-main-btn.cashout { background: linear-gradient(90deg, #facc15, #f97316, #ef4444); color: #1a0b05; box-shadow: 0 4px 0 #6b2a06, 0 0 26px rgba(250,204,21,0.65); animation: cashPulse 0.8s infinite alternate; }
     @keyframes cashPulse { 0% { filter: brightness(1); } 100% { filter: brightness(1.18); } }
-
     .rocket-panel { width: 100%; background: linear-gradient(180deg, rgba(24, 30, 56, 0.94), rgba(14, 18, 36, 0.96)); border: 1px solid #2d3a6e; border-radius: 18px; padding: 12px; margin-bottom: 10px; box-shadow: 0 4px 0 #090c1c, 0 10px 22px rgba(0,0,0,0.4); }
     .rocket-bank-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
-    .bank-box { background: #0d1226; border: 1px solid #2a3768; border-radius: 14px; padding: 10px 12px; box-shadow: inset 0 2px 8px rgba(0,0,0,0.5); }
-    .bank-lbl { font-size: 10px; font-weight: 800; color: #7c89b8; text-transform: uppercase; letter-spacing: 0.4px; }
+    .bank-box { background: #0d1226; border: 1px solid #2a3768; border-radius: 14px; padding: 10px 12px; }
+    .bank-lbl { font-size: 10px; font-weight: 800; color: #7c89b8; text-transform: uppercase; }
     .bank-val { font-size: 18px; font-weight: 900; color: #facc15; margin-top: 3px; }
     .bank-val.players { color: #fff; }
     .rocket-player-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; background: linear-gradient(180deg, #131a36, #0d1226); margin-bottom: 6px; border: 1px solid #263262; box-shadow: 0 2px 0 #070a16; }
@@ -194,7 +197,7 @@
 
     /* ДУЭЛЬ */
     .pvp-header-card { display: flex; align-items: center; gap: 12px; background: linear-gradient(135deg, rgba(26, 32, 62, 0.96), rgba(40, 24, 58, 0.94)); border: 1.5px solid #40518f; }
-    .ruslan-ava { width: 64px; height: 64px; border-radius: 18px; overflow: hidden; flex-shrink: 0; border: 2px solid #60a5fa; background: #1e293b; transition: border-color 0.3s, box-shadow 0.3s; display: flex; align-items: center; justify-content: center; }
+    .ruslan-ava { width: 64px; height: 64px; border-radius: 18px; overflow: hidden; flex-shrink: 0; border: 2px solid #60a5fa; background: #1e293b; display: flex; align-items: center; justify-content: center; }
     .ruslan-ava img { width: 100%; height: 100%; object-fit: cover; }
     .ruslan-ava.angry { border-color: #ef4444; box-shadow: 0 0 20px rgba(239, 68, 68, 0.7); animation: shakeHead 0.45s ease-in-out; }
     .ruslan-ava.angry img { filter: sepia(1) saturate(8) hue-rotate(-50deg) brightness(0.8) contrast(1.1); }
@@ -215,11 +218,10 @@
     .pvp-m-btn { padding: 8px; border-radius: 10px; border: 1px solid #2d3861; background: #14192e; color: #94a3b8; font-size: 12px; font-weight: 800; cursor: pointer; }
     .pvp-m-btn.active { border-color: #38bdf8; background: rgba(56, 189, 248, 0.18); color: #fff; }
 
-    /* КОСТИ (красивое поле) */
-    .dice-table { position: relative; width: 100%; background: radial-gradient(circle at 50% 40%, #27346a 0%, #11162e 60%, #090c1c 100%); border: 2px solid #44569c; border-radius: 24px; padding: 16px 10px; margin-bottom: 10px; overflow: hidden; box-shadow: 0 8px 0 #070a16, 0 18px 36px rgba(0,0,0,0.55), inset 0 0 30px rgba(56,189,248,0.08); }
-    .dice-table::before { content: ''; position: absolute; inset: 6px; border: 1px dashed rgba(125,211,252,0.18); border-radius: 18px; pointer-events: none; }
+    /* КОСТИ */
+    .dice-table { position: relative; width: 100%; background: radial-gradient(circle at 50% 40%, #27346a 0%, #11162e 60%, #090c1c 100%); border: 2px solid #44569c; border-radius: 24px; padding: 16px 10px; margin-bottom: 10px; overflow: hidden; box-shadow: 0 8px 0 #070a16, 0 18px 36px rgba(0,0,0,0.55); }
     .dice-dealer { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 12px; background: linear-gradient(180deg, rgba(9, 12, 24, 0.9), rgba(16,22,44,0.9)); border: 1px solid #4a5c9e; border-radius: 16px; padding: 9px 12px; box-shadow: 0 3px 0 #05070f; }
-    .dealer-ava { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #64748b, #1e293b); display: flex; align-items: center; justify-content: center; font-size: 21px; border: 2px solid #94a3b8; box-shadow: 0 0 12px rgba(148,163,184,0.4); }
+    .dealer-ava { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #64748b, #1e293b); display: flex; align-items: center; justify-content: center; font-size: 21px; border: 2px solid #94a3b8; }
     .dealer-info { text-align: left; }
     .dealer-name { font-size: 13px; font-weight: 900; color: #fff; }
     .dealer-sub { font-size: 10px; font-weight: 700; color: #94a3b8; }
@@ -238,7 +240,7 @@
     .dice-bank-lbl { font-size: 12px; font-weight: 800; color: #94a3b8; }
     .dice-bank-lbl b { color: #facc15; }
 
-    /* ПРОФИЛЬ */
+    /* ПРОФИЛЬ + МАГАЗИН */
     .profile-head { display: flex; align-items: center; gap: 13px; }
     .avatar { width: 54px; height: 54px; border-radius: 50%; background: linear-gradient(135deg, #2563eb, #9333ea); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 900; overflow: hidden; flex-shrink: 0; border: 2px solid #38bdf8; box-shadow: 0 0 16px rgba(56,189,248,0.4); }
     .avatar img { width: 100%; height: 100%; object-fit: cover; }
@@ -254,40 +256,50 @@
     .daily-icon { font-size: 38px; filter: drop-shadow(0 0 12px rgba(250, 204, 21, 0.6)); }
     .daily-title { font-size: 14px; font-weight: 900; color: #fff; }
     .daily-sub { font-size: 11px; color: #cbd5e1; margin-top: 2px; }
-    .btn-daily { flex-shrink: 0; background: linear-gradient(135deg, #f59e0b, #ea580c); border: none; border-radius: 12px; color: #fff; font-weight: 800; font-size: 12px; padding: 10px 14px; cursor: pointer; box-shadow: 0 3px 0 #7c2d12, 0 4px 14px rgba(245, 158, 11, 0.45); }
-    .btn-daily:active { transform: translateY(2px); box-shadow: 0 1px 0 #7c2d12; }
+    .btn-daily { flex-shrink: 0; background: linear-gradient(135deg, #f59e0b, #ea580c); border: none; border-radius: 12px; color: #fff; font-weight: 800; font-size: 12px; padding: 10px 14px; cursor: pointer; box-shadow: 0 3px 0 #7c2d12; }
     .btn-daily:disabled { background: #1e2540; color: #94a3b8; box-shadow: none; cursor: not-allowed; }
     .promo-row { display: flex; gap: 6px; width: 100%; }
-    .promo-input { flex: 1; min-width: 0; background: #070a16; border: 1px solid #2d3861; border-radius: 11px; color: #fff; font-size: 14px; font-weight: 700; padding: 11px; text-transform: uppercase; outline: none; box-shadow: inset 0 2px 6px rgba(0,0,0,0.5); }
+    .promo-input { flex: 1; min-width: 0; background: #070a16; border: 1px solid #2d3861; border-radius: 11px; color: #fff; font-size: 14px; font-weight: 700; padding: 11px; text-transform: uppercase; outline: none; }
     .promo-btn { flex-shrink: 0; background: linear-gradient(135deg, #2563eb, #7c3aed); border: none; border-radius: 11px; color: #fff; font-weight: 800; padding: 0 15px; font-size: 13px; cursor: pointer; box-shadow: 0 3px 0 #1b1245; }
-    .promo-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #1b1245; }
     .promo-msg { margin-top: 9px; font-size: 13px; font-weight: 700; min-height: 18px; }
     .admin-box { display: none; width: 100%; margin-top: 10px; background: rgba(250, 204, 21, 0.08); border: 1px solid rgba(250, 204, 21, 0.4); border-radius: 12px; padding: 10px; }
     .admin-box.show { display: block; }
     .admin-title { font-size: 12px; font-weight: 900; color: #facc15; margin-bottom: 8px; }
+
+    /* МАГАЗИН */
+    .shop-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; width: 100%; }
+    .shop-item { background: linear-gradient(180deg, #171e3b, #0f142b); border: 1px solid #2e3b6f; border-radius: 14px; padding: 10px; display: flex; flex-direction: column; align-items: center; gap: 5px; box-shadow: 0 3px 0 #080b1a; }
+    .shop-icon { font-size: 38px; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5)); }
+    .shop-icon img { width: 44px; height: 44px; object-fit: cover; border-radius: 10px; }
+    .shop-name { font-size: 13px; font-weight: 800; color: #fff; }
+    .shop-price { font-size: 12px; font-weight: 700; color: #facc15; }
+    .shop-buy { width: 100%; margin-top: 4px; padding: 8px; border: none; border-radius: 9px; background: linear-gradient(135deg, #2563eb, #7c3aed); color: #fff; font-size: 12px; font-weight: 800; cursor: pointer; box-shadow: 0 2px 0 #1b1245; }
+    .shop-buy:disabled { opacity: 0.4; box-shadow: none; cursor: not-allowed; }
+
     .inv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; width: 100%; }
     .inv-empty { text-align: center; font-size: 13px; color: #64748b; padding: 14px 0; }
     .inv-item { background: linear-gradient(180deg, #171e3b, #0f142b); border: 1px solid #2e3b6f; border-radius: 14px; padding: 10px; display: flex; flex-direction: column; align-items: center; gap: 5px; box-shadow: 0 3px 0 #080b1a; }
     .inv-icon { font-size: 38px; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5)); }
+    .inv-icon img { width: 44px; height: 44px; object-fit: cover; border-radius: 10px; }
     .inv-name { font-size: 13px; font-weight: 800; color: #fff; }
     .inv-price { font-size: 12px; font-weight: 700; color: #facc15; }
     .inv-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; width: 100%; margin-top: 4px; }
     .inv-btn { border: none; border-radius: 8px; padding: 7px 4px; font-size: 11px; font-weight: 800; cursor: pointer; }
     .btn-sell { background: #1e293b; color: #38bdf8; border: 1px solid #334155; }
     .btn-out { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
-    .btn-cancel-out { background: #1e293b; color: #f59e0b; border: 1px solid #334155; width: 100%; margin-top: 4px; }
+    .btn-cancel-out { background: #1e293b; color: #f59e0b; border: 1px solid #334155; width: 100%; margin-top: 4px; padding: 7px 4px; font-size: 11px; font-weight: 800; border-radius: 8px; cursor: pointer; }
     .inv-status { font-size: 11px; font-weight: 700; color: #f59e0b; padding: 6px 0; text-align: center; width: 100%; background: rgba(245, 158, 11, 0.12); border-radius: 8px; margin-top: 4px; }
 
-    /* НИЖНЕЕ МЕНЮ (3 вкладки) */
+    /* НИЖНЕЕ МЕНЮ */
     .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(11, 14, 26, 0.97); backdrop-filter: blur(12px); border-top: 1px solid #2a3564; display: flex; justify-content: center; padding: 8px 10px 13px; z-index: 40; }
     .nav-inner { width: 100%; max-width: 390px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .nav-btn { background: transparent; border: none; color: #64748b; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 4px; border-radius: 12px; font-size: 11px; font-weight: 700; cursor: pointer; transition: 0.2s; }
-    .nav-btn.active { color: #fff; background: linear-gradient(180deg, rgba(37, 99, 235, 0.32), rgba(124, 58, 237, 0.24)); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12); }
+    .nav-btn.active { color: #fff; background: linear-gradient(180deg, rgba(37, 99, 235, 0.32), rgba(124, 58, 237, 0.24)); }
     .nav-icon { font-size: 18px; }
 
     /* МОДАЛКИ */
     .modal { display: none; position: fixed; inset: 0; background: rgba(4, 6, 12, 0.88); backdrop-filter: blur(6px); align-items: center; justify-content: center; padding: 20px; z-index: 50; }
-    .modal-box { background: linear-gradient(180deg, #1a2144, #10152c); border: 1.5px solid #3d4d8c; border-radius: 22px; padding: 20px; width: 100%; max-width: 340px; text-align: center; box-shadow: 0 14px 40px rgba(0,0,0,0.7), 0 0 30px rgba(59,130,246,0.15); }
+    .modal-box { background: linear-gradient(180deg, #1a2144, #10152c); border: 1.5px solid #3d4d8c; border-radius: 22px; padding: 20px; width: 100%; max-width: 340px; text-align: center; box-shadow: 0 14px 40px rgba(0,0,0,0.7); }
     .modal-title { font-size: 18px; font-weight: 900; margin-bottom: 6px; }
     .modal-sub { font-size: 13px; color: #94a3b8; margin-bottom: 14px; line-height: 1.4; }
     .dep-input { width: 100%; background: #070a16; border: 1px solid #36416b; border-radius: 11px; color: #fff; font-size: 18px; font-weight: 800; padding: 11px; text-align: center; margin-bottom: 10px; outline: none; }
@@ -295,23 +307,29 @@
     .dep-opt { background: #1e2540; border: 1px solid #2f3a63; color: #cbd5e1; padding: 8px 0; border-radius: 9px; font-weight: 700; font-size: 12px; cursor: pointer; }
     .btn-pay-stars { width: 100%; padding: 13px; border: none; border-radius: 12px; background: linear-gradient(135deg, #2563eb, #06b6d4); color: #fff; font-size: 15px; font-weight: 800; cursor: pointer; margin-bottom: 6px; box-shadow: 0 3px 0 #0c3c6b; }
     .close-btn { background: transparent; border: none; color: #94a3b8; font-size: 13px; padding: 6px; cursor: pointer; }
-    .case-roulette { width: 100%; height: 104px; background: radial-gradient(circle at 50% 50%, #10183a 0%, #070a16 100%); border: 2px solid #6366f1; border-radius: 16px; position: relative; overflow: hidden; display: flex; align-items: center; margin: 12px 0 16px; box-shadow: inset 0 0 24px rgba(0,0,0,0.8), 0 0 20px rgba(99,102,241,0.3); }
-    .case-pointer { position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; background: #facc15; z-index: 10; transform: translateX(-50%); box-shadow: 0 0 12px #facc15, 0 0 24px #facc15; }
+    .case-roulette { width: 100%; height: 104px; background: radial-gradient(circle at 50% 50%, #10183a 0%, #070a16 100%); border: 2px solid #6366f1; border-radius: 16px; position: relative; overflow: hidden; display: flex; align-items: center; margin: 12px 0 16px; }
+    .case-pointer { position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; background: #facc15; z-index: 10; transform: translateX(-50%); box-shadow: 0 0 12px #facc15; }
     .case-track { display: flex; gap: 8px; padding-left: 115px; }
-    .case-cell { min-width: 74px; height: 78px; background: linear-gradient(180deg, #1d264d, #121732); border: 1px solid #3c4c88; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; flex-shrink: 0; box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 4px 10px rgba(0,0,0,0.45); }
-    .case-cell-icon { font-size: 30px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.55)); }
+    .case-cell { min-width: 74px; height: 78px; background: linear-gradient(180deg, #1d264d, #121732); border: 1px solid #3c4c88; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; flex-shrink: 0; }
+    .case-cell-icon { font-size: 30px; }
     .case-cell-lbl { font-size: 10px; font-weight: 800; color: #e2e8f0; }
   </style>
 </head><body>
 
+  <!-- ЭКРАН ЗАГРУЗКИ -->
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loading-logo">NightUp</div>
+    <div class="loading-spinner"></div>
+    <div class="loading-text">Загрузка...</div>
+    <div class="loading-sub">Заходи в NightUp и делай найс ап</div>
+  </div>
+
   <div class="space-bg" id="spaceBg">
     <div class="nebula nebula-1"></div>
     <div class="nebula nebula-2"></div>
-    <div class="nebula nebula-3"></div>
     <div class="planet planet-1"></div>
     <div class="planet planet-2"></div>
     <div class="meteor meteor-1"></div>
-    <div class="meteor meteor-2"></div>
   </div>
   <div class="bg-fly-rocket">🚀</div>
 
@@ -319,7 +337,7 @@
     <div class="header">
       <div class="logo">NightUp</div>
       <div class="wallet">
-        <div class="balance">⭐ <span id="balTop">0</span></div>
+        <div class="balance">⭐ <span id="balTop">5</span></div>
         <button class="btn-small btn-dep" onclick="openModal('depModal')">+ Донат</button>
         <button class="btn-small btn-with" id="withBtn" onclick="tryWithdraw()">Вывод</button>
       </div>
@@ -366,7 +384,7 @@
         <div class="back-bar">
           <button class="back-btn" onclick="closeGame()">← Назад</button>
           <div class="back-title">Апгрейд</div>
-          <div class="online-pill" id="online-up-game">Играют сейчас: <b id="onlineUpNum">0</b></div>
+          <div class="online-pill">Играют сейчас: <b id="onlineUpNum">0</b></div>
         </div>
 
         <div class="arena">
@@ -494,7 +512,7 @@
         </div>
 
         <div class="card pvp-header-card">
-          <div class="ruslan-ava" id="ruslanAva"><img id="botFace" src="ruslan.jpg" alt="Руслан"></div>
+          <div class="ruslan-ava" id="ruslanAva"><img id="botFace" src="Screenshot_20261217_054707_com_zhiliaoapp_musically_DetailActivity.jpg" alt="Руслан"></div>
           <div class="ruslan-chat">
             <div class="ruslan-name-row">
               <span class="ruslan-name">Руслан</span>
@@ -574,7 +592,7 @@
               <div class="seat-status">ждёт</div>
             </div>
             <div class="dice-seat" id="seat-ruslan">
-              <div class="seat-ava"><img src="ruslan.jpg" alt="Руслан"></div>
+              <div class="seat-ava"><img src="Screenshot_20261217_054707_com_zhiliaoapp_musically_DetailActivity.jpg" alt="Руслан"></div>
               <div class="seat-name">Русланчик</div>
               <div class="seat-dice">🎲 🎲</div>
               <div class="seat-sum">0</div>
@@ -613,7 +631,6 @@
           <div class="msg" id="diceMsg"></div>
         </div>
       </div>
-
     </div>
 
     <!-- ПРОФИЛЬ -->
@@ -632,7 +649,7 @@
         <div class="prof-bal-box">
           <div>
             <div style="font-size:12px; color:#94a3b8;">Текущий баланс</div>
-            <div class="prof-bal-val">⭐ <span id="balProf">0</span></div>
+            <div class="prof-bal-val">⭐ <span id="balProf">5</span></div>
           </div>
           <div class="prof-actions">
             <button class="btn-small btn-dep" onclick="openModal('depModal')">Пополнить</button>
@@ -671,12 +688,20 @@
         </div>
         <div class="promo-msg" id="promoMsg"></div>
 
-        <!-- Секретный админ-блок -->
         <div class="admin-box" id="adminBox">
           <div class="admin-title">⚡ Админ-панель начисления</div>
           <input type="number" id="adminAmount" class="dep-input" placeholder="Сколько начислить?" style="margin-bottom:8px;">
           <button class="btn-pay-stars" onclick="adminAddMoney()">Начислить ⭐</button>
         </div>
+      </div>
+
+      <!-- МАГАЗИН -->
+      <div class="card">
+        <div class="row-title">
+          <span>Магазин подарков</span>
+          <span style="color:#facc15; font-weight:700;">⭐ <span id="balShop">5</span></span>
+        </div>
+        <div class="shop-grid" id="shopGrid"></div>
       </div>
     </div>
   </div>
@@ -752,34 +777,53 @@
 
     function initSpaceStars() {
       const bg = document.getElementById('spaceBg');
-      for (let i = 0; i < 42; i++) {
+      for (let i = 0; i < 24; i++) {
         const star = document.createElement('div');
         const isCross = Math.random() < 0.25;
         star.className = 'bg-star' + (isCross ? ' cross' : '');
         const size = isCross ? (5 + Math.random() * 5).toFixed(1) + 'px' : (1 + Math.random() * 2.2).toFixed(1) + 'px';
         star.style.width = size; star.style.height = size;
         star.style.left = (Math.random() * 100) + '%';
-        star.style.animationDuration = `${(14 + Math.random() * 22).toFixed(1)}s, ${(1.5 + Math.random() * 2.5).toFixed(1)}s`;
+        star.style.animationDuration = `${(16 + Math.random() * 24).toFixed(1)}s, ${(2 + Math.random() * 2.5).toFixed(1)}s`;
         star.style.animationDelay = `${(-Math.random() * 25).toFixed(1)}s, 0s`;
         bg.appendChild(star);
       }
     }
 
     /* ===== СОСТОЯНИЕ ===== */
-    let balance = Number(localStorage.getItem('nightup_bal_v10') || 0);
-    let inventory = JSON.parse(localStorage.getItem('nightup_inv_v5') || '[]');
-    let historyList = JSON.parse(localStorage.getItem('nightup_hist_v2') || '[]');
+    const BAL_KEY = 'nightup_bal_v11';
+    let balance = localStorage.getItem(BAL_KEY);
+    balance = balance === null ? 5 : Number(balance);
+    if (localStorage.getItem(BAL_KEY) === null) localStorage.setItem(BAL_KEY, 5);
+
+    let inventory = JSON.parse(localStorage.getItem('nightup_inv_v6') || '[]');
+    let historyList = JSON.parse(localStorage.getItem('nightup_hist_v3') || '[]');
 
     const promoCodes = {
-      '832D': 5,
-      '390SG': 10,
-      '483XH': 10
+      '5732§': 5,
+      '4921§': 5,
+      '9493§': 5,
+      '8321§': 5,
+      '9294§': 5,
+      '§0281§': 10,
+      '§0831§': 10,
+      '§0172§': 10,
+      '§0323§': 10
     };
     const ADMIN_CODE = '$$$89ADMIN98$$$';
-    let usedPromos = JSON.parse(localStorage.getItem('nightup_promos_v8') || '[]');
-    let isAdmin = localStorage.getItem('nightup_admin_v1') === '1';
+    let usedPromos = JSON.parse(localStorage.getItem('nightup_promos_v9') || '[]');
+    let isAdmin = localStorage.getItem('nightup_admin_v2') === '1';
 
-     const BROWNIE_IMG = 'gifts/Screenshot_20261217_225144_org_telegram_messenger_LaunchActivity.jpg';
+    /* Пути к картинкам */
+    const IMG = {
+      brownie: 'gifts/IMG_20261218_220447_890.jpg',
+      snakes: 'gifts/IMG_20261218_220446_791.jpg',
+      mittens: 'gifts/IMG_20261218_221942_338.jpg',
+      eyesBrown: 'gifts/IMG_20261218_221756_384.jpg',
+      eyesGreen: 'gifts/IMG_20261218_221849_532.jpg'
+    };
+    const RUSLAN_IMG = 'Screenshot_20261217_054707_com_zhiliaoapp_musically_DetailActivity.jpg';
+
     const targetsList = [
       { id: 's1',     type: 'stars', icon: '⭐', name: '1 Звезда',  price: 1 },
       { id: 's2',     type: 'stars', icon: '⭐', name: '2 Звезды',  price: 2 },
@@ -797,7 +841,11 @@
       { id: 'trophy', type: 'gift',  icon: '🏆', name: 'Кубок',     price: 100 },
       { id: 'ring',   type: 'gift',  icon: '💍', name: 'Кольцо',    price: 100 },
       { id: 'gem',    type: 'gift',  icon: '💎', name: 'Алмаз',     price: 150 },
-      { id: 'brownie',type: 'gift',  img: BROWNIE_IMG, icon: '💩', name: 'Happy Brownie', price: 720 }
+      { id: 'brownie',type: 'gift',  img: IMG.brownie, icon: '💩', name: 'Happy Brownie', price: 720 },
+      { id: 'snakes', type: 'gift',  img: IMG.snakes, icon: '🐍', name: 'Pet Snakes', price: 1109 },
+      { id: 'eyes1',  type: 'gift',  img: IMG.eyesBrown, icon: '👁️', name: 'Evil Eyes (Brown)', price: 2184 },
+      { id: 'eyes2',  type: 'gift',  img: IMG.eyesGreen, icon: '🟢', name: 'Evil Eyes (Green)', price: 3035 },
+      { id: 'mittens',type: 'gift',  img: IMG.mittens, icon: '🧤', name: 'Snow Mittens', price: 4269 }
     ];
 
     let selectedTarget = targetsList[10];
@@ -807,31 +855,22 @@
     let spinning = false;
 
     /* ===== ОНЛАЙН-СЧЁТЧИК ===== */
-    function randomOnline() {
-      return Math.floor(792 + Math.random() * (1402 - 792 + 1));
-    }
+    function randomOnline() { return Math.floor(792 + Math.random() * (1402 - 792 + 1)); }
     function refreshOnline() {
-      const n1 = randomOnline();
-      const n2 = randomOnline();
-      const n3 = randomOnline();
-      const n4 = randomOnline();
+      const n1 = randomOnline(), n2 = randomOnline(), n3 = randomOnline(), n4 = randomOnline();
       const setTxt = (id, val) => {
         const el = document.getElementById(id);
         if (!el) return;
         const span = el.querySelector('span');
-        if (span) span.textContent = val;
-        else el.textContent = val;
+        if (span) span.textContent = val; else el.textContent = val;
       };
-      setTxt('online-up', n1);
-      setTxt('online-rocket', n2);
-      setTxt('online-duel', n3);
-      setTxt('online-dice', n4);
+      setTxt('online-up', n1); setTxt('online-rocket', n2); setTxt('online-duel', n3); setTxt('online-dice', n4);
       const upNum = document.getElementById('onlineUpNum'); if (upNum) upNum.textContent = n1;
       const rkNum = document.getElementById('onlineRocketNum'); if (rkNum) rkNum.textContent = n2;
       const dlNum = document.getElementById('onlineDuelNum'); if (dlNum) dlNum.textContent = n3;
       const dcNum = document.getElementById('onlineDiceNum'); if (dcNum) dcNum.textContent = n4;
     }
-    setInterval(refreshOnline, 1700);
+    setInterval(refreshOnline, 2000);
 
     /* ===== НАВИГАЦИЯ ===== */
     function switchTab(tab) {
@@ -844,7 +883,7 @@
       } else {
         document.getElementById('tab-' + tab).classList.add('active');
         document.getElementById('nav-' + tab).classList.add('active');
-        if (tab === 'profile') { renderInventory(); updateDailyTimer(); }
+        if (tab === 'profile') { renderInventory(); renderShop(); updateDailyTimer(); }
         if (tab === 'games') closeGame();
       }
     }
@@ -868,17 +907,19 @@
 
     /* ===== БАЛАНС И ИНВЕНТАРЬ ===== */
     function saveBalance() {
-      localStorage.setItem('nightup_bal_v10', balance);
+      localStorage.setItem(BAL_KEY, balance);
       document.getElementById('balTop').textContent = balance;
       document.getElementById('balProf').textContent = balance;
+      const balShop = document.getElementById('balShop'); if (balShop) balShop.textContent = balance;
       ['withBtn', 'withBtnProf'].forEach(id => {
         const b = document.getElementById(id);
         if (b) b.classList.toggle('active', balance >= 50);
       });
     }
     function saveInventory() {
-      localStorage.setItem('nightup_inv_v5', JSON.stringify(inventory));
+      localStorage.setItem('nightup_inv_v6', JSON.stringify(inventory));
       renderInventory();
+      renderShop();
     }
     function renderInventory() {
       const container = document.getElementById('invContainer');
@@ -886,7 +927,7 @@
       if (inventory.length === 0) { container.innerHTML = '<div class="inv-empty">Инвентарь пуст. Выигрывайте подарки!</div>'; return; }
       let html = '<div class="inv-grid">';
       inventory.forEach((item, idx) => {
-        const iconHtml = item.img ? `<img src="${item.img}" style="width:38px;height:38px;object-fit:contain;border-radius:8px;">` : item.icon;
+        const iconHtml = item.img ? `<img src="${item.img}" alt="">` : item.icon;
         html += `<div class="inv-item"><div class="inv-icon">${iconHtml}</div><div class="inv-name">${item.name}</div><div class="inv-price">${item.price} ⭐</div>`;
         if (item.status === 'pending') {
           html += `<div class="inv-status">На выводе ⏳</div><button class="inv-btn btn-cancel-out" onclick="cancelGiftWithdraw(${idx})">Отменить вывод</button>`;
@@ -911,6 +952,30 @@
     function cancelGiftWithdraw(idx) {
       const item = inventory[idx]; if (!item || item.status !== 'pending') return;
       item.status = 'owned'; saveInventory();
+      if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+    }
+
+    /* ===== МАГАЗИН ===== */
+    const shopItems = targetsList.filter(t => t.type === 'gift' && t.price <= 150);
+    function renderShop() {
+      const grid = document.getElementById('shopGrid'); if (!grid) return;
+      grid.innerHTML = '';
+      shopItems.forEach(item => {
+        const can = balance >= item.price;
+        const iconHtml = item.img ? `<img src="${item.img}" alt="">` : item.icon;
+        const div = document.createElement('div');
+        div.className = 'shop-item';
+        div.innerHTML = `<div class="shop-icon">${iconHtml}</div><div class="shop-name">${item.name}</div><div class="shop-price">${item.price} ⭐</div>
+          <button class="shop-buy" ${can ? '' : 'disabled'} onclick="buyGift('${item.id}')">Купить</button>`;
+        grid.appendChild(div);
+      });
+    }
+    function buyGift(id) {
+      const item = targetsList.find(t => t.id === id); if (!item) return;
+      if (balance < item.price) return;
+      balance -= item.price;
+      inventory.unshift({ icon: item.icon, img: item.img || null, name: item.name, price: item.price, status: 'owned' });
+      saveBalance(); saveInventory();
       if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
     }
 
@@ -974,7 +1039,7 @@
       if (upBetMode === 'gift' && selectedUpBetGift) {
         starsBox.style.display = 'none';
         document.getElementById('modeUpLbl').textContent = 'Подарок из инвентаря';
-        document.getElementById('leftCardIcon').innerHTML = selectedUpBetGift.img ? `<img src="${selectedUpBetGift.img}" style="width:34px;height:34px;object-fit:contain;">` : selectedUpBetGift.icon;
+        document.getElementById('leftCardIcon').innerHTML = selectedUpBetGift.img ? `<img src="${selectedUpBetGift.img}" alt="">` : selectedUpBetGift.icon;
         document.getElementById('leftCardName').textContent = selectedUpBetGift.name;
         document.getElementById('leftCardVal').textContent = selectedUpBetGift.price + ' ⭐';
       } else {
@@ -988,7 +1053,7 @@
         document.getElementById('leftCardVal').textContent = bet + ' ⭐';
       }
 
-      document.getElementById('giftIcon').innerHTML = selectedTarget.img ? `<img src="${selectedTarget.img}" style="width:34px;height:34px;object-fit:contain;">` : selectedTarget.icon;
+      document.getElementById('giftIcon').innerHTML = selectedTarget.img ? `<img src="${selectedTarget.img}" alt="">` : selectedTarget.icon;
       document.getElementById('giftName').textContent = selectedTarget.type === 'stars' ? 'Звёзды' : selectedTarget.name;
       document.getElementById('rightCardVal').textContent = selectedTarget.price + ' ⭐';
 
@@ -1073,7 +1138,7 @@
     function addHistory(win, icon, val) {
       historyList.unshift({ win, icon, val });
       if (historyList.length > 15) historyList.pop();
-      localStorage.setItem('nightup_hist_v2', JSON.stringify(historyList));
+      localStorage.setItem('nightup_hist_v3', JSON.stringify(historyList));
       renderHistory();
     }
     function renderHistory() {
@@ -1114,8 +1179,8 @@
     }
     function selectDuelTarget(item) {
       duelTargetId = item.id;
-      document.getElementById('duelMyIcon').innerHTML = item.img ? `<img src="${item.img}" style="width:34px;height:34px;object-fit:contain;">` : item.icon;
-      document.getElementById('duelBotIcon').innerHTML = item.img ? `<img src="${item.img}" style="width:34px;height:34px;object-fit:contain;">` : item.icon;
+      document.getElementById('duelMyIcon').innerHTML = item.img ? `<img src="${item.img}" alt="">` : item.icon;
+      document.getElementById('duelBotIcon').innerHTML = item.img ? `<img src="${item.img}" alt="">` : item.icon;
       document.getElementById('duelMyName').textContent = item.name;
       document.getElementById('duelBotName').textContent = item.name;
       document.getElementById('duelMyVal').textContent = item.price + ' ⭐';
@@ -1185,35 +1250,33 @@
       const raw = inp.value.trim();
       const code = raw.toUpperCase();
 
-      // Секретный админ-код
       if (raw === ADMIN_CODE) {
         isAdmin = true;
-        localStorage.setItem('nightup_admin_v1', '1');
+        localStorage.setItem('nightup_admin_v2', '1');
         document.getElementById('adminBox').classList.add('show');
-        pMsg.style.color = '#facc15';
-        pMsg.textContent = '⚡ Админ-режим активирован!';
-        inp.value = '';
-        return;
+        pMsg.style.color = '#facc15'; pMsg.textContent = '⚡ Админ-режим активирован!';
+        inp.value = ''; return;
       }
 
+      const normalized = raw.replace('§', '§'); // символ § не преобразуется в верхний
       if (!code) { pMsg.style.color = '#ef4444'; pMsg.textContent = 'Введите промокод'; return; }
-      if (!promoCodes[code]) { pMsg.style.color = '#ef4444'; pMsg.textContent = 'Промокод не найден'; return; }
-      if (usedPromos.includes(code)) { pMsg.style.color = '#f59e0b'; pMsg.textContent = 'Вы уже активировали этот промокод'; return; }
-      const bonus = promoCodes[code]; balance += bonus; usedPromos.push(code);
-      localStorage.setItem('nightup_promos_v8', JSON.stringify(usedPromos));
+      // Проверяем и как есть, и в верхнем регистре (для латинских букв)
+      const foundKey = Object.keys(promoCodes).find(k => k.toUpperCase() === code) || Object.keys(promoCodes).find(k => k === normalized);
+      if (!foundKey) { pMsg.style.color = '#ef4444'; pMsg.textContent = 'Промокод не найден'; return; }
+      if (usedPromos.includes(foundKey)) { pMsg.style.color = '#f59e0b'; pMsg.textContent = 'Вы уже активировали этот промокод'; return; }
+      const bonus = promoCodes[foundKey]; balance += bonus; usedPromos.push(foundKey);
+      localStorage.setItem('nightup_promos_v9', JSON.stringify(usedPromos));
       saveBalance(); inp.value = '';
-      pMsg.style.color = '#10b981'; pMsg.textContent = `Промокод ${code} активирован! +${bonus} ⭐`;
+      pMsg.style.color = '#10b981'; pMsg.textContent = `Промокод ${foundKey} активирован! +${bonus} ⭐`;
       if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
     }
     function adminAddMoney() {
       const amount = Math.floor(Number(document.getElementById('adminAmount').value));
       if (!amount || amount < 1) return;
-      balance += amount;
-      saveBalance();
+      balance += amount; saveBalance();
       document.getElementById('adminAmount').value = '';
       const pMsg = document.getElementById('promoMsg');
-      pMsg.style.color = '#facc15';
-      pMsg.textContent = `⚡ Начислено +${amount} ⭐`;
+      pMsg.style.color = '#facc15'; pMsg.textContent = `⚡ Начислено +${amount} ⭐`;
     }
 
     /* ===== МОДАЛКИ ===== */
@@ -1320,7 +1383,7 @@
     }
     function randBotBet() {
       const r = Math.random();
-      if (r < 0.45) return 1 + Math.floor(Math.random() * 4); // мелкие 1-4
+      if (r < 0.45) return 1 + Math.floor(Math.random() * 4);
       const nice = [10, 20, 40, 50, 100, 150, 200, 250, 300, 333, 350, 400, 500, 750, 872, 1000];
       return nice[Math.floor(Math.random() * nice.length)];
     }
@@ -1330,7 +1393,7 @@
       rocketMyBet = 0; rocketMyCashed = false; rocketBetPlacedThisRound = false;
       rocketCoeff = 1; rocketPlayers = [];
 
-      const count = 7 + Math.floor(Math.random() * 5); // 7-11 ботов
+      const count = 7 + Math.floor(Math.random() * 5);
       const shuffled = [...botNames].sort(() => Math.random() - 0.5);
       for (let i = 0; i < count; i++) {
         rocketPlayers.push({
@@ -1619,11 +1682,17 @@
     refreshOnline();
     saveBalance();
     renderInventory();
+    renderShop();
     renderHistory();
     updateDailyTimer();
     renderRocketLastStrip();
     if (isAdmin) document.getElementById('adminBox').classList.add('show');
     document.getElementById('rocketBetInput').addEventListener('input', updateRocketMainBtn);
+
+    // Скрываем экран загрузки через 1.2 сек
+    setTimeout(() => {
+      document.getElementById('loadingScreen').classList.add('hidden');
+    }, 1200);
   </script>
 </body>
   </html>
