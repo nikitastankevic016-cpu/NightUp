@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <script>window.onerror = function(e, u, l) { alert("Ошибка: " + e + " | Строка: " + l); };</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>NightUp</title>
@@ -20,12 +19,12 @@
     .loading-text { font-size: 15px; font-weight: 900; color: #fff; text-align: center; }
     .loading-sub { font-size: 12px; font-weight: 700; color: #94a3b8; text-align: center; margin-top: -6px; }
 
-    /* КОСМОС */
+    /* КОСМОС (оптимизировано) */
     .space-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; background: radial-gradient(ellipse at top, #161b3d 0%, #090c18 55%, #04050a 100%); }
-    .nebula { position: absolute; width: 320px; height: 320px; border-radius: 50%; filter: blur(75px); opacity: 0.42; animation: nebulaFloat 14s ease-in-out infinite alternate; }
+    .nebula { position: absolute; width: 300px; height: 300px; border-radius: 50%; filter: blur(75px); opacity: 0.4; animation: nebulaFloat 14s ease-in-out infinite alternate; }
     .nebula-1 { top: -100px; left: -70px; background: #4f46e5; }
     .nebula-2 { bottom: 5%; right: -90px; background: #9333ea; animation-delay: -5s; }
-    @keyframes nebulaFloat { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(16px, -12px) scale(1.06); } }
+    @keyframes nebulaFloat { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(14px, -10px) scale(1.05); } }
     .bg-star { position: absolute; background: #fff; border-radius: 50%; opacity: 0.75; animation: starDrift linear infinite, starTwinkle ease-in-out infinite alternate; }
     .bg-star.cross { border-radius: 0; background: transparent; }
     .bg-star.cross::before, .bg-star.cross::after { content: ''; position: absolute; background: #fff; box-shadow: 0 0 6px #93c5fd; }
@@ -33,220 +32,240 @@
     .bg-star.cross::after { top: 50%; left: 0; height: 1px; width: 100%; transform: translateY(-50%); }
     @keyframes starDrift { 0% { transform: translateY(105vh); } 100% { transform: translateY(-10vh); } }
     @keyframes starTwinkle { 0% { opacity: 0.25; } 100% { opacity: 0.95; } }
-    .planet { position: absolute; border-radius: 50%; pointer-events: none; opacity: 0.5; animation: planetFloat 20s ease-in-out infinite alternate; }
-    .planet-1 { width: 64px; height: 64px; top: 14%; right: -18px; background: radial-gradient(circle at 35% 35%, #93c5fd, #1d4ed8 65%, #0f172a); box-shadow: 0 0 22px rgba(59,130,246,0.35); }
-    .planet-2 { width: 42px; height: 42px; bottom: 22%; left: -14px; background: radial-gradient(circle at 35% 35%, #fbcfe8, #a21caf 65%, #1e1b4b); box-shadow: 0 0 18px rgba(192,38,211,0.35); }
-    @keyframes planetFloat { 0% { transform: translateY(0); } 100% { transform: translateY(-12px); } }
-    .meteor { position: absolute; width: 80px; height: 2px; background: linear-gradient(90deg, transparent, #fff, #93c5fd); border-radius: 99px; opacity: 0; transform: rotate(-35deg); animation: meteorFall 9s linear infinite; }
+    .planet { position: absolute; border-radius: 50%; pointer-events: none; opacity: 0.45; animation: planetFloat 20s ease-in-out infinite alternate; }
+    .planet-1 { width: 60px; height: 60px; top: 14%; right: -16px; background: radial-gradient(circle at 35% 35%, #93c5fd, #1d4ed8 65%, #0f172a); }
+    .planet-2 { width: 40px; height: 40px; bottom: 22%; left: -12px; background: radial-gradient(circle at 35% 35%, #fbcfe8, #a21caf 65%, #1e1b4b); }
+    @keyframes planetFloat { 0% { transform: translateY(0); } 100% { transform: translateY(-10px); } }
+    .meteor { position: absolute; width: 70px; height: 2px; background: linear-gradient(90deg, transparent, #fff, #93c5fd); border-radius: 99px; opacity: 0; transform: rotate(-35deg); animation: meteorFall 10s linear infinite; }
     .meteor-1 { top: -20px; left: 65%; animation-delay: 2s; }
-    @keyframes meteorFall { 0% { transform: translate(0, 0) rotate(-35deg); opacity: 0; } 8% { opacity: 1; } 20% { opacity: 0; } 100% { transform: translate(-240px, 200px) rotate(-35deg); opacity: 0; } }
-    .bg-fly-rocket { position: fixed; left: -70px; bottom: 12%; font-size: 24px; opacity: 0; pointer-events: none; z-index: 1; animation: flyAcross 22s linear infinite; filter: drop-shadow(0 0 8px rgba(250,204,21,0.6)); }
-    @keyframes flyAcross { 0% { transform: translate(0, 0) rotate(15deg); opacity: 0; } 5% { opacity: 0.7; } 18% { opacity: 0.7; } 28% { transform: translate(115vw, -18vh) rotate(15deg); opacity: 0; } 100% { opacity: 0; } }
+    @keyframes meteorFall { 0% { transform: translate(0, 0) rotate(-35deg); opacity: 0; } 8% { opacity: 1; } 20% { opacity: 0; } 100% { transform: translate(-220px, 180px) rotate(-35deg); opacity: 0; } }
 
     .app-wrap { position: relative; z-index: 2; width: 100%; max-width: 390px; display: flex; flex-direction: column; align-items: center; }
     .header { width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 6px; flex-wrap: nowrap; }
     .logo { font-size: 22px; font-weight: 900; letter-spacing: -0.5px; background: linear-gradient(90deg, #38bdf8, #a855f7, #f472b6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; flex-shrink: 0; filter: drop-shadow(0 0 14px rgba(168, 85, 247, 0.55)); }
     .wallet { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
-    .balance { background: linear-gradient(180deg, #1a2142, #0e1328); padding: 7px 10px; border-radius: 12px; font-weight: 800; font-size: 13px; border: 1px solid #34417a; white-space: nowrap; box-shadow: 0 3px 0 #070a16, 0 6px 14px rgba(0,0,0,0.5); }
-    .btn-small { padding: 8px 11px; border-radius: 12px; border: none; font-weight: 800; font-size: 12px; cursor: pointer; white-space: nowrap; transition: 0.15s; }
-    .btn-dep { background: linear-gradient(135deg, #2563eb, #06b6d4); color: #fff; box-shadow: 0 3px 0 #123c8a, 0 4px 14px rgba(6, 182, 212, 0.4); }
+    .balance { background: linear-gradient(180deg, #1a2142, #0e1328); padding: 7px 10px; border-radius: 12px; font-weight: 800; font-size: 13px; border: 1px solid #34417a; white-space: nowrap; box-shadow: 0 3px 0 #070a16; }
+    .btn-small { padding: 8px 11px; border-radius: 12px; border: none; font-weight: 800; font-size: 12px; cursor: pointer; white-space: nowrap; }
+    .btn-dep { background: linear-gradient(135deg, #2563eb, #06b6d4); color: #fff; box-shadow: 0 3px 0 #123c8a; }
     .btn-with { background: linear-gradient(180deg, #1f2747, #121730); color: #64748b; border: 1px solid #2a3356; box-shadow: 0 3px 0 #070a16; }
     .btn-with.active { background: linear-gradient(135deg, #10b981, #059669); color: #fff; border-color: #10b981; }
 
     .tab-content { width: 100%; display: none; flex-direction: column; align-items: center; }
     .tab-content.active { display: flex; }
 
-    /* МЕНЮ ИГР (теперь 5 карточек: Апгрейд, Ракета, Дуэль, Кости, Блэкджек) */
-    .games-menu { width: 100%; display: flex; flex-direction: column; gap: 12px; perspective: 900px; }
+    /* МЕНЮ ИГР */
+    .games-menu { width: 100%; display: flex; flex-direction: column; gap: 10px; }
     .games-menu-title { font-size: 26px; font-weight: 900; text-align: left; width: 100%; margin-bottom: 2px; color: #fff; text-shadow: 0 2px 12px rgba(56,189,248,0.35); }
-    .game-big-card { position: relative; width: 100%; height: 152px; border-radius: 22px; border: 2px solid #3b4a7a; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; padding: 14px 16px; text-align: left; transition: transform 0.18s; }
+    .game-big-card { position: relative; width: 100%; height: 130px; border-radius: 20px; border: 2px solid #3b4a7a; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; padding: 12px 14px; text-align: left; transition: transform 0.15s; }
     .game-big-card:active { transform: scale(0.97); }
-    .game-big-card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(125deg, rgba(255,255,255,0.16) 0%, transparent 38%, transparent 65%, rgba(255,255,255,0.06) 100%); pointer-events: none; }
-    .game-card-up { background: radial-gradient(circle at 80% 35%, #4c3599 0%, #1a1442 65%, #0b0a1f 100%); border-color: #8b7bf0; box-shadow: 0 8px 0 #0b0920, 0 16px 32px rgba(109,91,208,0.35); }
-    .game-card-rocket { background: radial-gradient(circle at 70% 35%, #128271 0%, #0a3440 65%, #07131c 100%); border-color: #2dd4bf; box-shadow: 0 8px 0 #052228, 0 16px 32px rgba(45,212,191,0.3); }
-    .game-card-duel { background: radial-gradient(circle at 75% 35%, #742455 0%, #2a1232 65%, #100816 100%); border-color: #e879f9; box-shadow: 0 8px 0 #170820, 0 16px 32px rgba(232,121,249,0.28); }
-    .game-card-dice { background: radial-gradient(circle at 75% 35%, #8a3416 0%, #2e1328 65%, #120812 100%); border-color: #fb923c; box-shadow: 0 8px 0 #1a0a0a, 0 16px 32px rgba(251,146,60,0.28); }
-    .game-card-bj { background: radial-gradient(circle at 75% 35%, #0e5c3a 0%, #0c2a24 65%, #07130f 100%); border-color: #34d399; box-shadow: 0 8px 0 #062218, 0 16px 32px rgba(52,211,153,0.28); }
-    .game-card-name { font-size: 22px; font-weight: 900; color: #fff; margin-bottom: 3px; text-shadow: 0 2px 10px rgba(0,0,0,0.65); }
-    .game-card-desc { font-size: 12px; font-weight: 700; color: #dbe4ff; max-width: 62%; line-height: 1.3; text-shadow: 0 1px 6px rgba(0,0,0,0.6); }
-    .game-card-art { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 74px; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.55)) drop-shadow(0 0 18px rgba(255,255,255,0.35)); pointer-events: none; }
-    .game-card-online { position: absolute; top: 10px; right: 10px; background: rgba(15,23,42,0.8); border: 1px solid rgba(56,189,248,0.55); color: #7dd3fc; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 99px; display: flex; align-items: center; gap: 4px; }
+    .game-big-card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(125deg, rgba(255,255,255,0.15) 0%, transparent 38%, transparent 65%, rgba(255,255,255,0.06) 100%); pointer-events: none; }
+    .game-card-up { background: radial-gradient(circle at 80% 35%, #4c3599 0%, #1a1442 65%, #0b0a1f 100%); border-color: #8b7bf0; box-shadow: 0 6px 0 #0b0920, 0 12px 26px rgba(109,91,208,0.35); }
+    .game-card-rocket { background: radial-gradient(circle at 70% 35%, #128271 0%, #0a3440 65%, #07131c 100%); border-color: #2dd4bf; box-shadow: 0 6px 0 #052228, 0 12px 26px rgba(45,212,191,0.3); }
+    .game-card-duel { background: radial-gradient(circle at 75% 35%, #742455 0%, #2a1232 65%, #100816 100%); border-color: #e879f9; box-shadow: 0 6px 0 #170820, 0 12px 26px rgba(232,121,249,0.28); }
+    .game-card-dice { background: radial-gradient(circle at 75% 35%, #8a3416 0%, #2e1328 65%, #120812 100%); border-color: #fb923c; box-shadow: 0 6px 0 #1a0a0a, 0 12px 26px rgba(251,146,60,0.28); }
+    .game-card-bj { background: radial-gradient(circle at 75% 35%, #0e5c3a 0%, #0c2a24 65%, #07130f 100%); border-color: #34d399; box-shadow: 0 6px 0 #062218, 0 12px 26px rgba(52,211,153,0.28); }
+    .game-card-roulette { background: radial-gradient(circle at 75% 35%, #7f1d1d 0%, #2a0f14 65%, #100608 100%); border-color: #f87171; box-shadow: 0 6px 0 #220608, 0 12px 26px rgba(248,113,113,0.28); }
+    .game-card-name { font-size: 19px; font-weight: 900; color: #fff; margin-bottom: 2px; text-shadow: 0 2px 10px rgba(0,0,0,0.65); }
+    .game-card-desc { font-size: 11px; font-weight: 700; color: #dbe4ff; max-width: 62%; line-height: 1.25; }
+    .game-card-art { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 60px; filter: drop-shadow(0 8px 16px rgba(0,0,0,0.55)); pointer-events: none; }
+    .game-card-online { position: absolute; top: 8px; right: 8px; background: rgba(15,23,42,0.8); border: 1px solid rgba(56,189,248,0.55); color: #7dd3fc; font-size: 9px; font-weight: 800; padding: 3px 7px; border-radius: 99px; display: flex; align-items: center; gap: 4px; }
     .game-card-online::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #22d3ee; box-shadow: 0 0 8px #22d3ee; animation: onlinePulse 1.4s infinite; }
     @keyframes onlinePulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
-    .game-card-live { position: absolute; top: 10px; left: 10px; background: rgba(16, 185, 129, 0.25); border: 1px solid #10b981; color: #6ee7b7; font-size: 9px; font-weight: 900; padding: 3px 7px; border-radius: 99px; }
-    .game-card-live::before { content: ''; display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: #10b981; box-shadow: 0 0 8px #10b981; margin-right: 3px; }
+    .game-card-live { position: absolute; top: 8px; left: 8px; background: rgba(16, 185, 129, 0.25); border: 1px solid #10b981; color: #6ee7b7; font-size: 9px; font-weight: 900; padding: 2px 7px; border-radius: 99px; }
+    .game-card-live::before { content: ''; display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: #10b981; margin-right: 3px; }
 
     .sub-game { width: 100%; display: none; flex-direction: column; align-items: center; }
     .sub-game.active { display: flex; }
-    .back-bar { width: 100%; display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-    .back-btn { background: linear-gradient(180deg, #1f2747, #121730); border: 1px solid #34417a; color: #fff; font-size: 13px; font-weight: 800; padding: 8px 12px; border-radius: 12px; cursor: pointer; box-shadow: 0 3px 0 #070a16; }
+    .back-bar { width: 100%; display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .back-btn { background: linear-gradient(180deg, #1f2747, #121730); border: 1px solid #34417a; color: #fff; font-size: 13px; font-weight: 800; padding: 7px 11px; border-radius: 12px; cursor: pointer; box-shadow: 0 3px 0 #070a16; }
     .back-title { font-size: 16px; font-weight: 900; color: #fff; }
     .online-pill { background: rgba(8, 145, 178, 0.18); border: 1px solid rgba(34, 211, 238, 0.45); color: #67e8f9; font-size: 10px; font-weight: 800; padding: 4px 8px; border-radius: 99px; display: flex; align-items: center; gap: 4px; }
-    .online-pill::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #22d3ee; box-shadow: 0 0 8px #22d3ee; }
+    .online-pill::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #22d3ee; }
 
-    /* АРЕНА */
-    .arena { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 4px; margin: 2px 0 12px; }
-    .side-card { width: 74px; height: 134px; background: linear-gradient(180deg, rgba(28, 35, 66, 0.96) 0%, rgba(13, 17, 34, 0.98) 100%); border: 1.5px solid #35427a; border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 6px 3px; flex-shrink: 0; box-shadow: 0 6px 0 #080b1a, 0 12px 24px rgba(0, 0, 0, 0.55); }
-    .side-card.win-side { border-color: #60a5fa; background: linear-gradient(180deg, rgba(32, 46, 92, 0.96) 0%, rgba(15, 22, 46, 0.98) 100%); box-shadow: 0 6px 0 #0b1430, 0 0 26px rgba(59, 130, 246, 0.38); }
-    .side-lbl { font-size: 9px; font-weight: 800; color: #8b98c7; text-transform: uppercase; }
-    .side-gift-icon { font-size: 32px; line-height: 1.1; display: flex; align-items: center; justify-content: center; }
-    .side-gift-icon img { width: 44px; height: 44px; object-fit: cover; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.5); }
-    .side-gift-name { font-size: 9px; font-weight: 700; color: #e2e8f0; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 68px; }
-    .side-num { font-size: 12px; font-weight: 900; color: #facc15; text-align: center; line-height: 1.1; }
+    /* АРЕНА АПГРЕЙДА */
+    .arena { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 4px; margin: 2px 0 10px; }
+    .side-card { width: 72px; height: 130px; background: linear-gradient(180deg, rgba(28, 35, 66, 0.96) 0%, rgba(13, 17, 34, 0.98) 100%); border: 1.5px solid #35427a; border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 5px 3px; flex-shrink: 0; box-shadow: 0 5px 0 #080b1a; }
+    .side-card.win-side { border-color: #60a5fa; box-shadow: 0 5px 0 #0b1430, 0 0 22px rgba(59, 130, 246, 0.35); }
+    .side-lbl { font-size: 8px; font-weight: 800; color: #8b98c7; text-transform: uppercase; }
+    .side-gift-icon { font-size: 30px; line-height: 1.1; display: flex; align-items: center; justify-content: center; }
+    .side-gift-icon img { width: 42px; height: 42px; object-fit: cover; border-radius: 9px; }
+    .side-gift-name { font-size: 9px; font-weight: 700; color: #e2e8f0; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 66px; }
+    .side-num { font-size: 12px; font-weight: 900; color: #facc15; text-align: center; }
 
-    .wheel-wrap { position: relative; width: 178px; height: 178px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
-    .wheel { width: 100%; height: 100%; border-radius: 50%; position: relative; overflow: hidden; background: #14192e; border: 2.5px solid #40518f; box-shadow: 0 0 38px rgba(59, 130, 246, 0.35), inset 0 0 18px rgba(0,0,0,0.7); transition: box-shadow 0.3s, border-color 0.3s; }
-    .wheel.win-glow { box-shadow: 0 0 50px rgba(56, 189, 248, 0.95); border-color: #38bdf8; }
-    .wheel.lose-glow { box-shadow: 0 0 50px rgba(244, 63, 94, 0.8); border-color: #f43f5e; }
+    .wheel-wrap { position: relative; width: 172px; height: 172px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .wheel { width: 100%; height: 100%; border-radius: 50%; position: relative; overflow: hidden; background: #14192e; border: 2.5px solid #40518f; box-shadow: 0 0 34px rgba(59, 130, 246, 0.35); }
+    .wheel.win-glow { box-shadow: 0 0 46px rgba(56, 189, 248, 0.95); border-color: #38bdf8; }
+    .wheel.lose-glow { box-shadow: 0 0 46px rgba(244, 63, 94, 0.8); border-color: #f43f5e; }
+    .wheel.gold-glow { box-shadow: 0 0 50px rgba(250, 204, 21, 0.9); border-color: #facc15; }
     .wheel-sector { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 90deg, #0b1854 0% 50%, transparent 50% 100%); }
-    .wheel-stars { position: absolute; inset: 0; border-radius: 50%; pointer-events: none; background-image:
-      radial-gradient(1.5px 1.5px at 22% 72%, #fff 90%, transparent),
-      radial-gradient(1px 1px at 35% 84%, #93c5fd 90%, transparent),
-      radial-gradient(2px 2px at 48% 68%, #fff 90%, transparent),
-      radial-gradient(1px 1px at 62% 86%, #bfdbfe 90%, transparent),
-      radial-gradient(1.5px 1.5px at 76% 74%, #fff 90%, transparent),
-      radial-gradient(1px 1px at 28% 58%, #fff 90%, transparent),
-      radial-gradient(1.5px 1.5px at 68% 60%, #93c5fd 90%, transparent),
-      radial-gradient(1px 1px at 52% 90%, #fff 90%, transparent);
-    }
-    .wheel-inner { position: absolute; width: 126px; height: 126px; border-radius: 50%; background: radial-gradient(circle, #11162b 0%, #090c18 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; border: 2px solid #36457a; box-shadow: inset 0 0 22px rgba(0,0,0,0.85); z-index: 2; }
-    .chance-val { font-size: 24px; font-weight: 900; background: linear-gradient(180deg, #fff, #93c5fd); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .chance-lbl { font-size: 9px; font-weight: 800; letter-spacing: 0.5px; color: #7c89b8; margin-top: 2px; }
-    .needle-box { position: absolute; inset: -9px; pointer-events: none; transition: transform 2.5s cubic-bezier(0.12, 0.85, 0.22, 1); z-index: 5; }
+    .wheel-gold-ring { position: absolute; inset: 3px; border-radius: 50%; border: 3px dashed rgba(250,204,21,0.55); pointer-events: none; display: none; }
+    .wheel-gold-ring.show { display: block; animation: goldSpin 8s linear infinite; }
+    @keyframes goldSpin { to { transform: rotate(360deg); } }
+    .wheel-inner { position: absolute; width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(circle, #11162b 0%, #090c18 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; border: 2px solid #36457a; z-index: 2; }
+    .chance-val { font-size: 22px; font-weight: 900; background: linear-gradient(180deg, #fff, #93c5fd); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .chance-lbl { font-size: 8px; font-weight: 800; color: #7c89b8; margin-top: 2px; }
+    .needle-box { position: absolute; inset: -8px; pointer-events: none; transition: transform 2.5s cubic-bezier(0.12, 0.85, 0.22, 1); z-index: 5; }
     .needle-box.slow { transition: transform 9s cubic-bezier(0.12, 0.85, 0.22, 1); }
-    .needle { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 8px solid transparent; border-right: 8px solid transparent; border-top: 16px solid #facc15; filter: drop-shadow(0 0 9px #facc15); }
+    .needle { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 8px solid transparent; border-right: 8px solid transparent; border-top: 15px solid #facc15; filter: drop-shadow(0 0 8px #facc15); }
 
-    .card { width: 100%; background: linear-gradient(180deg, rgba(24, 30, 56, 0.92), rgba(14, 18, 36, 0.95)); border-radius: 18px; padding: 11px; border: 1px solid #2d3a6e; margin-bottom: 9px; box-shadow: 0 4px 0 #090c1c, 0 10px 22px rgba(0,0,0,0.4); }
-    .row-title { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #94a3b8; margin-bottom: 7px; font-weight: 600; }
-    .target-strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .streak-bar { width: 100%; display: flex; align-items: center; justify-content: space-between; background: linear-gradient(180deg, #171e3b, #0f142b); border: 1px solid #2e3b6f; border-radius: 14px; padding: 8px 12px; margin-bottom: 8px; }
+    .streak-lbl { font-size: 12px; font-weight: 800; color: #94a3b8; }
+    .streak-val { font-size: 14px; font-weight: 900; color: #facc15; }
+    .streak-val.gold { color: #fde047; text-shadow: 0 0 12px rgba(250,204,21,0.7); }
+
+    .card { width: 100%; background: linear-gradient(180deg, rgba(24, 30, 56, 0.92), rgba(14, 18, 36, 0.95)); border-radius: 16px; padding: 10px; border: 1px solid #2d3a6e; margin-bottom: 8px; box-shadow: 0 3px 0 #090c1c; }
+    .row-title { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #94a3b8; margin-bottom: 6px; font-weight: 600; }
+    .target-strip { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 3px; scrollbar-width: none; }
     .target-strip::-webkit-scrollbar { display: none; }
-    .t-chip { flex-shrink: 0; background: linear-gradient(180deg, #1c2344, #121734); border: 1px solid #33417a; border-radius: 13px; padding: 7px 9px; display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 64px; color: #e2e8f0; cursor: pointer; transition: 0.15s; box-shadow: 0 3px 0 #0a0e20; }
-    .t-chip.selected { border-color: #38bdf8; background: linear-gradient(180deg, rgba(37, 99, 235, 0.45), rgba(124, 58, 237, 0.35)); color: #fff; box-shadow: 0 3px 0 #162a5e, 0 0 18px rgba(56, 189, 248, 0.35); }
-    .t-chip-icon { font-size: 20px; display: flex; align-items: center; justify-content: center; }
-    .t-chip-icon img { width: 34px; height: 34px; object-fit: cover; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.5); }
-    .t-chip-name { font-size: 10px; font-weight: 700; color: #cbd5e1; }
-    .t-chip-price { font-size: 11px; font-weight: 800; color: #facc15; }
+    .t-chip { flex-shrink: 0; background: linear-gradient(180deg, #1c2344, #121734); border: 1px solid #33417a; border-radius: 12px; padding: 6px 8px; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 60px; color: #e2e8f0; cursor: pointer; box-shadow: 0 2px 0 #0a0e20; }
+    .t-chip.selected { border-color: #38bdf8; background: linear-gradient(180deg, rgba(37, 99, 235, 0.45), rgba(124, 58, 237, 0.35)); color: #fff; }
+    .t-chip-icon { font-size: 18px; display: flex; align-items: center; justify-content: center; }
+    .t-chip-icon img { width: 32px; height: 32px; object-fit: cover; border-radius: 7px; }
+    .t-chip-name { font-size: 9px; font-weight: 700; color: #cbd5e1; }
+    .t-chip-price { font-size: 10px; font-weight: 800; color: #facc15; }
 
-    .bet-controls { display: flex; align-items: center; gap: 6px; width: 100%; }
-    .bet-input { flex: 1; min-width: 0; background: #070a16; border: 1px solid #33417a; border-radius: 12px; color: #fff; font-size: 15px; font-weight: 800; padding: 9px 6px; text-align: center; outline: none; box-shadow: inset 0 2px 6px rgba(0,0,0,0.6); }
-    .quick-btn { flex-shrink: 0; background: linear-gradient(180deg, #232c54, #161d3b); border: 1px solid #36457a; border-radius: 12px; color: #e2e8f0; font-weight: 700; padding: 9px 9px; cursor: pointer; font-size: 12px; box-shadow: 0 3px 0 #090c1c; }
-    .quick-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #090c1c; }
-
-    .btn-play { width: 100%; padding: 14px; border: none; border-radius: 16px; background: linear-gradient(90deg, #2563eb, #7c3aed, #db2777); color: #fff; font-size: 16px; font-weight: 900; cursor: pointer; box-shadow: 0 5px 0 #1b1245, 0 8px 24px rgba(124, 58, 237, 0.5); transition: 0.2s; }
-    .btn-play:active { transform: translateY(3px); box-shadow: 0 2px 0 #1b1245; }
-    .btn-play:disabled { opacity: 0.5; box-shadow: none; transform: none; }
-    .msg { margin-top: 8px; font-size: 13px; font-weight: 800; min-height: 20px; text-align: center; }
-    .history-strip { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; min-height: 30px; align-items: center; }
+    .bet-controls { display: flex; align-items: center; gap: 5px; width: 100%; }
+    .bet-input { flex: 1; min-width: 0; background: #070a16; border: 1px solid #33417a; border-radius: 11px; color: #fff; font-size: 15px; font-weight: 800; padding: 8px 5px; text-align: center; outline: none; }
+    .quick-btn { flex-shrink: 0; background: linear-gradient(180deg, #232c54, #161d3b); border: 1px solid #36457a; border-radius: 11px; color: #e2e8f0; font-weight: 700; padding: 8px 8px; cursor: pointer; font-size: 11px; }
+    .btn-play { width: 100%; padding: 13px; border: none; border-radius: 15px; background: linear-gradient(90deg, #2563eb, #7c3aed, #db2777); color: #fff; font-size: 15px; font-weight: 900; cursor: pointer; box-shadow: 0 4px 0 #1b1245; }
+    .btn-play:disabled { opacity: 0.5; box-shadow: none; }
+    .msg { margin-top: 6px; font-size: 12px; font-weight: 800; min-height: 18px; text-align: center; }
+    .history-strip { display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; min-height: 28px; align-items: center; }
     .history-strip::-webkit-scrollbar { display: none; }
-    .hist-pill { flex-shrink: 0; padding: 5px 10px; border-radius: 10px; font-size: 11px; font-weight: 800; display: flex; align-items: center; gap: 4px; }
+    .hist-pill { flex-shrink: 0; padding: 4px 8px; border-radius: 9px; font-size: 10px; font-weight: 800; display: flex; align-items: center; gap: 3px; }
     .hist-win { background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(16, 185, 129, 0.45); color: #34d399; }
     .hist-lose { background: rgba(244, 63, 94, 0.16); border: 1px solid rgba(244, 63, 94, 0.4); color: #fb7185; }
 
-    /* НОВАЯ ПАНЕЛЬ БЫСТРЫХ МНОЖИТЕЛЕЙ И ШАНСОВ + ШЕСТЕРЁНКА */
-    .quick-panel { width: 100%; display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
-    .qp-group { flex: 1; display: flex; align-items: center; justify-content: space-around; background: linear-gradient(180deg, #141a36, #0d1226); border: 1px solid #2c396e; border-radius: 13px; padding: 8px 4px; box-shadow: 0 3px 0 #070a16; }
-    .qp-group span { font-size: 12px; font-weight: 800; color: #94a3b8; cursor: pointer; padding: 4px 6px; border-radius: 8px; transition: 0.15s; }
-    .qp-group span.active { color: #fff; background: linear-gradient(135deg, #2563eb, #7c3aed); box-shadow: 0 0 12px rgba(124,58,237,0.5); }
-    .qp-gear { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(180deg, #1f284e, #121730); border: 1px solid #3a4a85; display: flex; align-items: center; justify-content: center; font-size: 20px; cursor: pointer; flex-shrink: 0; box-shadow: 0 3px 0 #070a16; }
-    .qp-gear:active { transform: scale(0.94); }
+    .quick-panel { width: 100%; display: flex; align-items: center; gap: 5px; margin-bottom: 8px; }
+    .qp-group { flex: 1; display: flex; align-items: center; justify-content: space-around; background: linear-gradient(180deg, #141a36, #0d1226); border: 1px solid #2c396e; border-radius: 12px; padding: 7px 3px; box-shadow: 0 2px 0 #070a16; }
+    .qp-group span { font-size: 11px; font-weight: 800; color: #94a3b8; cursor: pointer; padding: 3px 5px; border-radius: 7px; }
+    .qp-group span.active { color: #fff; background: linear-gradient(135deg, #2563eb, #7c3aed); }
+    .qp-gear { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(180deg, #1f284e, #121730); border: 1px solid #3a4a85; display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; flex-shrink: 0; box-shadow: 0 2px 0 #070a16; }
 
-    /* МОДАЛКА ВЫБОРА СКОРОСТИ */
-    .speed-option { display: flex; align-items: center; gap: 12px; background: #0f142c; border: 1.5px solid #2d3a6e; border-radius: 14px; padding: 12px; margin-bottom: 8px; cursor: pointer; text-align: left; }
-    .speed-option.active { border-color: #6366f1; background: rgba(99,102,241,0.16); }
-    .speed-radio { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #64748b; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
-    .speed-option.active .speed-radio { border-color: #818cf8; }
-    .speed-option.active .speed-radio::after { content: ''; width: 10px; height: 10px; border-radius: 50%; background: #818cf8; }
-    .speed-title { font-size: 14px; font-weight: 900; color: #fff; }
-    .speed-desc { font-size: 11px; font-weight: 600; color: #94a3b8; }
-
-    /* РАКЕТА, ДУЭЛЬ, КОСТИ, ПРОФИЛЬ — базовые стили */
-    .rocket-stage { position: relative; width: 100%; height: 280px; background: radial-gradient(ellipse at bottom, #1b2854 0%, #090d20 60%, #050712 100%); border: 1.5px solid #2f3e75; border-radius: 20px; overflow: hidden; margin-bottom: 10px; box-shadow: 0 6px 0 #070b1a, 0 14px 28px rgba(0,0,0,0.5); }
-    .rocket-stars { position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(1.5px 1.5px at 15% 25%, #fff 90%, transparent), radial-gradient(1px 1px at 40% 15%, #93c5fd 90%, transparent), radial-gradient(2px 2px at 75% 30%, #fff 90%, transparent), radial-gradient(1px 1px at 60% 55%, #bfdbfe 90%, transparent), radial-gradient(1.5px 1.5px at 85% 70%, #fff 90%, transparent); }
-    .rocket-planet { position: absolute; right: 12px; top: 12px; font-size: 32px; opacity: 0.8; }
-    .rocket-alt-marks { position: absolute; left: 10px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 16px 0; font-size: 10px; font-weight: 800; color: #4b5b8c; }
-    .rocket-mult { position: absolute; left: 0; right: 0; top: 40%; text-align: center; font-size: 48px; font-weight: 900; color: #facc15; text-shadow: 0 0 28px rgba(250, 204, 21, 0.65); z-index: 3; }
+    /* РАКЕТА, ДУЭЛЬ, КОСТИ, БЛЭКДЖЕК, РУЛЕТКА */
+    .rocket-stage { position: relative; width: 100%; height: 250px; background: radial-gradient(ellipse at bottom, #1b2854 0%, #090d20 60%, #050712 100%); border: 1.5px solid #2f3e75; border-radius: 18px; overflow: hidden; margin-bottom: 8px; }
+    .rocket-stars { position: absolute; inset: 0; background-image: radial-gradient(1.5px 1.5px at 15% 25%, #fff 90%, transparent), radial-gradient(1px 1px at 40% 15%, #93c5fd 90%, transparent), radial-gradient(2px 2px at 75% 30%, #fff 90%, transparent), radial-gradient(1px 1px at 60% 55%, #bfdbfe 90%, transparent); }
+    .rocket-planet { position: absolute; right: 10px; top: 10px; font-size: 28px; opacity: 0.8; }
+    .rocket-alt-marks { position: absolute; left: 8px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 14px 0; font-size: 9px; font-weight: 800; color: #4b5b8c; }
+    .rocket-mult { position: absolute; left: 0; right: 0; top: 40%; text-align: center; font-size: 44px; font-weight: 900; color: #facc15; text-shadow: 0 0 24px rgba(250, 204, 21, 0.65); z-index: 3; }
     .rocket-mult.crashed { color: #f43f5e; }
-    .rocket-sub { position: absolute; left: 0; right: 0; top: 62%; text-align: center; font-size: 12px; font-weight: 800; color: #94a3b8; z-index: 3; }
-    .rocket-entity { position: absolute; left: 22%; bottom: 16px; font-size: 42px; z-index: 4; transition: bottom 0.1s linear, transform 0.1s linear; }
-    .rocket-flame { position: absolute; left: 50%; top: 100%; transform: translateX(-50%); width: 14px; height: 24px; background: linear-gradient(to bottom, #facc15, #f97316, transparent); border-radius: 50% 50% 50% 50% / 30% 30% 70% 70%; }
+    .rocket-sub { position: absolute; left: 0; right: 0; top: 62%; text-align: center; font-size: 11px; font-weight: 800; color: #94a3b8; z-index: 3; }
+    .rocket-entity { position: absolute; left: 22%; bottom: 14px; font-size: 38px; z-index: 4; transition: bottom 0.1s linear, transform 0.1s linear; }
+    .rocket-flame { position: absolute; left: 50%; top: 100%; transform: translateX(-50%); width: 12px; height: 22px; background: linear-gradient(to bottom, #facc15, #f97316, transparent); border-radius: 50%; }
     .rocket-crash-flash { position: absolute; inset: 0; background: radial-gradient(circle, rgba(244,63,94,0.55), transparent 70%); opacity: 0; pointer-events: none; z-index: 6; }
     .rocket-crash-flash.show { animation: crashFlash 0.5s ease-out; }
     @keyframes crashFlash { 0% { opacity: 1; } 100% { opacity: 0; } }
-    .rocket-action-box { width: 100%; background: linear-gradient(180deg, rgba(24, 30, 56, 0.96), rgba(14, 18, 36, 0.98)); border: 1.5px solid #3a4a85; border-radius: 18px; padding: 11px; margin-bottom: 10px; }
-    .rocket-action-lbl { font-size: 11px; font-weight: 800; color: #8b98c7; text-align: center; margin-bottom: 7px; }
-    .rocket-main-btn { width: 100%; padding: 13px; border: none; border-radius: 14px; background: linear-gradient(90deg, #2563eb, #7c3aed, #db2777); color: #fff; font-size: 15px; font-weight: 900; cursor: pointer; box-shadow: 0 4px 0 #1b1245; }
-    .rocket-main-btn:disabled { opacity: 0.45; box-shadow: none; }
+    .rocket-action-box { width: 100%; background: linear-gradient(180deg, rgba(24, 30, 56, 0.96), rgba(14, 18, 36, 0.98)); border: 1.5px solid #3a4a85; border-radius: 16px; padding: 9px; margin-bottom: 8px; }
+    .rocket-action-lbl { font-size: 10px; font-weight: 800; color: #8b98c7; text-align: center; margin-bottom: 6px; }
+    .rocket-main-btn { width: 100%; padding: 12px; border: none; border-radius: 13px; background: linear-gradient(90deg, #2563eb, #7c3aed, #db2777); color: #fff; font-size: 14px; font-weight: 900; cursor: pointer; }
+    .rocket-main-btn:disabled { opacity: 0.45; }
     .rocket-main-btn.cashout { background: linear-gradient(90deg, #facc15, #f97316, #ef4444); color: #1a0b05; animation: cashPulse 0.8s infinite alternate; }
     @keyframes cashPulse { 0% { filter: brightness(1); } 100% { filter: brightness(1.18); } }
-    .rocket-panel { width: 100%; background: linear-gradient(180deg, rgba(24, 30, 56, 0.94), rgba(14, 18, 36, 0.96)); border: 1px solid #2d3a6e; border-radius: 18px; padding: 11px; margin-bottom: 10px; }
-    .rocket-bank-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
-    .bank-box { background: #0d1226; border: 1px solid #2a3768; border-radius: 14px; padding: 9px 11px; }
-    .bank-lbl { font-size: 10px; font-weight: 800; color: #7c89b8; text-transform: uppercase; }
-    .bank-val { font-size: 17px; font-weight: 900; color: #facc15; margin-top: 2px; }
+    .rocket-panel { width: 100%; background: linear-gradient(180deg, rgba(24, 30, 56, 0.94), rgba(14, 18, 36, 0.96)); border: 1px solid #2d3a6e; border-radius: 16px; padding: 9px; margin-bottom: 8px; }
+    .rocket-bank-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+    .bank-box { background: #0d1226; border: 1px solid #2a3768; border-radius: 12px; padding: 7px 9px; }
+    .bank-lbl { font-size: 9px; font-weight: 800; color: #7c89b8; text-transform: uppercase; }
+    .bank-val { font-size: 15px; font-weight: 900; color: #facc15; }
     .bank-val.players { color: #fff; }
-    .rocket-player-row { display: flex; align-items: center; gap: 9px; padding: 7px 9px; border-radius: 12px; background: linear-gradient(180deg, #131a36, #0d1226); margin-bottom: 5px; border: 1px solid #263262; }
-    .rp-ava { width: 34px; height: 34px; border-radius: 50%; overflow: hidden; flex-shrink: 0; border: 2px solid #40518f; }
+    .rocket-player-row { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 10px; background: linear-gradient(180deg, #131a36, #0d1226); margin-bottom: 4px; border: 1px solid #263262; }
+    .rp-ava { width: 30px; height: 30px; border-radius: 50%; overflow: hidden; flex-shrink: 0; border: 2px solid #40518f; }
     .rp-ava svg { width: 100%; height: 100%; display: block; }
     .rp-info { flex: 1; text-align: left; min-width: 0; }
-    .rp-name { font-size: 12px; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .rp-bet { font-size: 10px; font-weight: 700; color: #94a3b8; }
-    .rp-status { font-size: 10px; font-weight: 800; text-align: right; flex-shrink: 0; }
+    .rp-name { font-size: 11px; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rp-bet { font-size: 9px; font-weight: 700; color: #94a3b8; }
+    .rp-status { font-size: 9px; font-weight: 800; text-align: right; flex-shrink: 0; }
     .rp-status.waiting { color: #64748b; }
     .rp-status.flying { color: #facc15; }
     .rp-status.crashed { color: #f43f5e; }
     .rp-status.cashed { color: #34d399; }
-    .rocket-last-strip { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+    .rocket-last-strip { display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; }
     .rocket-last-strip::-webkit-scrollbar { display: none; }
-    .rl-pill { flex-shrink: 0; padding: 5px 9px; border-radius: 10px; background: linear-gradient(180deg, #161d3b, #0e1328); border: 1px solid #2c3b72; font-size: 11px; font-weight: 800; color: #cbd5e1; }
-    .rl-pill.low { color: #fb7185; border-color: rgba(244,63,94,0.45); }
-    .rl-pill.high { color: #34d399; border-color: rgba(16,185,129,0.45); }
-    .rocket-fair { width: 100%; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.42); border-radius: 14px; padding: 9px; text-align: center; font-size: 11px; font-weight: 800; color: #6ee7b7; margin-bottom: 10px; }
+    .rl-pill { flex-shrink: 0; padding: 4px 8px; border-radius: 9px; background: linear-gradient(180deg, #161d3b, #0e1328); border: 1px solid #2c3b72; font-size: 10px; font-weight: 800; color: #cbd5e1; }
+    .rl-pill.low { color: #fb7185; }
+    .rl-pill.high { color: #34d399; }
+    .rocket-fair { width: 100%; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.42); border-radius: 12px; padding: 7px; text-align: center; font-size: 10px; font-weight: 800; color: #6ee7b7; margin-bottom: 8px; }
 
-    /* БЛЭКДЖЕК */
-    .bj-table { width: 100%; background: radial-gradient(circle at 50% 45%, #114f36 0%, #0a2a1e 65%, #061510 100%); border: 2px solid #2f7a56; border-radius: 22px; padding: 14px 10px; margin-bottom: 10px; box-shadow: 0 8px 0 #04100b, 0 16px 32px rgba(0,0,0,0.6); }
-    .bj-row { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 10px; }
-    .bj-label { font-size: 11px; font-weight: 800; color: #a7f3d0; text-transform: uppercase; }
-    .bj-cards { display: flex; gap: 5px; justify-content: center; min-height: 52px; align-items: center; }
-    .bj-card { width: 38px; height: 54px; border-radius: 8px; background: linear-gradient(180deg, #fff, #e2e8f0); color: #0f172a; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 900; font-size: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.5); border: 1px solid #cbd5e1; animation: cardIn 0.25s ease-out; }
+    /* РУЛЕТКА */
+    .roulette-table { width: 100%; background: radial-gradient(circle at 50% 40%, #2a1a3a 0%, #120c1e 65%, #08050f 100%); border: 2px solid #6d3b8a; border-radius: 20px; padding: 12px 8px; margin-bottom: 10px; box-shadow: 0 6px 0 #07040c, 0 14px 28px rgba(0,0,0,0.55); }
+    .roulette-wheel-wrap { position: relative; width: 180px; height: 180px; margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; }
+    .roulette-wheel { width: 100%; height: 100%; border-radius: 50%; border: 4px solid #facc15; position: relative; overflow: hidden; box-shadow: 0 0 30px rgba(250,204,21,0.35), inset 0 0 20px rgba(0,0,0,0.8); background: conic-gradient(#dc2626 0deg 51deg, #111827 51deg 102deg, #dc2626 102deg 153deg, #111827 153deg 204deg, #dc2626 204deg 255deg, #111827 255deg 306deg, #dc2626 306deg 348deg, #16a34a 348deg 360deg); transition: transform 2.5s cubic-bezier(0.12,0.85,0.22,1); }
+    .roulette-center { position: absolute; width: 70px; height: 70px; border-radius: 50%; background: radial-gradient(circle, #1e1b4b, #090c18); border: 3px solid #facc15; display: flex; align-items: center; justify-content: center; font-size: 22px; z-index: 3; }
+    .roulette-pointer { position: absolute; top: -8px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 9px solid transparent; border-right: 9px solid transparent; border-top: 16px solid #facc15; filter: drop-shadow(0 0 8px #facc15); z-index: 5; }
+    .roulette-bets { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; width: 100%; margin-bottom: 8px; }
+    .rb-btn { padding: 9px 4px; border-radius: 12px; border: 1.5px solid #33417a; font-size: 11px; font-weight: 900; cursor: pointer; color: #fff; background: #14192e; }
+    .rb-btn.red.active { background: linear-gradient(135deg, #dc2626, #991b1b); border-color: #f87171; box-shadow: 0 0 14px rgba(220,38,38,0.5); }
+    .rb-btn.black.active { background: linear-gradient(135deg, #1f2937, #030712); border-color: #64748b; box-shadow: 0 0 14px rgba(100,116,139,0.5); }
+    .rb-btn.green.active { background: linear-gradient(135deg, #16a34a, #166534); border-color: #4ade80; box-shadow: 0 0 14px rgba(22,163,74,0.5); }
+
+    /* ПВП, КОСТИ, БЛЭКДЖЕК, ПРОФИЛЬ */
+    .pvp-header-card { display: flex; align-items: center; gap: 12px; background: linear-gradient(135deg, rgba(26,32,62,0.96), rgba(40,24,58,0.94)); border: 1.5px solid #40518f; }
+    .ruslan-ava { width: 58px; height: 58px; border-radius: 16px; overflow: hidden; border: 2px solid #60a5fa; flex-shrink: 0; }
+    .ruslan-ava img { width: 100%; height: 100%; object-fit: cover; }
+    .ruslan-ava.angry { border-color: #ef4444; box-shadow: 0 0 18px rgba(239,68,68,0.7); }
+    .ruslan-ava.happy { border-color: #10b981; box-shadow: 0 0 18px rgba(16,185,129,0.7); }
+    .speech-bubble { background: rgba(9, 12, 24, 0.85); border: 1px solid #2e3b69; border-radius: 12px; padding: 7px 9px; font-size: 12px; font-weight: 700; }
+    .speech-bubble.angry-text { border-color: rgba(239,68,68,0.55); color: #fca5a5; }
+    .speech-bubble.happy-text { border-color: rgba(16,185,129,0.55); color: #6ee7b7; }
+    .pvp-wheel-sector { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, #2563eb 0deg 180deg, #e11d48 180deg 360deg); }
+    .pvp-mode-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; width: 100%; }
+    .pvp-m-btn { padding: 7px; border-radius: 9px; border: 1px solid #2d3861; background: #14192e; color: #94a3b8; font-size: 11px; font-weight: 800; cursor: pointer; }
+    .pvp-m-btn.active { border-color: #38bdf8; background: rgba(56,189,248,0.18); color: #fff; }
+
+    .dice-table { width: 100%; background: radial-gradient(circle at 50% 40%, #27346a 0%, #11162e 60%, #090c1c 100%); border: 2px solid #44569c; border-radius: 20px; padding: 12px 8px; margin-bottom: 8px; }
+    .dice-dealer { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 8px; background: linear-gradient(180deg, rgba(9,12,24,0.9), rgba(16,22,44,0.9)); border: 1px solid #4a5c9e; border-radius: 13px; padding: 7px 9px; }
+    .dealer-ava { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg,#64748b,#1e293b); display: flex; align-items: center; justify-content: center; font-size: 18px; border: 2px solid #94a3b8; }
+    .dealer-name { font-size: 12px; font-weight: 900; }
+    .dealer-sub { font-size: 9px; font-weight: 700; color: #94a3b8; }
+    .dice-players { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+    .dice-seat { background: linear-gradient(180deg, rgba(20,26,50,0.95), rgba(12,16,34,0.98)); border: 1.5px solid #33417a; border-radius: 13px; padding: 7px; display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center; }
+    .dice-seat.you { border-color: #38bdf8; }
+    .dice-seat.winner { border-color: #facc15; box-shadow: 0 0 18px rgba(250,204,21,0.6); background: rgba(60,48,12,0.45); }
+    .seat-ava { width: 32px; height: 32px; border-radius: 50%; background: #1e293b; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 16px; border: 2px solid #40518f; }
+    .seat-ava img { width: 100%; height: 100%; object-fit: cover; }
+    .seat-name { font-size: 10px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    .seat-dice { font-size: 19px; min-height: 22px; }
+    .seat-sum { font-size: 11px; font-weight: 900; color: #facc15; }
+    .seat-status { font-size: 9px; color: #7c89b8; }
+    .dice-center { display: flex; flex-direction: column; align-items: center; gap: 5px; margin: 6px 0; }
+    .big-dice-row { font-size: 36px; }
+    .dice-bank-lbl { font-size: 11px; font-weight: 800; color: #94a3b8; }
+
+    .bj-table { width: 100%; background: radial-gradient(circle at 50% 45%, #114f36 0%, #0a2a1e 65%, #061510 100%); border: 2px solid #2f7a56; border-radius: 20px; padding: 12px 8px; margin-bottom: 8px; }
+    .bj-row { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 8px; }
+    .bj-label { font-size: 10px; font-weight: 800; color: #a7f3d0; text-transform: uppercase; }
+    .bj-cards { display: flex; gap: 4px; justify-content: center; min-height: 48px; align-items: center; }
+    .bj-card { width: 34px; height: 48px; border-radius: 7px; background: linear-gradient(180deg, #fff, #e2e8f0); color: #0f172a; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 900; font-size: 13px; box-shadow: 0 3px 8px rgba(0,0,0,0.5); border: 1px solid #cbd5e1; }
     .bj-card.red { color: #dc2626; }
-    @keyframes cardIn { 0% { transform: translateY(-12px) scale(0.8); opacity: 0; } 100% { transform: translateY(0) scale(1); opacity: 1; } }
-    .bj-card .bj-card-sm { font-size: 12px; }
-    .bj-players { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
-    .bj-seat { background: rgba(6, 24, 16, 0.75); border: 1px solid #2f7a56; border-radius: 12px; padding: 7px 4px; text-align: center; }
-    .bj-seat.you { border-color: #38bdf8; box-shadow: 0 0 14px rgba(56,189,248,0.35); }
-    .bj-seat.active { border-color: #facc15; box-shadow: 0 0 16px rgba(250,204,21,0.45); }
-    .bj-seat-name { font-size: 10px; font-weight: 800; color: #e2e8f0; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .bj-seat-cards { font-size: 15px; min-height: 20px; }
-    .bj-seat-sum { font-size: 11px; font-weight: 900; color: #facc15; }
-    .bj-seat-status { font-size: 9px; font-weight: 700; color: #a7f3d0; }
+    .bj-card .bj-card-sm { font-size: 11px; }
+    .bj-players { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 8px; }
+    .bj-seat { background: rgba(6, 24, 16, 0.75); border: 1px solid #2f7a56; border-radius: 11px; padding: 6px 3px; text-align: center; }
+    .bj-seat.you { border-color: #38bdf8; box-shadow: 0 0 12px rgba(56,189,248,0.3); }
+    .bj-seat-name { font-size: 9px; font-weight: 800; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bj-seat-cards { font-size: 14px; min-height: 18px; }
+    .bj-seat-sum { font-size: 10px; font-weight: 900; color: #facc15; }
+    .bj-seat-status { font-size: 8px; color: #a7f3d0; }
 
-    /* ПРОФИЛЬ + МЕНЮ ПУНКТОВ */
-    .profile-head { display: flex; align-items: center; gap: 13px; }
-    .avatar { width: 54px; height: 54px; border-radius: 50%; background: linear-gradient(135deg, #2563eb, #9333ea); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 900; overflow: hidden; flex-shrink: 0; border: 2px solid #38bdf8; box-shadow: 0 0 16px rgba(56,189,248,0.4); }
+    .profile-head { display: flex; align-items: center; gap: 12px; }
+    .avatar { width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #2563eb, #9333ea); display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 900; overflow: hidden; flex-shrink: 0; border: 2px solid #38bdf8; }
     .avatar img { width: 100%; height: 100%; object-fit: cover; }
-    .user-info { display: flex; flex-direction: column; gap: 2px; text-align: left; }
-    .user-name { font-size: 17px; font-weight: 800; color: #fff; }
-    .user-tag { font-size: 13px; color: #8b98c7; }
+    .user-name { font-size: 16px; font-weight: 800; }
+    .user-tag { font-size: 12px; color: #8b98c7; }
     .prof-bal-box { display: flex; justify-content: space-between; align-items: center; }
-    .prof-bal-val { font-size: 23px; font-weight: 900; color: #fff; margin-top: 3px; }
+    .prof-bal-val { font-size: 22px; font-weight: 900; }
     .prof-actions { display: flex; gap: 6px; }
-
     .prof-menu { display: flex; flex-direction: column; gap: 6px; width: 100%; }
-    .prof-menu-item { display: flex; align-items: center; gap: 12px; background: linear-gradient(180deg, #171e3b, #0f142b); border: 1px solid #2e3b6f; border-radius: 14px; padding: 12px; cursor: pointer; transition: 0.15s; box-shadow: 0 3px 0 #080b1a; }
-    .prof-menu-item:active { transform: scale(0.98); }
-    .prof-menu-ico { width: 36px; height: 36px; border-radius: 10px; background: #1c264c; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
-    .prof-menu-txt { flex: 1; text-align: left; font-size: 14px; font-weight: 800; color: #fff; }
+    .prof-menu-item { display: flex; align-items: center; gap: 12px; background: linear-gradient(180deg, #171e3b, #0f142b); border: 1px solid #2e3b6f; border-radius: 14px; padding: 11px; cursor: pointer; box-shadow: 0 3px 0 #080b1a; }
+    .prof-menu-ico { width: 34px; height: 34px; border-radius: 10px; background: #1c264c; display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
+    .prof-menu-txt { flex: 1; text-align: left; font-size: 13px; font-weight: 800; }
     .prof-menu-arrow { color: #64748b; font-size: 16px; }
-
     .daily-card { background: linear-gradient(135deg, rgba(37, 99, 235, 0.28), rgba(147, 51, 234, 0.3)); border: 1.5px solid #6366f1; }
     .daily-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .daily-info { display: flex; align-items: center; gap: 10px; }
     .daily-icon { font-size: 34px; }
-    .daily-title { font-size: 14px; font-weight: 900; color: #fff; }
-    .daily-sub { font-size: 11px; color: #cbd5e1; margin-top: 2px; }
+    .daily-title { font-size: 14px; font-weight: 900; }
+    .daily-sub { font-size: 11px; color: #cbd5e1; }
     .btn-daily { flex-shrink: 0; background: linear-gradient(135deg, #f59e0b, #ea580c); border: none; border-radius: 12px; color: #fff; font-weight: 800; font-size: 12px; padding: 10px 14px; cursor: pointer; }
     .btn-daily:disabled { background: #1e2540; color: #94a3b8; cursor: not-allowed; }
-
     .promo-row { display: flex; gap: 6px; width: 100%; }
     .promo-input { flex: 1; min-width: 0; background: #070a16; border: 1px solid #2d3861; border-radius: 11px; color: #fff; font-size: 14px; font-weight: 700; padding: 10px; text-transform: uppercase; outline: none; }
     .promo-btn { flex-shrink: 0; background: linear-gradient(135deg, #2563eb, #7c3aed); border: none; border-radius: 11px; color: #fff; font-weight: 800; padding: 0 14px; font-size: 13px; cursor: pointer; }
@@ -254,13 +273,12 @@
     .admin-box { display: none; width: 100%; margin-top: 10px; background: rgba(250, 204, 21, 0.08); border: 1px solid rgba(250, 204, 21, 0.4); border-radius: 12px; padding: 10px; }
     .admin-box.show { display: block; }
     .admin-title { font-size: 12px; font-weight: 900; color: #facc15; margin-bottom: 8px; }
-
     .inv-grid, .shop-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; width: 100%; }
     .inv-empty { text-align: center; font-size: 13px; color: #64748b; padding: 14px 0; }
     .inv-item, .shop-item { background: linear-gradient(180deg, #171e3b, #0f142b); border: 1px solid #2e3b6f; border-radius: 14px; padding: 10px; display: flex; flex-direction: column; align-items: center; gap: 5px; box-shadow: 0 3px 0 #080b1a; }
     .inv-icon, .shop-icon { font-size: 38px; }
     .inv-icon img, .shop-icon img { width: 44px; height: 44px; object-fit: cover; border-radius: 10px; }
-    .inv-name, .shop-name { font-size: 13px; font-weight: 800; color: #fff; }
+    .inv-name, .shop-name { font-size: 13px; font-weight: 800; }
     .inv-price, .shop-price { font-size: 12px; font-weight: 700; color: #facc15; }
     .inv-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; width: 100%; margin-top: 4px; }
     .inv-btn { border: none; border-radius: 8px; padding: 7px 4px; font-size: 11px; font-weight: 800; cursor: pointer; }
@@ -271,9 +289,9 @@
     .shop-buy { width: 100%; margin-top: 4px; padding: 8px; border: none; border-radius: 9px; background: linear-gradient(135deg, #2563eb, #7c3aed); color: #fff; font-size: 12px; font-weight: 800; cursor: pointer; }
     .shop-buy:disabled { opacity: 0.4; cursor: not-allowed; }
 
-    /* НИЖНЕЕ МЕНЮ */
+    /* НИЖНЕЕ МЕНЮ (2 ВКЛАДКИ: ИГРЫ / ПРОФИЛЬ) */
     .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(11, 14, 26, 0.97); backdrop-filter: blur(12px); border-top: 1px solid #2a3564; display: flex; justify-content: center; padding: 8px 10px 13px; z-index: 40; }
-    .nav-inner { width: 100%; max-width: 390px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .nav-inner { width: 100%; max-width: 390px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     .nav-btn { background: transparent; border: none; color: #64748b; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 4px; border-radius: 12px; font-size: 11px; font-weight: 700; cursor: pointer; }
     .nav-btn.active { color: #fff; background: linear-gradient(180deg, rgba(37, 99, 235, 0.32), rgba(124, 58, 237, 0.24)); }
     .nav-icon { font-size: 18px; }
@@ -294,6 +312,13 @@
     .case-cell { min-width: 72px; height: 76px; background: linear-gradient(180deg, #1d264d, #121732); border: 1px solid #3c4c88; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; flex-shrink: 0; }
     .case-cell-icon { font-size: 28px; }
     .case-cell-lbl { font-size: 10px; font-weight: 800; color: #e2e8f0; }
+    .speed-option { display: flex; align-items: center; gap: 12px; background: #0f142c; border: 1.5px solid #2d3a6e; border-radius: 14px; padding: 12px; margin-bottom: 8px; cursor: pointer; text-align: left; }
+    .speed-option.active { border-color: #6366f1; background: rgba(99,102,241,0.16); }
+    .speed-radio { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #64748b; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .speed-option.active .speed-radio { border-color: #818cf8; }
+    .speed-option.active .speed-radio::after { content: ''; width: 10px; height: 10px; border-radius: 50%; background: #818cf8; }
+    .speed-title { font-size: 14px; font-weight: 900; color: #fff; }
+    .speed-desc { font-size: 11px; font-weight: 600; color: #94a3b8; }
   </style>
 </head><body>
 
@@ -342,7 +367,14 @@
           <div class="game-card-online" id="online-rocket">🟢 <span>0</span> онлайн</div>
           <div class="game-card-art">🚀</div>
           <div class="game-card-name">Ракета</div>
-          <div class="game-card-desc">Полёт на Луну</div>
+          <div class="game-card-desc">Полёт на Луну • лимит 10 000 ⭐</div>
+        </div>
+
+        <div class="game-big-card game-card-roulette" onclick="openGame('roulette')">
+          <div class="game-card-online" id="online-roulette">🟢 <span>0</span> онлайн</div>
+          <div class="game-card-art">🎡</div>
+          <div class="game-card-name">Рулетка</div>
+          <div class="game-card-desc">Красное / Чёрное / Зеро</div>
         </div>
 
         <div class="game-big-card game-card-duel" onclick="openGame('duel')">
@@ -356,14 +388,14 @@
           <div class="game-card-online" id="online-dice">🟢 <span>0</span> онлайн</div>
           <div class="game-card-art">🎲</div>
           <div class="game-card-name">Кости</div>
-          <div class="game-card-desc">Стол с Ярыком: 4 игрока</div>
+          <div class="game-card-desc">Стол с Ярыком • лимит 1 000 ⭐</div>
         </div>
 
         <div class="game-big-card game-card-bj" onclick="openGame('bj')">
           <div class="game-card-online" id="online-bj">🟢 <span>0</span> онлайн</div>
           <div class="game-card-art">🃏</div>
           <div class="game-card-name">Блэкджек</div>
-          <div class="game-card-desc">21 очко против Руслана</div>
+          <div class="game-card-desc">21 очко против Руслана • 1 000 ⭐</div>
         </div>
       </div>
 
@@ -373,6 +405,11 @@
           <button class="back-btn" onclick="closeGame()">← Назад</button>
           <div class="back-title">Апгрейд</div>
           <div class="online-pill">Играют сейчас: <b id="onlineUpNum">0</b></div>
+        </div>
+
+        <div class="streak-bar">
+          <div class="streak-lbl">🔥 Серия побед</div>
+          <div class="streak-val" id="streakVal">0</div>
         </div>
 
         <div class="arena">
@@ -385,6 +422,7 @@
           <div class="wheel-wrap">
             <div class="wheel" id="wheel">
               <div class="wheel-sector" id="wheelSector"></div>
+              <div class="wheel-gold-ring" id="wheelGoldRing"></div>
               <div class="wheel-stars"></div>
             </div>
             <div class="wheel-inner">
@@ -411,7 +449,7 @@
             <span>2. Сумма ставки (меньше цели)</span>
             <span>Макс: <b id="maxBetHint" style="color:#38bdf8;">14 ⭐</b></span>
           </div>
-         4 к4 <div class="bet-controls">
+          <div class="bet-controls">
             <button class="quick-btn" onclick="setBet(1)">Мин</button>
             <input type="number" id="betInput" class="bet-input" value="5" min="0.01" step="0.01" oninput="updateUI()">
             <button class="quick-btn" onclick="setOptBet()">Макс</button>
@@ -423,7 +461,6 @@
           <div class="target-strip" id="targetStrip"></div>
         </div>
 
-        <!-- БЫСТРЫЕ КНОПКИ + ШЕСТЕРЁНКА -->
         <div class="quick-panel">
           <div class="qp-group" id="qpMultGroup">
             <span onclick="applyQuickMult(2)">x2</span>
@@ -476,10 +513,10 @@
         <div class="rocket-panel">
           <div class="bet-controls" style="margin-bottom:6px;">
             <button class="quick-btn" onclick="setRocketBet(1)">Мин</button>
-            <input type="number" id="rocketBetInput" class="bet-input" value="5" min="0.01" step="0.01">
+            <input type="number" id="rocketBetInput" class="bet-input" value="5" min="0.01" max="10000" step="0.01">
             <button class="quick-btn" onclick="setRocketBetMax()">Макс</button>
           </div>
-          <div style="font-size:11px; color:#94a3b8; text-align:center;">Твоя ставка: <b id="rocketYourBetLbl" style="color:#facc15;">0 ⭐</b></div>
+          <div style="font-size:11px; color:#94a3b8; text-align:center;">Твоя ставка: <b id="rocketYourBetLbl" style="color:#facc15;">0 ⭐</b> · макс 10 000</div>
         </div>
 
         <div class="rocket-panel">
@@ -505,6 +542,42 @@
         <div class="rocket-fair">🛡 Честно: шанс на x2 — 39%, максимум x20</div>
       </div>
 
+      <!-- РУЛЕТКА -->
+      <div class="sub-game" id="game-roulette">
+        <div class="back-bar">
+          <button class="back-btn" onclick="closeGame()">← Назад</button>
+          <div class="back-title">Рулетка</div>
+          <div class="online-pill">Играют сейчас: <b id="onlineRouletteNum">0</b></div>
+        </div>
+
+        <div class="roulette-table">
+          <div class="roulette-wheel-wrap">
+            <div class="roulette-pointer"></div>
+            <div class="roulette-wheel" id="rouletteWheel"></div>
+            <div class="roulette-center" id="rouletteCenter">🎯</div>
+          </div>
+        </div>
+
+        <div class="roulette-bets">
+          <button class="rb-btn red" id="rbRed" onclick="setRouletteColor('red')">🔴 Красное ×2</button>
+          <button class="rb-btn black" id="rbBlack" onclick="setRouletteColor('black')">⚫ Чёрное ×2</button>
+          <button class="rb-btn green" id="rbGreen" onclick="setRouletteColor('green')">🟢 Зеро ×14</button>
+        </div>
+
+        <div class="rocket-panel">
+          <div class="row-title"><span>Твоя ставка</span><span id="rouletteBetLbl" style="color:#facc15;">0 ⭐</span></div>
+          <div class="bet-controls" style="margin-bottom:8px;">
+            <button class="quick-btn" onclick="setRouletteBet(1)">Мин</button>
+            <input type="number" id="rouletteBetInput" class="bet-input" value="5" min="0.01" max="1000" step="0.01">
+            <button class="quick-btn" onclick="setRouletteBetMax()">Макс</button>
+          </div>
+          <button class="btn-play" id="rouletteSpinBtn" onclick="spinRoulette()">Крутить рулетку</button>
+          <div class="msg" id="rouletteMsg"></div>
+        </div>
+
+        <div class="rocket-fair">🛡 Шансы: Красное 48.6% · Чёрное 48.6% · Зеро 2.7%</div>
+      </div>
+
       <!-- ДУЭЛЬ -->
       <div class="sub-game" id="game-duel">
         <div class="back-bar">
@@ -513,22 +586,22 @@
           <div class="online-pill">Играют сейчас: <b id="onlineDuelNum">0</b></div>
         </div>
 
-        <div class="card pvp-header-card" style="display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,rgba(26,32,62,0.96),rgba(40,24,58,0.94));border:1.5px solid #40518f;">
-          <div class="ruslan-ava" id="ruslanAva" style="width:60px;height:60px;border-radius:16px;overflow:hidden;border:2px solid #60a5fa;flex-shrink:0;"><img id="botFace" src="Screenshot_20261217_054707_com_zhiliaoapp_musically_DetailActivity.jpg" style="width:100%;height:100%;object-fit:cover;" alt="Руслан"></div>
-          <div class="ruslan-chat" style="flex:1;text-align:left;">
-            <div class="ruslan-name-row" style="display:flex;align-items:center;gap:6px;">
-              <span class="ruslan-name" style="font-size:15px;font-weight:900;">Руслан</span>
-              <span class="bot-badge" style="font-size:9px;font-weight:800;background:#3b82f6;color:#fff;padding:2px 6px;border-radius:6px;">БОТ</span>
+        <div class="card pvp-header-card">
+          <div class="ruslan-ava" id="ruslanAva"><img id="botFace" src="Screenshot_20261217_054707_com_zhiliaoapp_musically_DetailActivity.jpg" alt="Руслан"></div>
+          <div style="flex:1; text-align:left;">
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span style="font-size:15px; font-weight:900;">Руслан</span>
+              <span style="font-size:9px; font-weight:800; background:#3b82f6; color:#fff; padding:2px 6px; border-radius:6px;">БОТ</span>
             </div>
-            <div class="speech-bubble" id="botSpeech" style="background:rgba(9,12,24,0.85);border:1px solid #2e3b69;border-radius:12px;padding:7px 9px;font-size:12px;font-weight:700;color:#e2e8f0;">Выбирай ставку, и посмотрим, кто круче!</div>
+            <div class="speech-bubble" id="botSpeech">Выбирай ставку, и посмотрим, кто круче!</div>
           </div>
         </div>
 
         <div class="card">
           <div class="row-title"><span>Что ставим в банк?</span></div>
-          <div class="pvp-mode-tabs" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px;width:100%;">
-            <button class="pvp-m-btn active" id="pvpStarsBtn" onclick="setDuelMode('stars')" style="padding:8px;border-radius:10px;border:1px solid #2d3861;background:#14192e;color:#94a3b8;font-size:12px;font-weight:800;cursor:pointer;">⭐ Звёзды</button>
-            <button class="pvp-m-btn" id="pvpGiftBtn" onclick="setDuelMode('gift')" style="padding:8px;border-radius:10px;border:1px solid #2d3861;background:#14192e;color:#94a3b8;font-size:12px;font-weight:800;cursor:pointer;">🎁 Подарок</button>
+          <div class="pvp-mode-tabs">
+            <button class="pvp-m-btn active" id="pvpStarsBtn" onclick="setDuelMode('stars')">⭐ Звёзды</button>
+            <button class="pvp-m-btn" id="pvpGiftBtn" onclick="setDuelMode('gift')">🎁 Подарок</button>
           </div>
           <div class="target-strip" id="duelTargetStrip"></div>
         </div>
@@ -542,7 +615,7 @@
           </div>
           <div class="wheel-wrap">
             <div class="wheel" id="duelWheel">
-              <div class="pvp-wheel-sector" style="position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,#2563eb 0deg 180deg,#e11d48 180deg 360deg);"></div>
+              <div class="pvp-wheel-sector"></div>
               <div class="wheel-stars"></div>
             </div>
             <div class="wheel-inner">
@@ -559,12 +632,12 @@
           </div>
         </div>
 
-        <div class="pvp-legend" style="display:flex;justify-content:space-between;width:100%;font-size:11px;font-weight:800;margin-top:4px;padding:0 10px;">
+        <div style="display:flex; justify-content:space-between; width:100%; font-size:11px; font-weight:800; padding:0 10px;">
           <span style="color:#60a5fa;">🔵 Твой сектор</span>
           <span style="color:#fb7185;">🔴 Сектор Руслана</span>
         </div>
 
-        <button class="btn-play" id="duelBtn" style="margin-top:10px;" onclick="startDuel()">Бросить вызов Руслану</button>
+        <button class="btn-play" id="duelBtn" style="margin-top:8px;" onclick="startDuel()">Бросить вызов Руслану</button>
         <div class="msg" id="duelMsg"></div>
       </div>
 
@@ -576,49 +649,49 @@
           <div class="online-pill">Играют сейчас: <b id="onlineDiceNum">0</b></div>
         </div>
 
-        <div class="dice-table" style="width:100%;background:radial-gradient(circle at 50% 40%,#27346a 0%,#11162e 60%,#090c1c 100%);border:2px solid #44569c;border-radius:22px;padding:14px 10px;margin-bottom:10px;">
-          <div class="dice-dealer" style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px;background:linear-gradient(180deg,rgba(9,12,24,0.9),rgba(16,22,44,0.9));border:1px solid #4a5c9e;border-radius:14px;padding:8px 10px;">
-            <div class="dealer-ava" style="width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#64748b,#1e293b);display:flex;align-items:center;justify-content:center;font-size:20px;border:2px solid #94a3b8;">🎲</div>
-            <div class="dealer-info" style="text-align:left;">
-              <div class="dealer-name" style="font-size:13px;font-weight:900;">Дилер Ярык</div>
-              <div class="dealer-sub" id="diceDealerSub" style="font-size:10px;font-weight:700;color:#94a3b8;">Бросает кости за столом</div>
+        <div class="dice-table">
+          <div class="dice-dealer">
+            <div class="dealer-ava">🎲</div>
+            <div>
+              <div class="dealer-name">Дилер Ярык</div>
+              <div class="dealer-sub" id="diceDealerSub">Бросает кости за столом</div>
             </div>
           </div>
 
-          <div class="dice-players" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
-            <div class="dice-seat" id="seat-leha" style="background:linear-gradient(180deg,rgba(20,26,50,0.95),rgba(12,16,34,0.98));border:1.5px solid #33417a;border-radius:14px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:3px;">
-              <div class="seat-ava" style="width:36px;height:36px;border-radius:50%;background:#1e293b;display:flex;align-items:center;justify-content:center;font-size:18px;border:2px solid #40518f;">😎</div>
-              <div class="seat-name" style="font-size:11px;font-weight:800;">Леха лудик 😎🤙</div>
-              <div class="seat-dice" style="font-size:21px;">🎲 🎲</div>
-              <div class="seat-sum" style="font-size:12px;font-weight:900;color:#facc15;">0</div>
-              <div class="seat-status" style="font-size:10px;color:#7c89b8;">ждёт</div>
+          <div class="dice-players">
+            <div class="dice-seat" id="seat-leha">
+              <div class="seat-ava">😎</div>
+              <div class="seat-name">Леха лудик 😎🤙</div>
+              <div class="seat-dice">🎲 🎲</div>
+              <div class="seat-sum">0</div>
+              <div class="seat-status">ждёт</div>
             </div>
-            <div class="dice-seat" id="seat-ruslan" style="background:linear-gradient(180deg,rgba(20,26,50,0.95),rgba(12,16,34,0.98));border:1.5px solid #33417a;border-radius:14px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:3px;">
-              <div class="seat-ava" style="width:36px;height:36px;border-radius:50%;background:#1e293b;overflow:hidden;border:2px solid #40518f;"><img src="Screenshot_20261217_054707_com_zhiliaoapp_musically_DetailActivity.jpg" style="width:100%;height:100%;object-fit:cover;" alt="Руслан"></div>
-              <div class="seat-name" style="font-size:11px;font-weight:800;">Русланчик</div>
-              <div class="seat-dice" style="font-size:21px;">🎲 🎲</div>
-              <div class="seat-sum" style="font-size:12px;font-weight:900;color:#facc15;">0</div>
-              <div class="seat-status" style="font-size:10px;color:#7c89b8;">ждёт</div>
+            <div class="dice-seat" id="seat-ruslan">
+              <div class="seat-ava"><img src="Screenshot_20261217_054707_com_zhiliaoapp_musically_DetailActivity.jpg" alt="Руслан"></div>
+              <div class="seat-name">Русланчик</div>
+              <div class="seat-dice">🎲 🎲</div>
+              <div class="seat-sum">0</div>
+              <div class="seat-status">ждёт</div>
             </div>
-            <div class="dice-seat" id="seat-random" style="background:linear-gradient(180deg,rgba(20,26,50,0.95),rgba(12,16,34,0.98));border:1.5px solid #33417a;border-radius:14px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:3px;">
-              <div class="seat-ava" id="diceRandomAva" style="width:36px;height:36px;border-radius:50%;background:#1e293b;display:flex;align-items:center;justify-content:center;font-size:18px;border:2px solid #40518f;">🤖</div>
-              <div class="seat-name" id="diceRandomName" style="font-size:11px;font-weight:800;">Рандомный бот</div>
-              <div class="seat-dice" style="font-size:21px;">🎲 🎲</div>
-              <div class="seat-sum" style="font-size:12px;font-weight:900;color:#facc15;">0</div>
-              <div class="seat-status" style="font-size:10px;color:#7c89b8;">ждёт</div>
+            <div class="dice-seat" id="seat-random">
+              <div class="seat-ava" id="diceRandomAva">🤖</div>
+              <div class="seat-name" id="diceRandomName">Рандомный бот</div>
+              <div class="seat-dice">🎲 🎲</div>
+              <div class="seat-sum">0</div>
+              <div class="seat-status">ждёт</div>
             </div>
-            <div class="dice-seat you" id="seat-you" style="background:linear-gradient(180deg,rgba(20,26,50,0.95),rgba(12,16,34,0.98));border:1.5px solid #38bdf8;border-radius:14px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:3px;">
-              <div class="seat-ava" id="diceYouAva" style="width:36px;height:36px;border-radius:50%;background:#1e293b;display:flex;align-items:center;justify-content:center;font-size:18px;border:2px solid #40518f;">👤</div>
-              <div class="seat-name" style="font-size:11px;font-weight:800;">Ты</div>
-              <div class="seat-dice" style="font-size:21px;">🎲 🎲</div>
-              <div class="seat-sum" style="font-size:12px;font-weight:900;color:#facc15;">0</div>
-              <div class="seat-status" style="font-size:10px;color:#7c89b8;">твоя ставка</div>
+            <div class="dice-seat you" id="seat-you">
+              <div class="seat-ava" id="diceYouAva">👤</div>
+              <div class="seat-name">Ты</div>
+              <div class="seat-dice">🎲 🎲</div>
+              <div class="seat-sum">0</div>
+              <div class="seat-status">твоя ставка</div>
             </div>
           </div>
 
-          <div class="dice-center" style="display:flex;flex-direction:column;align-items:center;gap:6px;">
-            <div class="big-dice-row" id="diceBigRow" style="font-size:42px;">🎲 🎲</div>
-            <div class="dice-bank-lbl" style="font-size:12px;font-weight:800;color:#94a3b8;">Банк: <b id="diceBankVal" style="color:#facc15;">0 ⭐</b></div>
+          <div class="dice-center">
+            <div class="big-dice-row" id="diceBigRow">🎲 🎲</div>
+            <div class="dice-bank-lbl">Банк: <b id="diceBankVal">0 ⭐</b></div>
           </div>
         </div>
 
@@ -626,7 +699,7 @@
           <div class="row-title"><span>Твоя ставка в кости</span><span id="diceYourBetLbl" style="color:#facc15;">0 ⭐</span></div>
           <div class="bet-controls" style="margin-bottom:8px;">
             <button class="quick-btn" onclick="setDiceBet(1)">Мин</button>
-            <input type="number" id="diceBetInput" class="bet-input" value="5" min="0.01" step="0.01">
+            <input type="number" id="diceBetInput" class="bet-input" value="5" min="0.01" max="1000" step="0.01">
             <button class="quick-btn" onclick="setDiceBetMax()">Макс</button>
           </div>
           <button class="btn-play" id="diceMainBtn" onclick="startDiceRound()">Бросить кости</button>
@@ -644,7 +717,7 @@
 
         <div class="bj-table">
           <div class="bj-row">
-            <div class="dealer-ava" style="width:36px;height:36px;border-radius:50%;background:#1e293b;overflow:hidden;border:2px solid #60a5fa;flex-shrink:0;"><img src="Screenshot_20261217_054707_com_zhiliaoapp_musically_DetailActivity.jpg" style="width:100%;height:100%;object-fit:cover;" alt="Руслан"></div>
+            <div class="dealer-ava" style="width:34px;height:34px;border-radius:50%;background:#1e293b;overflow:hidden;border:2px solid #60a5fa;flex-shrink:0;"><img src="Screenshot_20261217_054707_com_zhiliaoapp_musically_DetailActivity.jpg" style="width:100%;height:100%;object-fit:cover;" alt="Руслан"></div>
             <div>
               <div class="bj-label">Дилер Руслан</div>
               <div class="bj-cards" id="bjDealerCards"></div>
@@ -677,10 +750,10 @@
           <div class="row-title"><span>Твоя ставка в Блэкджек</span><span id="bjYourBetLbl" style="color:#facc15;">0 ⭐</span></div>
           <div class="bet-controls" style="margin-bottom:8px;">
             <button class="quick-btn" onclick="setBjBet(1)">Мин</button>
-            <input type="number" id="bjBetInput" class="bet-input" value="5" min="0.01" step="0.01">
+            <input type="number" id="bjBetInput" class="bet-input" value="5" min="0.01" max="1000" step="0.01">
             <button class="quick-btn" onclick="setBjBetMax()">Макс</button>
           </div>
-          <div id="bjActions" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
             <button class="btn-play" id="bjDealBtn" onclick="startBjRound()">Раздать</button>
             <button class="btn-play" id="bjHitBtn" onclick="bjHit()" style="background:linear-gradient(90deg,#059669,#10b981);display:none;">Ещё</button>
             <button class="btn-play" id="bjStandBtn" onclick="bjStand()" style="background:linear-gradient(90deg,#dc2626,#f97316);display:none;">Хватит</button>
@@ -695,7 +768,7 @@
       <div class="card">
         <div class="profile-head">
           <div class="avatar" id="userAvatar">N</div>
-          <div class="user-info">
+          <div>
             <div class="user-name" id="userName">Игрок NightUp</div>
             <div class="user-tag" id="userTag">@user</div>
           </div>
@@ -713,7 +786,7 @@
             <button class="btn-small btn-with" id="withBtnProf" onclick="tryWithdraw()">Вывод</button>
           </div>
         </div>
-        <div style="font-size:11px; color:#64748b; margin-top:8px;">Вывод от 50 ⭐ • Подарки можно продать или вывести</div>
+        <div style="font-size:11px; color:#64748b; margin-top:6px;">Вывод от 50 ⭐ • Подарки можно продать или вывести</div>
       </div>
 
       <div class="card daily-card">
@@ -729,7 +802,6 @@
         </div>
       </div>
 
-      <!-- МЕНЮ ПРОФИЛЯ: только 3 пункта -->
       <div class="card">
         <div class="prof-menu">
           <div class="prof-menu-item" onclick="openModal('invModal')">
@@ -767,11 +839,10 @@
     </div>
   </div>
 
-  <!-- НИЖНЕЕ МЕНЮ -->
+  <!-- НИЖНЕЕ МЕНЮ (2 ВКЛАДКИ) -->
   <div class="bottom-nav">
     <div class="nav-inner">
       <button class="nav-btn active" id="nav-games" onclick="switchTab('games')"><span class="nav-icon">🎮</span><span>Игры</span></button>
-      <button class="nav-btn" id="nav-rocket" onclick="switchTab('rocket')"><span class="nav-icon">🚀</span><span>Ракета</span></button>
       <button class="nav-btn" id="nav-profile" onclick="switchTab('profile')"><span class="nav-icon">👤</span><span>Профиль</span></button>
     </div>
   </div>
@@ -797,7 +868,7 @@
     <div class="modal-box">
       <div class="modal-title">Вывод звёзд</div>
       <div class="modal-sub" id="withText"></div>
-      <button class="btn-play" style="padding:13px;" onclick="confirmWithdraw()">Заказать вывод</button>
+      <button class="btn-play" style="padding:12px;" onclick="confirmWithdraw()">Заказать вывод</button>
       <button class="close-btn" onclick="closeModals()">Отмена</button>
     </div>
   </div>
@@ -811,35 +882,27 @@
         <div class="case-track" id="caseTrack"></div>
       </div>
       <div class="msg" id="caseResultMsg" style="margin-bottom:10px;"></div>
-      <button class="btn-play" id="spinCaseBtn" style="padding:13px;" onclick="spinDailyCase()">Крутить бесплатно</button>
+      <button class="btn-play" id="spinCaseBtn" style="padding:12px;" onclick="spinDailyCase()">Крутить бесплатно</button>
       <button class="close-btn" id="closeCaseBtn" onclick="closeModals()">Закрыть</button>
     </div>
   </div>
 
-  <!-- МОДАЛКА СКОРОСТИ ПРОКРУТКИ -->
   <div class="modal" id="speedModal">
     <div class="modal-box">
       <div class="modal-title">Скорость прокрутки</div>
-      <div class="modal-sub">Выберите скорость вращения колеса в апгрейдере</div>
+      <div class="modal-sub">Выберите скорость вращения колеса</div>
       <div class="speed-option active" id="speedNormal" onclick="setWheelSpeed('normal')">
         <div class="speed-radio"></div>
-        <div>
-          <div class="speed-title">Обычная</div>
-          <div class="speed-desc">Плавная прокрутка около 9 секунд</div>
-        </div>
+        <div><div class="speed-title">Обычная</div><div class="speed-desc">Плавная прокрутка около 9 секунд</div></div>
       </div>
       <div class="speed-option" id="speedFast" onclick="setWheelSpeed('fast')">
         <div class="speed-radio"></div>
-        <div>
-          <div class="speed-title">Ускоренная</div>
-          <div class="speed-desc">Быстрая прокрутка около 2,5 секунд</div>
-        </div>
+        <div><div class="speed-title">Ускоренная</div><div class="speed-desc">Быстрая прокрутка около 2,5 секунд</div></div>
       </div>
       <button class="close-btn" onclick="closeModals()">Готово</button>
     </div>
   </div>
 
-  <!-- МОДАЛКА ИНВЕНТАРЯ -->
   <div class="modal" id="invModal">
     <div class="modal-box">
       <div class="modal-title">Мои предметы</div>
@@ -849,7 +912,6 @@
     </div>
   </div>
 
-  <!-- МОДАЛКА МАГАЗИНА -->
   <div class="modal" id="shopModal">
     <div class="modal-box">
       <div class="modal-title">Магазин</div>
@@ -859,7 +921,6 @@
     </div>
   </div>
 
-  <!-- МОДАЛКА ПОДДЕРЖКИ -->
   <div class="modal" id="supportModal">
     <div class="modal-box">
       <div class="modal-title">Поддержка</div>
@@ -888,7 +949,6 @@
       }
     }
 
-    /* ===== ФОРМАТ ЧИСЕЛ ===== */
     function fmt(n) {
       const num = Number(n) || 0;
       return num.toLocaleString('ru-RU', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
@@ -896,11 +956,11 @@
 
     function initSpaceStars() {
       const bg = document.getElementById('spaceBg');
-      for (let i = 0; i < 22; i++) {
+      for (let i = 0; i < 18; i++) {
         const star = document.createElement('div');
         const isCross = Math.random() < 0.25;
         star.className = 'bg-star' + (isCross ? ' cross' : '');
-        const size = isCross ? (5 + Math.random() * 5).toFixed(1) + 'px' : (1 + Math.random() * 2.2).toFixed(1) + 'px';
+        const size = isCross ? (5 + Math.random() * 4).toFixed(1) + 'px' : (1 + Math.random() * 2.1).toFixed(1) + 'px';
         star.style.width = size; star.style.height = size;
         star.style.left = (Math.random() * 100) + '%';
         star.style.animationDuration = `${(16 + Math.random() * 24).toFixed(1)}s, ${(2 + Math.random() * 2.5).toFixed(1)}s`;
@@ -910,24 +970,27 @@
     }
 
     /* ===== СОСТОЯНИЕ ===== */
-    const BAL_KEY = 'nightup_bal_v12';
+    const BAL_KEY = 'nightup_bal_v13';
     let balance = Number(localStorage.getItem(BAL_KEY) || 5);
     if (!localStorage.getItem(BAL_KEY)) localStorage.setItem(BAL_KEY, '5');
 
-    let inventory = JSON.parse(localStorage.getItem('nightup_inv_v7') || '[]');
-    let historyList = JSON.parse(localStorage.getItem('nightup_hist_v4') || '[]');
+    let inventory = JSON.parse(localStorage.getItem('nightup_inv_v8') || '[]');
+    let historyList = JSON.parse(localStorage.getItem('nightup_hist_v5') || '[]');
 
     const promoCodes = {
       '5732§': 5, '4921§': 5, '9493§': 5, '8321§': 5, '9294§': 5,
       '§0281§': 10, '§0831§': 10, '§0172§': 10, '§0323§': 10,
-      '4991§': 5, '9231§': 5
+      '4991§': 5, '9231§': 5,
+      '§1912§': 5, '$8470$': 5, '$9494$': 5, '$8377$': 5, '$4820$': 5,
+      '$FRIEND$': 100
     };
     const ADMIN_CODE = '$$$89ADMIN98$$$';
-    let usedPromos = JSON.parse(localStorage.getItem('nightup_promos_v10') || '[]');
-    let isAdmin = localStorage.getItem('nightup_admin_v3') === '1';
+    let usedPromos = JSON.parse(localStorage.getItem('nightup_promos_v11') || '[]');
+    let isAdmin = localStorage.getItem('nightup_admin_v4') === '1';
 
     const RUSLAN_IMG = 'Screenshot_20261217_054707_com_zhiliaoapp_musically_DetailActivity.jpg';
 
+    /* ===== NFT СПИСОК (все твои + обновлённый Алмаз 100⭐) ===== */
     const targetsList = [
       { id: 's1',     type: 'stars', icon: '⭐', name: '1 Звезда',  price: 1 },
       { id: 's2',     type: 'stars', icon: '⭐', name: '2 Звезды',  price: 2 },
@@ -944,7 +1007,7 @@
       { id: 'rocket', type: 'gift',  icon: '🚀', name: 'Ракета',    price: 50 },
       { id: 'trophy', type: 'gift',  icon: '🏆', name: 'Кубок',     price: 100 },
       { id: 'ring',   type: 'gift',  icon: '💍', name: 'Кольцо',    price: 100 },
-      { id: 'gem',    type: 'gift',  icon: '💎', name: 'Алмаз',     price: 150 },
+      { id: 'gem',    type: 'gift',  icon: '💎', name: 'Алмаз',     price: 100 },
       { id: 'brownie',type: 'gift',  img: 'gifts/IMG_20261218_220447_890.jpg', icon: '💩', name: 'Happy Brownie', price: 720 },
       { id: 'snakes', type: 'gift',  img: 'gifts/IMG_20261218_220446_791.jpg', icon: '🐍', name: 'Pet Snakes', price: 1109 },
       { id: 'wine',   type: 'gift',  img: 'gifts/Screenshot_20261218_225232_com_android_chrome_ChromeTabbedActivity.jpg', icon: '🍷', name: 'Spiced Wines', price: 1698 },
@@ -956,26 +1019,35 @@
       { id: 'joyful', type: 'gift',  img: 'gifts/Screenshot_20261218_224753_com_android_chrome_ChromeTabbedActivity.jpg', icon: '📦', name: 'Joyful Bundles', price: 6717 },
       { id: 'drings1',type: 'gift',  img: 'gifts/Screenshot_20261218_224816_com_android_chrome_ChromeTabbedActivity.jpg', icon: '💍', name: 'Diamond Rings', price: 8009 },
       { id: 'lush',   type: 'gift',  img: 'gifts/Screenshot_20261218_225015_com_android_chrome_ChromeTabbedActivity.jpg', icon: '💐', name: 'Lush Bouquets', price: 11355 },
-      { id: 'drings2',type: 'gift',  img: 'gifts/Screenshot_20261218_225154_com_android_chrome_ChromeTabbedActivity.jpg', icon: '💍', name: 'Diamond Rings (Green)', price: 16906 }, 
-      { id: 'cookies', type: 'gift', img: 'gifts/Screenshot_20261219_133511_com_android_chrome_ChromeTabbedActivity.jpg', icon: '🍪', name: 'Ginger Cookies', price: 938 },
-      { id: 'lolpops', type: 'gift', img: 'gifts/Screenshot_20261219_133404_com_android_chrome_ChromeTabbedActivity.jpg', icon: '🍭', name: 'Lol Pops', price: 636 },
-      { id: 'icecreams', type: 'gift', img: 'gifts/Screenshot_20261219_133311_com_android_chrome_ChromeTabbedActivity.jpg', icon: '🍦', name: 'Ice Creams', price: 634 },
-      { id: 'potions', type: 'gift', img: 'gifts/Screenshot_20261219_133713_com_android_chrome_ChromeTabbedActivity.jpg', icon: '🧪', name: 'Magic Potions', price: 20936 },
-      { id: 'helmets', type: 'gift', img: 'gifts/Screenshot_20261219_133601_com_android_chrome_ChromeTabbedActivity.jpg', icon: '🪖', name: 'Heroic Helmets', price: 56295 },
-      { id: 'sharptongues', type: 'gift', img: 'gifts/Screenshot_20261219_143745_com_android_chrome_ChromeTabbedActivity.jpg', icon: '👄', name: 'Sharp Tongues', price: 38035 },
-      { id: 'electricskulls', type: 'gift', img: 'gifts/Screenshot_20261219_143841_com_android_chrome_ChromeTabbedActivity.jpg', icon: '💀', name: 'Electric Skulls', price: 135149 },
-      { id: 'resistancedogs', type: 'gift', img: 'gifts/Screenshot_20261219_143902_com_android_chrome_ChromeTabbedActivity.jpg', icon: '🐶', name: 'Resistance Dogs', price: 337947 },
-      { id: 'jesterhats', type: 'gift', img: 'gifts/Screenshot_20261219_144000_com_android_chrome_ChromeTabbedActivity.jpg', icon: '🤡', name: 'Jester Hats', price: 862 },
-      { id: 'preciouspeaches', type: 'gift', img: 'gifts/Screenshot_20261219_181347_com_android_chrome_ChromeTabbedActivity.jpg', icon: '🍑', name: 'Precious Peaches', price: 591700 },
-      
+      { id: 'drings2',type: 'gift',  img: 'gifts/Screenshot_20261218_225154_com_android_chrome_ChromeTabbedActivity.jpg', icon: '💍', name: 'Diamond Rings (Green)', price: 16906 },
+      { id: 'cookies',type: 'gift',  img: 'gifts/Screenshot_20261219_133511_com_android_chrome_ChromeTabbedActivity.jpg', icon: '🍪', name: 'Ginger Cookies', price: 938 },
+      { id: 'lolpops',type: 'gift',  img: 'gifts/Screenshot_20261219_133404_com_android_chrome_ChromeTabbedActivity.jpg', icon: '🍭', name: 'Lol Pops', price: 636 },
+      { id: 'icecreams',type:'gift', img: 'gifts/Screenshot_20261219_133311_com_android_chrome_ChromeTabbedActivity.jpg', icon: '🍦', name: 'Ice Creams', price: 634 },
+      { id: 'potions',type: 'gift',  img: 'gifts/Screenshot_20261219_133713_com_android_chrome_ChromeTabbedActivity.jpg', icon: '🧪', name: 'Magic Potions', price: 20936 },
+      { id: 'helmets',type: 'gift',  img: 'gifts/Screenshot_20261219_133601_com_android_chrome_ChromeTabbedActivity.jpg', icon: '🪖', name: 'Heroic Helmets', price: 56295 },
+      { id: 'sharptongues',type:'gift', img:'gifts/Screenshot_20261219_143745_com_android_chrome_ChromeTabbedActivity.jpg', icon:'👄', name:'Sharp Tongues', price:38035 },
+      { id: 'electricskulls',type:'gift', img:'gifts/Screenshot_20261219_143841_com_android_chrome_ChromeTabbedActivity.jpg', icon:'💀', name:'Electric Skulls', price:135149 },
+      { id: 'resistancedogs',type:'gift', img:'gifts/Screenshot_20261219_143902_com_android_chrome_ChromeTabbedActivity.jpg', icon:'🐶', name:'Resistance Dogs', price:337947 },
+      { id: 'jesterhats',type:'gift', img:'gifts/Screenshot_20261219_144000_com_android_chrome_ChromeTabbedActivity.jpg', icon:'🤡', name:'Jester Hats', price:862 },
+      { id: 'preciouspeaches',type:'gift', img:'gifts/Screenshot_20261219_181347_com_android_chrome_ChromeTabbedActivity.jpg', icon:'🍑', name:'Precious Peaches', price:591700 }
     ];
-    
-    let selectedTarget = targetsList[6];
+
+    let selectedTarget = targetsList[10];
     let upBetMode = 'stars';
     let selectedUpBetGift = null;
     let currentAngle = 0;
     let spinning = false;
-    let wheelSpeed = localStorage.getItem('nightup_speed_v1') || 'fast';
+    let wheelSpeed = localStorage.getItem('nightup_speed_v2') || 'fast';
+
+    /* ===== СТРИК ===== */
+    let streak = Number(localStorage.getItem('nightup_streak_v1') || 0);
+    function updateStreakUI() {
+      const el = document.getElementById('streakVal'); if (!el) return;
+      el.textContent = streak + (streak >= 5 ? ' 🔥 Золотой сектор!' : '');
+      el.classList.toggle('gold', streak >= 5);
+      const ring = document.getElementById('wheelGoldRing');
+      if (ring) ring.classList.toggle('show', streak >= 5);
+    }
 
     /* ===== ОНЛАЙН ===== */
     function randomOnline() { return Math.floor(792 + Math.random() * (1402 - 792 + 1)); }
@@ -988,49 +1060,40 @@
       };
       setTxt('online-up', randomOnline());
       setTxt('online-rocket', randomOnline());
+      setTxt('online-roulette', randomOnline());
       setTxt('online-duel', randomOnline());
       setTxt('online-dice', randomOnline());
       setTxt('online-bj', randomOnline());
-      const ids = ['onlineUpNum','onlineRocketNum','onlineDuelNum','onlineDiceNum','onlineBjNum'];
-      ids.forEach(id => { const el = document.getElementById(id); if (el) el.textContent = randomOnline(); });
+      ['onlineUpNum','onlineRocketNum','onlineRouletteNum','onlineDuelNum','onlineDiceNum','onlineBjNum'].forEach(id => {
+        const el = document.getElementById(id); if (el) el.textContent = randomOnline();
+      });
     }
-    setInterval(refreshOnline, 2200);
+    setInterval(refreshOnline, 2500);
 
     /* ===== НАВИГАЦИЯ ===== */
     function switchTab(tab) {
       document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
       document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
-      if (tab === 'rocket') {
-        document.getElementById('tab-games').classList.add('active');
-        document.getElementById('nav-rocket').classList.add('active');
-        openGame('rocket');
-      } else {
-        document.getElementById('tab-' + tab).classList.add('active');
-        document.getElementById('nav-' + tab).classList.add('active');
-        if (tab === 'profile') { renderInventory(); renderShop(); updateDailyTimer(); }
-        if (tab === 'games') closeGame();
-      }
+      document.getElementById('tab-' + tab).classList.add('active');
+      document.getElementById('nav-' + tab).classList.add('active');
+      if (tab === 'profile') { renderInventory(); renderShop(); updateDailyTimer(); }
+      if (tab === 'games') closeGame();
     }
     function openGame(g) {
       document.getElementById('gamesMenu').style.display = 'none';
       document.querySelectorAll('.sub-game').forEach(el => el.classList.remove('active'));
       document.getElementById('game-' + g).classList.add('active');
-      document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
-      if (g === 'rocket') document.getElementById('nav-rocket').classList.add('active');
-      else document.getElementById('nav-games').classList.add('active');
       if (g === 'rocket') initRocketRoundIfNeeded();
       if (g === 'dice') renderDiceInitial();
-      if (g === 'up') { buildUpBetStrip(); buildTargetStrip(); updateUI(); }
+      if (g === 'up') { buildUpBetStrip(); buildTargetStrip(); updateUI(); updateStreakUI(); }
       if (g === 'bj') resetBjUI();
     }
     function closeGame() {
       document.getElementById('gamesMenu').style.display = 'flex';
       document.querySelectorAll('.sub-game').forEach(el => el.classList.remove('active'));
-      document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
-      document.getElementById('nav-games').classList.add('active');
     }
 
-    /* ===== БАЛАНС И ИНВЕНТАРЬ ===== */
+    /* ===== БАЛАНС / ИНВЕНТАРЬ / МАГАЗИН ===== */
     function saveBalance() {
       localStorage.setItem(BAL_KEY, String(balance));
       const bTop = document.getElementById('balTop');
@@ -1045,7 +1108,7 @@
       });
     }
     function saveInventory() {
-      localStorage.setItem('nightup_inv_v7', JSON.stringify(inventory));
+      localStorage.setItem('nightup_inv_v8', JSON.stringify(inventory));
       renderInventory(); renderShop();
     }
     function renderInventory() {
@@ -1082,7 +1145,6 @@
       if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
     }
 
-    /* ===== МАГАЗИН ===== */
     const shopItems = targetsList.filter(t => t.type === 'gift' && t.price <= 150);
     function renderShop() {
       const grid = document.getElementById('shopGrid'); if (!grid) return;
@@ -1128,7 +1190,6 @@
         strip.appendChild(btn);
       });
     }
-
     function buildTargetStrip() {
       const strip = document.getElementById('targetStrip'); if (!strip) return;
       strip.innerHTML = '';
@@ -1151,20 +1212,18 @@
       else if (curBet >= item.price) betInp.value = Math.max(0.01, Number((item.price - 0.01).toFixed(2)));
       buildTargetStrip(); updateUI();
     }
-
-    /* Честный шанс: 1%..75% */
     function calcChanceUpgrade() {
+      let raw;
       if (upBetMode === 'gift' && selectedUpBetGift) {
         if (!selectedUpBetGift || selectedTarget.price <= 0) return 1;
-        const raw = (selectedUpBetGift.price / selectedTarget.price) * 100;
-        return Number(Math.min(75, Math.max(1, raw)).toFixed(2));
+        raw = (selectedUpBetGift.price / selectedTarget.price) * 100;
+      } else {
+        const bet = Math.max(0.01, Number(document.getElementById('betInput').value) || 0.01);
+        if (selectedTarget.price <= 0) return 1;
+        raw = (bet / selectedTarget.price) * 100;
       }
-      const bet = Math.max(0.01, Number(document.getElementById('betInput').value) || 0.01);
-      if (selectedTarget.price <= 0) return 1;
-      const raw = (bet / selectedTarget.price) * 100;
       return Number(Math.min(75, Math.max(1, raw)).toFixed(2));
     }
-
     function updateUI() {
       const betInp = document.getElementById('betInput');
       const starsBox = document.getElementById('upStarsBetBox');
@@ -1184,18 +1243,19 @@
         document.getElementById('leftCardName').textContent = 'Звёзды';
         document.getElementById('leftCardVal').textContent = fmt(bet) + ' ⭐';
       }
-
       document.getElementById('giftIcon').innerHTML = selectedTarget.img ? `<img src="${selectedTarget.img}" alt="">` : selectedTarget.icon;
       document.getElementById('giftName').textContent = selectedTarget.type === 'stars' ? 'Звёзды' : selectedTarget.name;
       document.getElementById('rightCardVal').textContent = fmt(selectedTarget.price) + ' ⭐';
 
-      const chance = calcChanceUpgrade();
+      let chance = calcChanceUpgrade();
+      // Если серия побед >= 5, минимальный золотой сектор 3%
+      if (streak >= 5 && chance < 3) chance = 3;
       const sweepDeg = (chance / 100) * 360;
       const startDeg = (180 - sweepDeg / 2 + 360) % 360;
       document.getElementById('chanceTxt').textContent = chance + '%';
-      document.getElementById('wheelSector').style.background = `conic-gradient(from ${startDeg}deg, #0b1854 0deg ${sweepDeg}deg, transparent ${sweepDeg}deg 360deg)`;
+      document.getElementById('wheelSector').style.background = `conic-gradient(from ${startDeg}deg, ${streak >= 5 ? '#b45309' : '#0b1854'} 0deg ${sweepDeg}deg, transparent ${sweepDeg}deg 360deg)`;
+      updateStreakUI();
     }
-
     function setBet(val) { document.getElementById('betInput').value = val; updateUI(); }
     function setOptBet() {
       const maxAllowed = selectedTarget.price > 1 ? Number((selectedTarget.price - 0.01).toFixed(2)) : 0.01;
@@ -1203,30 +1263,26 @@
       document.getElementById('betInput').value = Math.max(0.01, Math.min(opt75, balance));
       updateUI();
     }
-
     function applyQuickMult(m) {
       if (upBetMode !== 'stars') return;
-      const targetPrice = selectedTarget.price;
-      const bet = Number((targetPrice / m).toFixed(2));
+      const bet = Number((selectedTarget.price / m).toFixed(2));
       document.getElementById('betInput').value = Math.max(0.01, bet);
       updateUI();
     }
     function applyQuickChance(pct) {
       if (upBetMode !== 'stars') return;
-      const targetPrice = selectedTarget.price;
-      const bet = Number((targetPrice * pct / 100).toFixed(2));
+      const bet = Number((selectedTarget.price * pct / 100).toFixed(2));
       document.getElementById('betInput').value = Math.max(0.01, Math.min(bet, balance));
       updateUI();
     }
     function setWheelSpeed(speed) {
       wheelSpeed = speed;
-      localStorage.setItem('nightup_speed_v1', speed);
+      localStorage.setItem('nightup_speed_v2', speed);
       document.getElementById('speedNormal').classList.toggle('active', speed === 'normal');
       document.getElementById('speedFast').classList.toggle('active', speed === 'fast');
       const nb = document.getElementById('needleBox');
       nb.classList.toggle('slow', speed === 'normal');
     }
-
     function startUpgrade() {
       if (spinning) return;
       const msg = document.getElementById('msg'); const wheel = document.getElementById('wheel');
@@ -1244,7 +1300,7 @@
       }
 
       spinning = true; document.getElementById('playBtn').disabled = true;
-      wheel.classList.remove('win-glow', 'lose-glow'); msg.textContent = '';
+      wheel.classList.remove('win-glow', 'lose-glow', 'gold-glow'); msg.textContent = '';
 
       if (upBetMode === 'gift' && selectedUpBetGift) {
         const idx = inventory.findIndex(i => i.name === selectedUpBetGift.name && i.status !== 'pending');
@@ -1253,9 +1309,14 @@
         balance = Number((balance - betAmount).toFixed(2)); saveBalance();
       }
 
-      const chance = calcChanceUpgrade();
-      const isWin = (Math.random() * 100) < chance;
-      const sweepDeg = (chance / 100) * 360;
+      let chance = calcChanceUpgrade();
+      const goldThreshold = streak >= 5 && chance < 3;
+      const effectiveChance = goldThreshold ? 3 : chance;
+
+      const roll = Math.random() * 100;
+      const isWin = roll < effectiveChance;
+
+      const sweepDeg = (effectiveChance / 100) * 360;
       const startDeg = (180 - sweepDeg / 2 + 360) % 360;
       let targetDeg;
       if (isWin) targetDeg = (startDeg + 4 + Math.random() * Math.max(1, sweepDeg - 8)) % 360;
@@ -1274,37 +1335,104 @@
       setTimeout(() => {
         spinning = false; document.getElementById('playBtn').disabled = false;
         if (isWin) {
-          wheel.classList.add('win-glow');
+          if (goldThreshold) wheel.classList.add('gold-glow'); else wheel.classList.add('win-glow');
+          streak++;
+          localStorage.setItem('nightup_streak_v1', streak);
           addHistory(true, selectedTarget.icon, selectedTarget.price);
+
           if (selectedTarget.type === 'gift') {
             inventory.unshift({ icon: selectedTarget.icon, img: selectedTarget.img || null, name: selectedTarget.name, price: selectedTarget.price, status: 'owned' });
-            saveInventory(); msg.style.color = '#38bdf8';
-            msg.textContent = `Успех! ${selectedTarget.name} в инвентаре!`;
+            if (goldThreshold) {
+              // золотой сектор: возвращаем ставку и даём цель
+              if (upBetMode === 'gift' && selectedUpBetGift) inventory.unshift({ icon: selectedUpBetGift.icon, img: selectedUpBetGift.img || null, name: selectedUpBetGift.name, price: selectedUpBetGift.price, status: 'owned' });
+              else balance = Number((balance + betAmount).toFixed(2));
+              msg.style.color = '#fde047'; msg.textContent = `🌟 ЗОЛОТОЙ СЕКТОР! Возврат + ${selectedTarget.name} в инвентарь!`;
+            } else {
+              msg.style.color = '#38bdf8'; msg.textContent = `Успех! ${selectedTarget.name} в инвентаре!`;
+            }
+            saveInventory(); saveBalance();
           } else {
-            balance = Number((balance + selectedTarget.price).toFixed(2)); saveBalance(); msg.style.color = '#38bdf8';
-            msg.textContent = `Успех! +${fmt(selectedTarget.price)} ⭐`;
+            balance = Number((balance + selectedTarget.price).toFixed(2));
+            if (goldThreshold && upBetMode === 'stars') balance = Number((balance + betAmount).toFixed(2));
+            saveBalance();
+            msg.style.color = goldThreshold ? '#fde047' : '#38bdf8';
+            msg.textContent = goldThreshold ? `🌟 ЗОЛОТОЙ СЕКТОР! +${fmt(selectedTarget.price + betAmount)} ⭐` : `Успех! +${fmt(selectedTarget.price)} ⭐`;
           }
           if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
         } else {
           wheel.classList.add('lose-glow');
+          streak = 0;
+          localStorage.setItem('nightup_streak_v1', 0);
           addHistory(false, selectedTarget.icon, upBetMode === 'gift' && selectedUpBetGift ? selectedUpBetGift.price : betAmount);
           msg.style.color = '#f43f5e'; msg.textContent = 'Не повезло!';
           if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('error');
         }
-        buildUpBetStrip(); updateUI();
+        buildUpBetStrip(); updateUI(); updateStreakUI();
       }, delay);
     }
-
     function addHistory(win, icon, val) {
       historyList.unshift({ win, icon, val });
       if (historyList.length > 15) historyList.pop();
-      localStorage.setItem('nightup_hist_v4', JSON.stringify(historyList));
+      localStorage.setItem('nightup_hist_v5', JSON.stringify(historyList));
       renderHistory();
     }
     function renderHistory() {
       const strip = document.getElementById('historyStrip'); if (!strip) return;
       if (historyList.length === 0) { strip.innerHTML = '<span style="font-size:12px; color:#64748b;">Пока нет раундов</span>'; return; }
       strip.innerHTML = historyList.map(h => `<div class="hist-pill ${h.win ? 'hist-win' : 'hist-lose'}"><span>${h.icon}</span><span>${h.win ? '+' : '-'}${fmt(h.val)}⭐</span></div>`).join('');
+    }
+
+    /* ===== РУЛЕТКА ===== */
+    let rouletteColor = 'red';
+    let rouletteSpinning = false;
+    function setRouletteColor(c) {
+      if (rouletteSpinning) return;
+      rouletteColor = c;
+      document.getElementById('rbRed').classList.toggle('active', c === 'red');
+      document.getElementById('rbBlack').classList.toggle('active', c === 'black');
+      document.getElementById('rbGreen').classList.toggle('active', c === 'green');
+    }
+    function setRouletteBet(v) { document.getElementById('rouletteBetInput').value = v; }
+    function setRouletteBetMax() { document.getElementById('rouletteBetInput').value = Math.max(0.01, Math.min(1000, Number(balance.toFixed(2)))); }
+    function spinRoulette() {
+      if (rouletteSpinning) return;
+      let bet = Number(Number(document.getElementById('rouletteBetInput').value).toFixed(2)) || 0.01;
+      const msg = document.getElementById('rouletteMsg');
+      if (bet < 0.01) { msg.style.color = '#ef4444'; msg.textContent = 'Ставка от 0.01 ⭐'; return; }
+      if (bet > 1000) { msg.style.color = '#ef4444'; msg.textContent = 'Максимальная ставка — 1 000 ⭐'; return; }
+      if (bet > balance) { msg.style.color = '#ef4444'; msg.textContent = 'Недостаточно звёзд!'; return; }
+
+      rouletteSpinning = true; document.getElementById('rouletteSpinBtn').disabled = true;
+      balance = Number((balance - bet).toFixed(2)); saveBalance();
+      document.getElementById('rouletteBetLbl').textContent = fmt(bet) + ' ⭐';
+      msg.textContent = '';
+
+      const r = Math.random() * 100;
+      let resColor;
+      if (r < 2.7) resColor = 'green';
+      else if (r < 51.3) resColor = 'red';
+      else resColor = 'black';
+
+      const extraSpins = 360 * 4;
+      const randomOffset = Math.random() * 360;
+      const wheel = document.getElementById('rouletteWheel');
+      wheel.style.transform = `rotate(${extraSpins + randomOffset}deg)`;
+
+      setTimeout(() => {
+        rouletteSpinning = false; document.getElementById('rouletteSpinBtn').disabled = false;
+        const win = resColor === rouletteColor;
+        if (win) {
+          const mult = resColor === 'green' ? 14 : 2;
+          const winAmount = Number((bet * mult).toFixed(2));
+          balance = Number((balance + winAmount).toFixed(2)); saveBalance();
+          msg.style.color = '#34d399'; msg.textContent = `Победа! ${resColor === 'red' ? 'Красное' : resColor === 'black' ? 'Чёрное' : 'Зеро'} → +${fmt(winAmount)} ⭐`;
+          if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+        } else {
+          msg.style.color = '#f43f5e'; msg.textContent = `Выпало ${resColor === 'red' ? 'Красное' : resColor === 'black' ? 'Чёрное' : 'Зеро'}. Не повезло!`;
+          if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('error');
+        }
+        document.getElementById('rouletteBetLbl').textContent = '0 ⭐';
+      }, 2600);
     }
 
     /* ===== ДУЭЛЬ ===== */
@@ -1412,7 +1540,7 @@
 
       if (raw === ADMIN_CODE) {
         isAdmin = true;
-        localStorage.setItem('nightup_admin_v3', '1');
+        localStorage.setItem('nightup_admin_v4', '1');
         document.getElementById('adminBox').classList.add('show');
         pMsg.style.color = '#facc15'; pMsg.textContent = '⚡ Админ-режим активирован!';
         inp.value = ''; return;
@@ -1423,7 +1551,7 @@
       if (!foundKey) { pMsg.style.color = '#ef4444'; pMsg.textContent = 'Промокод не найден'; return; }
       if (usedPromos.includes(foundKey)) { pMsg.style.color = '#f59e0b'; pMsg.textContent = 'Вы уже активировали этот промокод'; return; }
       const bonus = promoCodes[foundKey]; balance = Number((balance + bonus).toFixed(2)); usedPromos.push(foundKey);
-      localStorage.setItem('nightup_promos_v10', JSON.stringify(usedPromos));
+      localStorage.setItem('nightup_promos_v11', JSON.stringify(usedPromos));
       saveBalance(); inp.value = '';
       pMsg.style.color = '#10b981'; pMsg.textContent = `Промокод ${foundKey} активирован! +${bonus} ⭐`;
       if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
@@ -1521,14 +1649,13 @@
       }, 3300);
     }
 
-    /* ===== РАКЕТА ===== */
+    /* ===== РАКЕТА (лимит 10 000) ===== */
     const botNames = ['Роберт 💀', 'Iriska', 'Shadow_As', 'Кирилл', '¡Жека¶', 'Faer×reaF', 'J.O.N.I.', 'Uidv1O', 'Balon', 'Mr.prince', 'камилка', 'user41', 'Tatiana', 'Максим', 'Василиса', 'Евгений', 'Даша'];
     const botPalette = [['#2563eb','#60a5fa'],['#9333ea','#e879f9'],['#0d9488','#5eead4'],['#ea580c','#fdba74'],['#be123c','#fda4af'],['#4f46e5','#a5b4fc'],['#15803d','#86efac'],['#b45309','#fcd34d']];
     function botAvatarSVG(index, emoji) {
       const p = botPalette[index % botPalette.length];
       return `<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g${index}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${p[1]}"/><stop offset="100%" stop-color="${p[0]}"/></linearGradient></defs><rect width="40" height="40" rx="20" fill="url(#g${index})"/><circle cx="20" cy="16" r="7" fill="rgba(255,255,255,0.25)"/><text x="20" y="29" text-anchor="middle" font-size="13" fill="#fff" font-weight="900" font-family="sans-serif">${emoji}</text></svg>`;
     }
-
     let rocketRoundNum = Number(localStorage.getItem('nightup_rocket_round') || 1001);
     let rocketLastCoeffs = JSON.parse(localStorage.getItem('nightup_rocket_last') || '["x1.42","x2.22","x1.91"]');
     let rocketPlayers = [];
@@ -1552,30 +1679,20 @@
       rocketState = 'waiting';
       rocketMyBet = 0; rocketMyCashed = false; rocketBetPlacedThisRound = false;
       rocketCoeff = 1; rocketPlayers = [];
-
       const count = 7 + Math.floor(Math.random() * 5);
       const shuffled = [...botNames].sort(() => Math.random() - 0.5);
       for (let i = 0; i < count; i++) {
-        rocketPlayers.push({
-          id: 'bot_' + i, name: shuffled[i % shuffled.length], avaIndex: i,
-          bet: randBotBet(), status: 'waiting', cashAt: 1.05 + Math.random() * 3.5, cashedAt: 0
-        });
+        rocketPlayers.push({ id: 'bot_' + i, name: shuffled[i % shuffled.length], avaIndex: i, bet: randBotBet(), status: 'waiting', cashAt: 1.05 + Math.random() * 3.5, cashedAt: 0 });
       }
-
       if (rocketRoundNum % 3 === 0) {
         const lehaBets = [1, 2, 777];
-        rocketPlayers.push({
-          id: 'leha', name: 'Леха лудик 😎🤙', avaIndex: 99, isLeha: true,
-          bet: lehaBets[Math.floor(Math.random() * lehaBets.length)],
-          status: 'waiting', cashAt: 1.05 + Math.random() * 4, cashedAt: 0
-        });
+        rocketPlayers.push({ id: 'leha', name: 'Леха лудик 😎🤙', avaIndex: 99, isLeha: true, bet: lehaBets[Math.floor(Math.random() * lehaBets.length)], status: 'waiting', cashAt: 1.05 + Math.random() * 4, cashedAt: 0 });
       }
-
       document.getElementById('rocketMult').textContent = 'x1.00';
       document.getElementById('rocketMult').classList.remove('crashed');
       document.getElementById('rocketSub').textContent = 'Приём ставок...';
       document.getElementById('rocketEntity').style.display = 'block';
-      document.getElementById('rocketEntity').style.bottom = '16px';
+      document.getElementById('rocketEntity').style.bottom = '14px';
       document.getElementById('rocketEntity').style.transform = 'scale(1)';
       document.getElementById('rocketFlame').style.display = 'none';
       document.getElementById('rocketStage').style.boxShadow = 'none';
@@ -1583,14 +1700,13 @@
       document.getElementById('rocketYourBetLbl').textContent = '0 ⭐';
       document.getElementById('rocketMsg').textContent = '';
       document.getElementById('rocketActionLbl').textContent = 'Ставка на следующий раунд';
-      updateRocketMainBtn();
-      renderRocketPlayers(); updateRocketBank();
+      updateRocketMainBtn(); renderRocketPlayers(); updateRocketBank();
       setTimeout(() => { if (rocketState === 'waiting') beginRocketFlight(); }, 3500);
     }
     function updateRocketMainBtn() {
       const btn = document.getElementById('rocketMainBtn');
       if (rocketState === 'waiting') {
-        const val = Math.max(0.01, Number(document.getElementById('rocketBetInput').value) || 0.01);
+        const val = Math.max(0.01, Math.min(10000, Number(document.getElementById('rocketBetInput').value) || 0.01));
         btn.classList.remove('cashout');
         if (rocketBetPlacedThisRound) { btn.textContent = `Ставка принята (${fmt(rocketMyBet)} ⭐)`; btn.disabled = true; }
         else { btn.textContent = `Сделать ставку ${fmt(val)} ⭐`; btn.disabled = false; }
@@ -1608,20 +1724,17 @@
     function beginRocketFlight() {
       if (rocketState !== 'waiting') return;
       rocketState = 'flying'; rocketStartTime = performance.now();
-
       const r = Math.random();
       if (r < 0.39) rocketCrashAt = 1.01 + Math.random() * (2.0 - 1.01);
       else if (r < 0.64) rocketCrashAt = 2.0 + Math.random() * 3.0;
       else if (r < 0.84) rocketCrashAt = 5.0 + Math.random() * 5.0;
       else rocketCrashAt = 10.0 + Math.random() * 10.0;
       rocketCrashAt = Math.min(20, rocketCrashAt);
-
       document.getElementById('rocketSub').textContent = 'Ракета летит!';
       document.getElementById('rocketActionLbl').textContent = 'Лети! Жми «Забрать» до взрыва';
       document.getElementById('rocketFlame').style.display = 'block';
       rocketPlayers.forEach(p => { if (p.status === 'waiting') p.status = 'flying'; });
       renderRocketPlayers(); updateRocketMainBtn();
-
       clearInterval(rocketLoop);
       rocketLoop = setInterval(() => {
         const elapsed = (performance.now() - rocketStartTime) / 1000;
@@ -1630,11 +1743,9 @@
         document.getElementById('rocketMult').textContent = 'x' + rocketCoeff.toFixed(2);
         const progress = Math.min(1, (rocketCoeff - 1) / 19);
         const ent = document.getElementById('rocketEntity');
-        ent.style.bottom = (16 + progress * 200) + 'px';
+        ent.style.bottom = (14 + progress * 190) + 'px';
         ent.style.transform = `scale(${1 + progress * 0.35}) rotate(${(rocketCoeff - 1) * 2}deg)`;
-        rocketPlayers.forEach(p => {
-          if (p.status === 'flying' && rocketCoeff >= p.cashAt) { p.status = 'cashed'; p.cashedAt = rocketCoeff; renderRocketPlayers(); }
-        });
+        rocketPlayers.forEach(p => { if (p.status === 'flying' && rocketCoeff >= p.cashAt) { p.status = 'cashed'; p.cashedAt = rocketCoeff; renderRocketPlayers(); } });
         updateRocketMainBtn();
       }, 50);
     }
@@ -1671,6 +1782,7 @@
         if (rocketBetPlacedThisRound) return;
         let bet = Number(Number(document.getElementById('rocketBetInput').value).toFixed(2)) || 0.01;
         if (bet < 0.01) bet = 0.01;
+        if (bet > 10000) { document.getElementById('rocketMsg').style.color = '#ef4444'; document.getElementById('rocketMsg').textContent = 'Максимум 10 000 ⭐!'; return; }
         if (bet > balance) { document.getElementById('rocketMsg').style.color = '#ef4444'; document.getElementById('rocketMsg').textContent = 'Недостаточно звёзд!'; return; }
         balance = Number((balance - bet).toFixed(2)); saveBalance();
         rocketMyBet = bet; rocketBetPlacedThisRound = true;
@@ -1691,7 +1803,7 @@
       }
     }
     function setRocketBet(v) { document.getElementById('rocketBetInput').value = v; updateRocketMainBtn(); }
-    function setRocketBetMax() { document.getElementById('rocketBetInput').value = Math.max(0.01, Number(balance.toFixed(2))); updateRocketMainBtn(); }
+    function setRocketBetMax() { document.getElementById('rocketBetInput').value = Math.max(0.01, Math.min(10000, Number(balance.toFixed(2)))); updateRocketMainBtn(); }
     function renderRocketPlayers() {
       const box = document.getElementById('rocketPlayersList'); if (!box) return;
       const sorted = [...rocketPlayers].sort((a, b) => b.bet - a.bet);
@@ -1702,7 +1814,7 @@
         else if (p.status === 'flying') stHtml = `<div class="rp-status flying">● в полёте</div>`;
         else if (p.status === 'crashed') stHtml = `<div class="rp-status crashed">сгорело</div>`;
         else if (p.status === 'cashed') stHtml = `<div class="rp-status cashed">x${p.cashedAt.toFixed(2)}<br>+${fmt(Math.floor(p.bet * p.cashedAt))}</div>`;
-        const ava = p.isLeha ? `<div class="rp-ava" style="display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#facc15,#ef4444);font-size:18px;">😎</div>` : `<div class="rp-ava">${botAvatarSVG(p.avaIndex, p.name[0])}</div>`;
+        const ava = p.isLeha ? `<div class="rp-ava" style="display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#facc15,#ef4444);font-size:16px;">😎</div>` : `<div class="rp-ava">${botAvatarSVG(p.avaIndex, p.name[0])}</div>`;
         html += `<div class="rocket-player-row">${ava}<div class="rp-info"><div class="rp-name">${p.name}</div><div class="rp-bet">${fmt(p.bet)} ⭐</div></div>${stHtml}</div>`;
       });
       box.innerHTML = html;
@@ -1723,19 +1835,16 @@
       }).join('');
     }
 
-    /* ===== КОСТИ ===== */
+    /* ===== КОСТИ (лимит 1 000) ===== */
     const diceNames = ['Максим', 'Даша', 'Евгений', 'Василиса', 'Tatiana', 'Balon', 'Uidv1O', 'камилка'];
     const diceFaces = ['🤖', '🐱', '🧑', '👨', '👩'];
     let diceBusy = false;
-
     function renderDiceInitial() {
-      const bank = document.getElementById('diceBankVal');
-      if (bank) bank.textContent = '0 ⭐';
-      const big = document.getElementById('diceBigRow');
-      if (big) big.textContent = '🎲 🎲';
+      const bank = document.getElementById('diceBankVal'); if (bank) bank.textContent = '0 ⭐';
+      const big = document.getElementById('diceBigRow'); if (big) big.textContent = '🎲 🎲';
     }
     function setDiceBet(v) { document.getElementById('diceBetInput').value = v; }
-    function setDiceBetMax() { document.getElementById('diceBetInput').value = Math.max(0.01, Number(balance.toFixed(2))); }
+    function setDiceBetMax() { document.getElementById('diceBetInput').value = Math.max(0.01, Math.min(1000, Number(balance.toFixed(2)))); }
     function rollDicePair() {
       const faces = ['⚀','⚁','⚂','⚃','⚄','⚅'];
       const a = 1 + Math.floor(Math.random() * 6);
@@ -1744,31 +1853,25 @@
     }
     function startDiceRound() {
       if (diceBusy) return;
-      const bet = Number(Number(document.getElementById('diceBetInput').value).toFixed(2)) || 0.01;
+      let bet = Number(Number(document.getElementById('diceBetInput').value).toFixed(2)) || 0.01;
       const msg = document.getElementById('diceMsg');
       if (bet < 0.01) { msg.style.color = '#ef4444'; msg.textContent = 'Введите ставку от 0.01 ⭐'; return; }
+      if (bet > 1000) { msg.style.color = '#ef4444'; msg.textContent = 'Максимальная ставка — 1 000 ⭐'; return; }
       if (bet > balance) { msg.style.color = '#ef4444'; msg.textContent = 'Недостаточно звёзд!'; return; }
-
       diceBusy = true; document.getElementById('diceMainBtn').disabled = true;
       msg.textContent = '';
       balance = Number((balance - bet).toFixed(2)); saveBalance();
       document.getElementById('diceYourBetLbl').textContent = fmt(bet) + ' ⭐';
-
       const lehaBet = [5, 10, 15, 20][Math.floor(Math.random() * 4)];
       const ruslanBet = 2 + Math.floor(Math.random() * 20);
       const randBet = 1 + Math.floor(Math.random() * 15);
       const bankTotal = bet + lehaBet + ruslanBet + randBet;
       document.getElementById('diceBankVal').textContent = fmt(bankTotal) + ' ⭐';
-
       document.getElementById('diceRandomName').textContent = diceNames[Math.floor(Math.random() * diceNames.length)];
       document.getElementById('diceRandomAva').textContent = diceFaces[Math.floor(Math.random() * diceFaces.length)];
-
       document.querySelectorAll('.dice-seat').forEach(s => s.classList.remove('winner'));
-      ['seat-leha','seat-ruslan','seat-random','seat-you'].forEach(id => {
-        document.getElementById(id).querySelector('.seat-status').textContent = 'ждёт';
-      });
+      ['seat-leha','seat-ruslan','seat-random','seat-you'].forEach(id => { document.getElementById(id).querySelector('.seat-status').textContent = 'ждёт'; });
       document.getElementById('diceDealerSub').textContent = 'Бросает кости...';
-
       let ticks = 0;
       const anim = setInterval(() => {
         ticks++;
@@ -1782,18 +1885,13 @@
       }, 80);
     }
     function finishDiceRound(myBet, lehaBet, ruslanBet, randBet, bankTotal) {
-      const lehaRoll = rollDicePair();
-      const ruslanRoll = rollDicePair();
-      const randRoll = rollDicePair();
-      const myRoll = rollDicePair();
-
+      const lehaRoll = rollDicePair(), ruslanRoll = rollDicePair(), randRoll = rollDicePair(), myRoll = rollDicePair();
       const seats = [
         { id: 'seat-leha', name: 'Леха лудик 😎🤙', roll: lehaRoll, bet: lehaBet, isYou: false },
         { id: 'seat-ruslan', name: 'Русланчик', roll: ruslanRoll, bet: ruslanBet, isYou: false },
         { id: 'seat-random', name: document.getElementById('diceRandomName').textContent, roll: randRoll, bet: randBet, isYou: false },
         { id: 'seat-you', name: 'Ты', roll: myRoll, bet: myBet, isYou: true }
       ];
-
       seats.forEach(s => {
         const seat = document.getElementById(s.id);
         seat.querySelector('.seat-dice').textContent = s.roll.icons.join(' ');
@@ -1802,11 +1900,9 @@
       });
       document.getElementById('diceBigRow').textContent = myRoll.icons.join(' ');
       document.getElementById('diceDealerSub').textContent = 'Дилер Ярык подводит итог...';
-
       const maxSum = Math.max(...seats.map(s => s.roll.sum));
       const winners = seats.filter(s => s.roll.sum === maxSum);
       const prizeEach = Number((bankTotal / winners.length).toFixed(2));
-
       setTimeout(() => {
         winners.forEach(w => {
           document.getElementById(w.id).classList.add('winner');
@@ -1816,13 +1912,11 @@
         const youWon = winners.some(w => w.isYou);
         if (youWon) {
           balance = Number((balance + prizeEach).toFixed(2)); saveBalance();
-          msg.style.color = '#34d399';
-          msg.textContent = `Ты выиграл! Сумма ${myRoll.sum} → +${fmt(prizeEach)} ⭐`;
+          msg.style.color = '#34d399'; msg.textContent = `Ты выиграл! Сумма ${myRoll.sum} → +${fmt(prizeEach)} ⭐`;
           if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
         } else {
           const wNames = winners.map(w => w.name).join(', ');
-          msg.style.color = '#f43f5e';
-          msg.textContent = `Победил: ${wNames} (${maxSum}). Твоя сумма: ${myRoll.sum}.`;
+          msg.style.color = '#f43f5e'; msg.textContent = `Победил: ${wNames} (${maxSum}). Твоя сумма: ${myRoll.sum}.`;
           if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('error');
         }
         document.getElementById('diceDealerSub').textContent = 'Раунд завершён. Бросай снова!';
@@ -1832,12 +1926,9 @@
       }, 900);
     }
 
-    /* ===== БЛЭКДЖЕК ===== */
-    let bjDeck = [];
-    let bjInGame = false;
+    /* ===== БЛЭКДЖЕК (лимит 1 000) ===== */
+    let bjDeck = [], bjInGame = false, bjMyBet = 0;
     let bjYouCards = [], bjDealerCards = [], bjLehaCards = [], bjRandCards = [];
-    let bjMyBet = 0;
-
     function resetBjUI() {
       document.getElementById('bjDealerCards').innerHTML = '';
       document.getElementById('bjLehaCards').textContent = '—';
@@ -1855,72 +1946,48 @@
       document.getElementById('bjStandBtn').style.display = 'none';
       bjInGame = false;
     }
-
     function buildBjDeck() {
       const suits = ['♠','♥','♦','♣'];
       const ranks = ['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
       const deck = [];
       for (const s of suits) for (const r of ranks) deck.push({ r, s });
-      for (let i = deck.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [deck[i], deck[j]] = [deck[j], deck[i]];
-      }
+      for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
       return deck;
     }
-    function cardValue(card) {
-      if (card.r === 'A') return 11;
-      if (['J','Q','K'].includes(card.r)) return 10;
-      return Number(card.r);
-    }
-    function handSum(cards) {
-      let sum = 0, aces = 0;
-      cards.forEach(c => { sum += cardValue(c); if (c.r === 'A') aces++; });
-      while (sum > 21 && aces > 0) { sum -= 10; aces--; }
-      return sum;
-    }
-    function cardHtml(card) {
-      const red = card.s === '♥' || card.s === '♦';
-      return `<div class="bj-card ${red ? 'red' : ''}"><span>${card.r}</span><span class="bj-card-sm">${card.s}</span></div>`;
-    }
+    function cardValue(card) { if (card.r === 'A') return 11; if (['J','Q','K'].includes(card.r)) return 10; return Number(card.r); }
+    function handSum(cards) { let sum = 0, aces = 0; cards.forEach(c => { sum += cardValue(c); if (c.r === 'A') aces++; }); while (sum > 21 && aces > 0) { sum -= 10; aces--; } return sum; }
+    function cardHtml(card) { const red = card.s === '♥' || card.s === '♦'; return `<div class="bj-card ${red ? 'red' : ''}"><span>${card.r}</span><span class="bj-card-sm">${card.s}</span></div>`; }
     function renderBjDealer(hidden) {
       const el = document.getElementById('bjDealerCards');
       if (!bjDealerCards.length) { el.innerHTML = ''; return; }
       el.innerHTML = bjDealerCards.map((c, i) => (i === 1 && hidden) ? `<div class="bj-card">?</div>` : cardHtml(c)).join('');
     }
-
     function setBjBet(v) { document.getElementById('bjBetInput').value = v; }
-    function setBjBetMax() { document.getElementById('bjBetInput').value = Math.max(0.01, Number(balance.toFixed(2))); }
-
+    function setBjBetMax() { document.getElementById('bjBetInput').value = Math.max(0.01, Math.min(1000, Number(balance.toFixed(2)))); }
     function startBjRound() {
       if (bjInGame) return;
-      const bet = Number(Number(document.getElementById('bjBetInput').value).toFixed(2)) || 0.01;
+      let bet = Number(Number(document.getElementById('bjBetInput').value).toFixed(2)) || 0.01;
       const msg = document.getElementById('bjMsg');
       if (bet < 0.01) { msg.style.color = '#ef4444'; msg.textContent = 'Ставка от 0.01 ⭐'; return; }
+      if (bet > 1000) { msg.style.color = '#ef4444'; msg.textContent = 'Максимальная ставка — 1 000 ⭐'; return; }
       if (bet > balance) { msg.style.color = '#ef4444'; msg.textContent = 'Недостаточно звёзд!'; return; }
-
       bjInGame = true; bjMyBet = bet;
       balance = Number((balance - bet).toFixed(2)); saveBalance();
       document.getElementById('bjYourBetLbl').textContent = fmt(bet) + ' ⭐';
-
       bjDeck = buildBjDeck();
       bjYouCards = [bjDeck.pop(), bjDeck.pop()];
       bjDealerCards = [bjDeck.pop(), bjDeck.pop()];
       bjLehaCards = [bjDeck.pop(), bjDeck.pop()];
       bjRandCards = [bjDeck.pop(), bjDeck.pop()];
-
-      // Рандомный бот
       const randNames = ['Shadow_As', 'Кирилл', 'Роберт 💀', 'Iriska', 'Faer×reaF'];
       document.getElementById('bjRandomName').textContent = randNames[Math.floor(Math.random() * randNames.length)];
-
       renderBjDealer(true);
       document.getElementById('bjYouCards').innerHTML = bjYouCards.map(cardHtml).join('');
       document.getElementById('bjLehaCards').innerHTML = bjLehaCards.map(cardHtml).join('');
       document.getElementById('bjRandomCards').innerHTML = bjRandCards.map(cardHtml).join('');
-
       document.getElementById('bjYouSum').textContent = handSum(bjYouCards);
       document.getElementById('bjLehaSum').textContent = handSum(bjLehaCards);
       document.getElementById('bjRandomSum').textContent = handSum(bjRandCards);
-
       document.getElementById('bjLehaStatus').textContent = 'играет';
       document.getElementById('bjRandomStatus').textContent = 'играет';
       document.getElementById('bjYouStatus').textContent = 'твой ход';
@@ -1928,41 +1995,33 @@
       document.getElementById('bjHitBtn').style.display = 'block';
       document.getElementById('bjStandBtn').style.display = 'block';
       msg.textContent = '';
-
-      // Боты добирают
       while (handSum(bjLehaCards) < 17) { bjLehaCards.push(bjDeck.pop()); document.getElementById('bjLehaCards').innerHTML = bjLehaCards.map(cardHtml).join(''); document.getElementById('bjLehaSum').textContent = handSum(bjLehaCards); }
       while (handSum(bjRandCards) < 17) { bjRandCards.push(bjDeck.pop()); document.getElementById('bjRandomCards').innerHTML = bjRandCards.map(cardHtml).join(''); document.getElementById('bjRandomSum').textContent = handSum(bjRandCards); }
       document.getElementById('bjLehaStatus').textContent = handSum(bjLehaCards) > 21 ? 'перебор' : 'стоит';
       document.getElementById('bjRandomStatus').textContent = handSum(bjRandCards) > 21 ? 'перебор' : 'стоит';
     }
-
     function bjHit() {
       if (!bjInGame) return;
       bjYouCards.push(bjDeck.pop());
       document.getElementById('bjYouCards').innerHTML = bjYouCards.map(cardHtml).join('');
       const s = handSum(bjYouCards);
       document.getElementById('bjYouSum').textContent = s;
-      if (s >= 21) { bjStand(); }
+      if (s >= 21) bjStand();
     }
-
     function bjStand() {
       if (!bjInGame) return;
       document.getElementById('bjHitBtn').style.display = 'none';
       document.getElementById('bjStandBtn').style.display = 'none';
       document.getElementById('bjYouStatus').textContent = 'стоит';
-      // Дилер добирает до 17
       while (handSum(bjDealerCards) < 17) bjDealerCards.push(bjDeck.pop());
       renderBjDealer(false);
-      const dSum = handSum(bjDealerCards);
-      const ySum = handSum(bjYouCards);
+      const dSum = handSum(bjDealerCards), ySum = handSum(bjYouCards);
       const msg = document.getElementById('bjMsg');
-
       let result = '';
       if (ySum > 21) { result = 'Ты перебрал!'; msg.style.color = '#f43f5e'; }
       else if (dSum > 21 || ySum > dSum) { result = `Ты выиграл! +${fmt(bjMyBet * 2)} ⭐`; balance = Number((balance + bjMyBet * 2).toFixed(2)); saveBalance(); msg.style.color = '#34d399'; if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success'); }
       else if (ySum === dSum) { result = `Ничья. Возврат ${fmt(bjMyBet)} ⭐`; balance = Number((balance + bjMyBet).toFixed(2)); saveBalance(); msg.style.color = '#facc15'; }
       else { result = `Руслан выиграл (${dSum} против ${ySum})`; msg.style.color = '#f43f5e'; if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('error'); }
-
       msg.textContent = result;
       document.getElementById('bjYourBetLbl').textContent = '0 ⭐';
       bjInGame = false;
@@ -1978,6 +2037,7 @@
     renderHistory();
     updateDailyTimer();
     renderRocketLastStrip();
+    updateStreakUI();
     if (isAdmin) document.getElementById('adminBox').classList.add('show');
     document.getElementById('rocketBetInput').addEventListener('input', updateRocketMainBtn);
     setWheelSpeed(wheelSpeed);
