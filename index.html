@@ -411,7 +411,7 @@
             <span>2. Сумма ставки (меньше цели)</span>
             <span>Макс: <b id="maxBetHint" style="color:#38bdf8;">14 ⭐</b></span>
           </div>
-          <div class="bet-controls">
+         4 к4 <div class="bet-controls">
             <button class="quick-btn" onclick="setBet(1)">Мин</button>
             <input type="number" id="betInput" class="bet-input" value="5" min="0.01" step="0.01" oninput="updateUI()">
             <button class="quick-btn" onclick="setOptBet()">Макс</button>
@@ -962,8 +962,13 @@
       { id: 'icecreams', type: 'gift', img: 'gifts/Screenshot_20261219_133311_com_android_chrome_ChromeTabbedActivity.jpg', icon: '🍦', name: 'Ice Creams', price: 634 },
       { id: 'potions', type: 'gift', img: 'gifts/Screenshot_20261219_133713_com_android_chrome_ChromeTabbedActivity.jpg', icon: '🧪', name: 'Magic Potions', price: 20936 },
       { id: 'helmets', type: 'gift', img: 'gifts/Screenshot_20261219_133601_com_android_chrome_ChromeTabbedActivity.jpg', icon: '🪖', name: 'Heroic Helmets', price: 56295 },
-    ];
+      { id: 'sharptongues', type: 'gift', img: 'gifts/Screenshot_20261219_143745_com_android_chrome_ChromeTabbedActivity.jpg', icon: '👄', name: 'Sharp Tongues', price: 38035 },
+      { id: 'electricskulls', type: 'gift', img: 'gifts/Screenshot_20261219_143841_com_android_chrome_ChromeTabbedActivity.jpg', icon: '💀', name: 'Electric Skulls', price: 135149 },
+      { id: 'resistancedogs', type: 'gift', img: 'gifts/Screenshot_20261219_143902_com_android_chrome_ChromeTabbedActivity.jpg', icon: '🐶', name: 'Resistance Dogs', price: 337947 },
+      { id: 'jesterhats', type: 'gift', img: 'gifts/Screenshot_20261219_144000_com_android_chrome_ChromeTabbedActivity.jpg', icon: '🤡', name: 'Jester Hats', price: 862 },
 
+    ];
+    
     let selectedTarget = targetsList[6];
     let upBetMode = 'stars';
     let selectedUpBetGift = null;
