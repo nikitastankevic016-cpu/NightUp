@@ -410,13 +410,19 @@
 </head>
 <body>
 
-  <div class="loading-screen" id="loadingScreen">
-    <div class="load-rocket">🚀</div>
-    <div class="loading-logo">NightUp</div>
-    <div class="loading-spinner"></div>
-    <div class="loading-text">Загрузка...</div>
-    <div class="loading-sub">Заходи в NightUp и делай найс ап</div>
-  </div>
+<div class="loading-screen" id="loadingScreen">
+  <div class="load-rocket">🚀</div>
+  <div class="loading-logo">NightUp</div>
+  <div class="loading-spinner"></div>
+  <div class="loading-text">Загрузка...</div>
+  <div class="loading-sub">Заходи в NightUp и делай найс ап</div>
+</div>
+<script>
+  setTimeout(function(){
+    var ls = document.getElementById('loadingScreen');
+    if (ls) ls.classList.add('hidden');
+  }, 2500);
+</script>
 
   <div class="space-bg" id="spaceBg">
     <div class="nebula nebula-1"></div>
